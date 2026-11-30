@@ -84,7 +84,7 @@ struct AppGlobals {
             }
 
             let selected = "\(description): \(point)"
-            log.message("[\(type(of: self))].\(#function) \(selected)", .info, .standard)
+            log.message("[\(type(of: self))].\(#function) \(selected)", .info)
         }
     }
 
@@ -98,7 +98,7 @@ struct AppGlobals {
             }
 
             let logmsg = "\n\(weather?.data.prettyPrinted ?? "")"
-            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info, .standard)
+            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info)
 
             currentReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             currentReader.refreshData()
@@ -116,7 +116,7 @@ struct AppGlobals {
 
             // let logmsg = "\n\(forecast?.data.prettyPrinted ?? "")"
             let logmsg = " Setted!"
-            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info, .standard)
+            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info)
 
             forecastReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             forecastReader.refreshData()
@@ -142,7 +142,7 @@ struct AppGlobals {
 
     static func setup() {
 
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function)", .info)
 
         CurrentReader.shared.path = { AppGlobals.weather }
         ForecastReader.shared.path = { AppGlobals.forecast }

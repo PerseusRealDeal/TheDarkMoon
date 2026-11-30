@@ -110,7 +110,7 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
     public func getForecastDays(from dictionary: [String: Any]) -> [ForecastDay]? {
 
         count += 1
-        log.message("[\(type(of: self))].\(#function) \(count)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function) \(count)")
 
         guard
             let list = dictionary["list"] as? [Any],
@@ -905,7 +905,7 @@ private var count = 0 // For debug purpose
 public func prepareOpenWeatherForecastHourData(_ hour: [String: Any]) -> MeteoGroupData {
 
     count += 1
-    // log.message("\(#function): called \(count)", .debug, .standard)
+    // log.message("\(#function): called \(count)")
 
     // Set titles up
 

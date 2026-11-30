@@ -61,7 +61,7 @@ public class ForecastReader: MeteoSourceReader {
 
     public var forecastDays: [ForecastDay] {
 
-        // log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        // log.message("[\(type(of: self))].\(#function)")
 
         guard
             let meteoDictionary = self.meteoDictionary as? ForecastDictionary

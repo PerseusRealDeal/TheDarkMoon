@@ -29,7 +29,7 @@ public class MeteoJsonAsDictionary {
 
     public var jsonAsDictionary: [String: Any]? { // JSON as Dictionary
 
-        log.message("[\(type(of: self))].\(#function): Property called", .info, .standard)
+        log.message("[\(type(of: self))].\(#function): Property called", .info)
 
         guard let source = jsonPath, let jsonDataSource = source()?.0 else { return nil }
 
@@ -39,7 +39,7 @@ public class MeteoJsonAsDictionary {
             let object = try JSONSerialization.jsonObject(with: jsonDataSource, options: opts)
             let logMsg = "[\(type(of: self))].\(#function): JSON data serialized"
 
-            log.message(logMsg, .info, .standard)
+            log.message(logMsg, .info)
 
             guard
                 let dictionary = object as? [String: Any]

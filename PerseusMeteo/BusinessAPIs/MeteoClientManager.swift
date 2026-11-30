@@ -55,7 +55,7 @@ public class MeteoClientManager {
 
     init() {
 
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function)", .info)
 
         configureSessions()
 
@@ -104,7 +104,7 @@ public class MeteoClientManager {
         "proxyOption:\(useProxy) proxyDebug: \(useProxyDebug) "
 
         logmsg += serverPort != nil ? "\(serverPort!.server):\(serverPort!.port)" : ""
-        log.message(logmsg, .info, .standard)
+        log.message(logmsg, .info)
 
         let session = serverPort == nil ?
         URLSession.shared : createProxySession(serverPort!, loginPassword)
@@ -262,7 +262,7 @@ public class MeteoClientManager {
 
         let urlStr = OpenMeteoAPI(lat: lat, lon: lon).urlString
 
-        log.message("[\(type(of: self))].\(#function):\n\(urlStr)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\n\(urlStr)", .info)
 
         do {
             ContentCoordinator.startCurrentProgressIndicator()
@@ -327,7 +327,7 @@ public class MeteoClientManager {
                                          mode: .json)
 
         let logmsg = "\n\(callDetails.urlString.replacingOccurrences(of: key, with: "###"))"
-        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info)
 
         do {
             ContentCoordinator.startCurrentProgressIndicator()
@@ -377,7 +377,7 @@ public class MeteoClientManager {
                                   lon: lon,
                                   days: countOpenMeteoForecastDays).urlString
 
-        log.message("[\(type(of: self))].\(#function):\n\(urlStr)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\n\(urlStr)", .info)
 
         isReadyToCallForecast = false
 
@@ -446,7 +446,7 @@ public class MeteoClientManager {
         callDetails.cnt = countOpenWeatherForecastHours
 
         let logmsg = "\n\(callDetails.urlString.replacingOccurrences(of: key, with: "###"))"
-        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info)
 
         do {
             ContentCoordinator.startForecastProgressIndicator()
@@ -505,7 +505,7 @@ public class MeteoClientManager {
         let urlString = OpenMeteoAPI.directGeoCoding(city: name, count: limit, lang: lang)
         let encoded = urlString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
 
-        log.message("[\(type(of: self))].\(#function):\n\(urlString)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\n\(urlString)", .info)
 
         var preparedURL: URL?
 
@@ -582,7 +582,7 @@ public class MeteoClientManager {
         let encoded = urlString.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
 
         let logmsg = "\n\(urlString.replacingOccurrences(of: key, with: "###"))"
-        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function):\(logmsg)", .info)
 
         var preparedURL: URL?
 
@@ -621,7 +621,7 @@ public class MeteoClientManager {
 
     private func handleCurrentOpenMeteo(response: Result<Data, PerseusNetworkClientError>) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
 
         // Stop animation indicator
 
@@ -639,7 +639,7 @@ public class MeteoClientManager {
             meteoData = data
         case .failure(let error):
             errorResponse = error
-            log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+            log.message("[\(type(of: self))].\(#function): \(error)")
         }
 
         if let error = errorResponse {
@@ -700,7 +700,7 @@ public class MeteoClientManager {
             meteoData = data
         case .failure(let error):
             errorResponse = error
-            log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+            log.message("[\(type(of: self))].\(#function): \(error)")
         }
 
         if let error = errorResponse {
@@ -743,7 +743,7 @@ public class MeteoClientManager {
 
     private func handleForecastOpenMeteo(response: Result<Data, PerseusNetworkClientError>) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
 
         // Stop animation indicator
 
@@ -761,7 +761,7 @@ public class MeteoClientManager {
             meteoData = data
         case .failure(let error):
             errorResponse = error
-            log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+            log.message("[\(type(of: self))].\(#function): \(error)")
         }
 
         if let error = errorResponse {
@@ -822,7 +822,7 @@ public class MeteoClientManager {
             meteoData = data
         case .failure(let error):
             errorResponse = error
-            log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+            log.message("[\(type(of: self))].\(#function): \(error)")
         }
 
         if let error = errorResponse {
@@ -885,7 +885,7 @@ public class MeteoClientManager {
                 suggestions = data
             case .failure(let error):
                 errorResponse = error
-                log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+                log.message("[\(type(of: self))].\(#function): \(error)")
             }
 
             if let error = errorResponse {
@@ -926,7 +926,7 @@ public class MeteoClientManager {
             }
 
             let logmsg = "Open-Meteo Suggestions:\n\(data.prettyPrinted ?? "")"
-            log.message(logmsg, .info, .standard)
+            log.message(logmsg, .info)
 
             self.refreshOpenMeteoSuggestionsCommand(data)
         }
@@ -952,7 +952,7 @@ public class MeteoClientManager {
                 suggestions = data
             case .failure(let error):
                 errorResponse = error
-                log.message("[\(type(of: self))].\(#function): \(error)", .debug, .standard)
+                log.message("[\(type(of: self))].\(#function): \(error)")
             }
 
             if let error = errorResponse {
@@ -993,7 +993,7 @@ public class MeteoClientManager {
             }
 
             let logmsg = "OpenWeatherMap Suggestions:\n\(data.prettyPrinted ?? "")"
-            log.message(logmsg, .info, .standard)
+            log.message(logmsg, .info)
 
             self.refreshOpenWeatherSuggestionsCommand(data)
         }

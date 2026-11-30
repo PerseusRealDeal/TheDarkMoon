@@ -1,5 +1,5 @@
 //
-//  CurrentSystemLanguageGift.swift
+//  CurrentSystemLanguage.swift
 //  Gifts
 //
 //  Just a gift.

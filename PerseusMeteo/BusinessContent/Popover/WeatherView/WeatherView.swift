@@ -134,7 +134,7 @@ class WeatherView: NSView {
 
     public func reloadData() {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)", .debug)
 
         // Temperature, Weather Description, and Icon
 
@@ -337,7 +337,7 @@ extension WeatherView {
     public func makeup() {
 
         // log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)", .debug)
 
         let isDarkModeInLight = DarkModeAgent.shared.style == .light
         let imageName = weatherReader.weatherIconName.symbolName(isLight: isDarkModeInLight)

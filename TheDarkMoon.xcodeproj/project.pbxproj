@@ -21,6 +21,7 @@
 		2E20200F2E899D0700D8D496 /* MouseTrackingAreaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E20200E2E899D0700D8D496 /* MouseTrackingAreaView.swift */; };
 		2E2020112E8A871C00D8D496 /* LocationStatusLocalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2020102E8A871C00D8D496 /* LocationStatusLocalized.swift */; };
 		2E2020132E8BD93E00D8D496 /* Location.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2020122E8BD93E00D8D496 /* Location.swift */; };
+		2E22E74030BD49950015BFF6 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E22E73F30BD49950015BFF6 /* Notifications.swift */; };
 		2E24C2542EA21D03004A0DC0 /* APPROBATION.md in Resources */ = {isa = PBXBuildFile; fileRef = 2E24C2532EA21D03004A0DC0 /* APPROBATION.md */; };
 		2E54FDE62CA67D7F003EABDE /* swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = 2E54FDE52CA67D7F003EABDE /* swiftlint.yml */; };
 		2E558B312EDD60B000AFF695 /* CPLConfig.json in Resources */ = {isa = PBXBuildFile; fileRef = 2E558B302EDD60B000AFF695 /* CPLConfig.json */; };
@@ -70,8 +71,8 @@
 		4B1483F82912892F0013B76E /* BundleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1483F72912892F0013B76E /* BundleTests.swift */; };
 		4B1CA6A32B549358003F3EBF /* MeteoClientManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1CA6A22B549358003F3EBF /* MeteoClientManager.swift */; };
 		4B26A2EF2B0B584E00FCEA9B /* OptionsConnectionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B26A2EE2B0B584E00FCEA9B /* OptionsConnectionsTests.swift */; };
-		4B3384682B547609004682DF /* JsonDataPrettyPrintedGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3384672B547609004682DF /* JsonDataPrettyPrintedGift.swift */; };
-		4B5921A92B5C0E4800D312B9 /* LocalizedExpectationGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5921A82B5C0E4800D312B9 /* LocalizedExpectationGift.swift */; };
+		4B3384682B547609004682DF /* JsonDataPrettyPrinted.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3384672B547609004682DF /* JsonDataPrettyPrinted.swift */; };
+		4B5921A92B5C0E4800D312B9 /* LocalizedExpectation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5921A82B5C0E4800D312B9 /* LocalizedExpectation.swift */; };
 		4B5921AC2B5C21AC00D312B9 /* PopoverConnectionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5921AB2B5C21AC00D312B9 /* PopoverConnectionsTests.swift */; };
 		4B5921AF2B5C22A700D312B9 /* PopoverLocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5921AE2B5C22A700D312B9 /* PopoverLocalizationTests.swift */; };
 		4B5921B32B5C339800D312B9 /* PopoverAppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5921B22B5C339800D312B9 /* PopoverAppearanceTests.swift */; };
@@ -95,17 +96,15 @@
 		4B6F986C2927E0F000ADB03A /* Translation_en.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4B6F986B2927E0F000ADB03A /* Translation_en.plist */; };
 		4B6F986E2927E11700ADB03A /* Translation_ru.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4B6F986D2927E11700ADB03A /* Translation_ru.plist */; };
 		4B6F98712927E4FC00ADB03A /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4B6F98732927E4FC00ADB03A /* Localizable.strings */; };
-		4B6F987A2927EF0E00ADB03A /* LocalizedInfoPlistGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6F98792927EF0E00ADB03A /* LocalizedInfoPlistGift.swift */; };
+		4B6F987A2927EF0E00ADB03A /* LocalizedInfoPlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6F98792927EF0E00ADB03A /* LocalizedInfoPlist.swift */; };
 		4B6F987C2927F08D00ADB03A /* OptionsLocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6F987B2927F08D00ADB03A /* OptionsLocalizationTests.swift */; };
 		4B6F987E2928259E00ADB03A /* REQUIREMENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = 4B6F987D2928259E00ADB03A /* REQUIREMENTS.md */; };
 		4B7690D42B4CA82A007F09D9 /* PerseusTimeFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7690D32B4CA82A007F09D9 /* PerseusTimeFormat.swift */; };
 		4B76913C2B5011DD007F09D9 /* PerseusCompassDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B76913B2B5011DD007F09D9 /* PerseusCompassDirection.swift */; };
 		4B76913E2B50123E007F09D9 /* CompassDirectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B76913D2B50123E007F09D9 /* CompassDirectionTests.swift */; };
 		4B8426332B0F8E0D00C86E8A /* LanguageSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8426322B0F8E0D00C86E8A /* LanguageSwitcher.swift */; };
-		4B8426362B13523600C86E8A /* PerseusDataDefender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8426352B13523600C86E8A /* PerseusDataDefender.swift */; };
-		4B8426392B18810900C86E8A /* PerseusSecretCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8426382B18810900C86E8A /* PerseusSecretCredentials.swift */; };
+		4B8426362B13523600C86E8A /* PerseusKeyChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8426352B13523600C86E8A /* PerseusKeyChain.swift */; };
 		4B84263C2B19CE2600C86E8A /* OpenWeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B84263B2B19CE2600C86E8A /* OpenWeatherModels.swift */; };
-		4B8426402B19D11B00C86E8A /* LanguageSwitcherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B84263F2B19D11B00C86E8A /* LanguageSwitcherModels.swift */; };
 		4B993DB82B3738A7008C1FE7 /* PopoverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B993DB72B3738A7008C1FE7 /* PopoverViewController.swift */; };
 		4B993DBA2B3738CF008C1FE7 /* PopoverViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4B993DB92B3738CF008C1FE7 /* PopoverViewController.storyboard */; };
 		4B993DC52B380EF9008C1FE7 /* LocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B993DC42B380EF9008C1FE7 /* LocationView.swift */; };
@@ -132,7 +131,7 @@
 		4BBE907129137B5E008F734D /* main.yml in Resources */ = {isa = PBXBuildFile; fileRef = 4BBE907029137B5D008F734D /* main.yml */; };
 		4BE29E902B3A23120027515A /* ForecastView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4BE29E8F2B3A23120027515A /* ForecastView.xib */; };
 		4BE29E922B3A23340027515A /* ForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE29E912B3A23340027515A /* ForecastView.swift */; };
-		4BEAB2E52B66D1C100AEACF5 /* CurrentSystemLanguageGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguageGift.swift */; };
+		4BEAB2E52B66D1C100AEACF5 /* CurrentSystemLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguage.swift */; };
 		4BEE281D2B4AE07700F06A69 /* AppOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE281C2B4AE07700F06A69 /* AppOptions.swift */; };
 		4BEF7A442C2D377A0028C6EA /* DaysOfTheWeekLocalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEF7A432C2D377A0028C6EA /* DaysOfTheWeekLocalized.swift */; };
 		4BFA5FDA2989A12800AC09F5 /* OptionsWindowController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4BFA5FD92989A12800AC09F5 /* OptionsWindowController.storyboard */; };
@@ -165,6 +164,7 @@
 		2E20200E2E899D0700D8D496 /* MouseTrackingAreaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseTrackingAreaView.swift; sourceTree = "<group>"; };
 		2E2020102E8A871C00D8D496 /* LocationStatusLocalized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationStatusLocalized.swift; sourceTree = "<group>"; };
 		2E2020122E8BD93E00D8D496 /* Location.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
+		2E22E73F30BD49950015BFF6 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		2E24C2532EA21D03004A0DC0 /* APPROBATION.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = APPROBATION.md; sourceTree = "<group>"; };
 		2E54FDE52CA67D7F003EABDE /* swiftlint.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; name = swiftlint.yml; path = .github/workflows/swiftlint.yml; sourceTree = "<group>"; };
 		2E54FDE72CA68BAC003EABDE /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = TestPlan.xctestplan; path = SnowmanTests/TestPlan.xctestplan; sourceTree = SOURCE_ROOT; };
@@ -220,8 +220,8 @@
 		4B1483F92912892F0013B76E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4B1CA6A22B549358003F3EBF /* MeteoClientManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeteoClientManager.swift; sourceTree = "<group>"; };
 		4B26A2EE2B0B584E00FCEA9B /* OptionsConnectionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsConnectionsTests.swift; sourceTree = "<group>"; };
-		4B3384672B547609004682DF /* JsonDataPrettyPrintedGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JsonDataPrettyPrintedGift.swift; sourceTree = "<group>"; };
-		4B5921A82B5C0E4800D312B9 /* LocalizedExpectationGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedExpectationGift.swift; sourceTree = "<group>"; };
+		4B3384672B547609004682DF /* JsonDataPrettyPrinted.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JsonDataPrettyPrinted.swift; sourceTree = "<group>"; };
+		4B5921A82B5C0E4800D312B9 /* LocalizedExpectation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedExpectation.swift; sourceTree = "<group>"; };
 		4B5921AB2B5C21AC00D312B9 /* PopoverConnectionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverConnectionsTests.swift; sourceTree = "<group>"; };
 		4B5921AE2B5C22A700D312B9 /* PopoverLocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverLocalizationTests.swift; sourceTree = "<group>"; };
 		4B5921B22B5C339800D312B9 /* PopoverAppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverAppearanceTests.swift; sourceTree = "<group>"; };
@@ -247,17 +247,15 @@
 		4B6F986D2927E11700ADB03A /* Translation_ru.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Translation_ru.plist; sourceTree = "<group>"; };
 		4B6F98722927E4FC00ADB03A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		4B6F98742927E4FE00ADB03A /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-		4B6F98792927EF0E00ADB03A /* LocalizedInfoPlistGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedInfoPlistGift.swift; sourceTree = "<group>"; };
+		4B6F98792927EF0E00ADB03A /* LocalizedInfoPlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedInfoPlist.swift; sourceTree = "<group>"; };
 		4B6F987B2927F08D00ADB03A /* OptionsLocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsLocalizationTests.swift; sourceTree = "<group>"; };
 		4B6F987D2928259E00ADB03A /* REQUIREMENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = REQUIREMENTS.md; sourceTree = "<group>"; };
 		4B7690D32B4CA82A007F09D9 /* PerseusTimeFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerseusTimeFormat.swift; sourceTree = "<group>"; };
 		4B76913B2B5011DD007F09D9 /* PerseusCompassDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerseusCompassDirection.swift; sourceTree = "<group>"; };
 		4B76913D2B50123E007F09D9 /* CompassDirectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassDirectionTests.swift; sourceTree = "<group>"; };
 		4B8426322B0F8E0D00C86E8A /* LanguageSwitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitcher.swift; sourceTree = "<group>"; };
-		4B8426352B13523600C86E8A /* PerseusDataDefender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerseusDataDefender.swift; sourceTree = "<group>"; };
-		4B8426382B18810900C86E8A /* PerseusSecretCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerseusSecretCredentials.swift; sourceTree = "<group>"; };
+		4B8426352B13523600C86E8A /* PerseusKeyChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerseusKeyChain.swift; sourceTree = "<group>"; };
 		4B84263B2B19CE2600C86E8A /* OpenWeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenWeatherModels.swift; sourceTree = "<group>"; };
-		4B84263F2B19D11B00C86E8A /* LanguageSwitcherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitcherModels.swift; sourceTree = "<group>"; };
 		4B993DB72B3738A7008C1FE7 /* PopoverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverViewController.swift; sourceTree = "<group>"; };
 		4B993DB92B3738CF008C1FE7 /* PopoverViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = PopoverViewController.storyboard; sourceTree = "<group>"; };
 		4B993DC42B380EF9008C1FE7 /* LocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationView.swift; sourceTree = "<group>"; };
@@ -284,7 +282,7 @@
 		4BBE907029137B5D008F734D /* main.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = main.yml; path = .github/workflows/main.yml; sourceTree = "<group>"; };
 		4BE29E8F2B3A23120027515A /* ForecastView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ForecastView.xib; sourceTree = "<group>"; };
 		4BE29E912B3A23340027515A /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
-		4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguageGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentSystemLanguageGift.swift; sourceTree = "<group>"; };
+		4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentSystemLanguage.swift; sourceTree = "<group>"; };
 		4BEE281C2B4AE07700F06A69 /* AppOptions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppOptions.swift; sourceTree = "<group>"; };
 		4BEF7A432C2D377A0028C6EA /* DaysOfTheWeekLocalized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaysOfTheWeekLocalized.swift; sourceTree = "<group>"; };
 		4BFA5FD92989A12800AC09F5 /* OptionsWindowController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = OptionsWindowController.storyboard; sourceTree = "<group>"; };
@@ -337,6 +335,7 @@
 				4B5D62352C418E700064EFB8 /* OpenWeatherCode.swift */,
 				4B5D62332C418E2F0064EFB8 /* OpenWeatherIconCode.swift */,
 				4B84263B2B19CE2600C86E8A /* OpenWeatherModels.swift */,
+				2E8A371B307E24ED005DD772 /* SFSymbolsNamesMapping.swift */,
 			);
 			path = OpenWeatherClient;
 			sourceTree = "<group>";
@@ -531,11 +530,13 @@
 				4B1483E82912892F0013B76E /* Assets.xcassets */,
 				4B1483ED2912892F0013B76E /* Info.plist */,
 				4B1483EE2912892F0013B76E /* PerseusMeteo.entitlements */,
+				2E22E73F30BD49950015BFF6 /* Notifications.swift */,
 				2EE4ED0D2F8F984B006D4D9C /* Extensions.swift */,
 				2EE7ABF230677D1000BF64B0 /* Functions.swift */,
 				2EBB4CA82ED73C7A00C44504 /* WebLinks.swift */,
+				2E2020102E8A871C00D8D496 /* LocationStatusLocalized.swift */,
+				4BEF7A432C2D377A0028C6EA /* DaysOfTheWeekLocalized.swift */,
 				2E558B302EDD60B000AFF695 /* CPLConfig.json */,
-				2E8A371B307E24ED005DD772 /* SFSymbolsNamesMapping.swift */,
 			);
 			path = Configuration;
 			sourceTree = "<group>";
@@ -561,15 +562,6 @@
 				4B5921BB2B5C38F000D312B9 /* OptionsAppearanceTests.swift */,
 			);
 			path = OptionsScreenTests;
-			sourceTree = "<group>";
-		};
-		4B3384662B5475E7004682DF /* Gifts */ = {
-			isa = PBXGroup;
-			children = (
-				4B3384672B547609004682DF /* JsonDataPrettyPrintedGift.swift */,
-				4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguageGift.swift */,
-			);
-			path = Gifts;
 			sourceTree = "<group>";
 		};
 		4B5921AA2B5C20EE00D312B9 /* PopoverScreenTests */ = {
@@ -628,16 +620,16 @@
 		4B6F98752927E7C600ADB03A /* FirstPartyCode */ = {
 			isa = PBXGroup;
 			children = (
-				4B84263E2B19D0DC00C86E8A /* LanguageSwitcher */,
-				4B8426372B1880A800C86E8A /* PerseusDataDefender */,
-				4B3384662B5475E7004682DF /* Gifts */,
+				4B3384672B547609004682DF /* JsonDataPrettyPrinted.swift */,
+				4BEAB2E42B66D1C100AEACF5 /* CurrentSystemLanguage.swift */,
+				4B8426322B0F8E0D00C86E8A /* LanguageSwitcher.swift */,
+				4B8426352B13523600C86E8A /* PerseusKeyChain.swift */,
+				2ED71CB430A2F92900DB929A /* PerseusProxyCredentials.swift */,
 				4B7690D32B4CA82A007F09D9 /* PerseusTimeFormat.swift */,
 				2ED8FE1C2E40F36C00C65619 /* MessageLabel.swift */,
 				2EDC74D92EE30B0B00073C94 /* WebLabel.swift */,
 				2EA5C3152F7BC3BA001D24F9 /* PerseusNetworkClient.swift */,
 				4B76913B2B5011DD007F09D9 /* PerseusCompassDirection.swift */,
-				4BEF7A432C2D377A0028C6EA /* DaysOfTheWeekLocalized.swift */,
-				2E2020102E8A871C00D8D496 /* LocationStatusLocalized.swift */,
 			);
 			path = FirstPartyCode;
 			sourceTree = "<group>";
@@ -645,30 +637,11 @@
 		4B6F98782927EEF400ADB03A /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
-				4B6F98792927EF0E00ADB03A /* LocalizedInfoPlistGift.swift */,
-				4B5921A82B5C0E4800D312B9 /* LocalizedExpectationGift.swift */,
+				4B6F98792927EF0E00ADB03A /* LocalizedInfoPlist.swift */,
+				4B5921A82B5C0E4800D312B9 /* LocalizedExpectation.swift */,
 				4BB957422B568EDB005EB98E /* PerseusLogger.swift */,
 			);
 			path = Helpers;
-			sourceTree = "<group>";
-		};
-		4B8426372B1880A800C86E8A /* PerseusDataDefender */ = {
-			isa = PBXGroup;
-			children = (
-				4B8426352B13523600C86E8A /* PerseusDataDefender.swift */,
-				4B8426382B18810900C86E8A /* PerseusSecretCredentials.swift */,
-				2ED71CB430A2F92900DB929A /* PerseusProxyCredentials.swift */,
-			);
-			path = PerseusDataDefender;
-			sourceTree = "<group>";
-		};
-		4B84263E2B19D0DC00C86E8A /* LanguageSwitcher */ = {
-			isa = PBXGroup;
-			children = (
-				4B8426322B0F8E0D00C86E8A /* LanguageSwitcher.swift */,
-				4B84263F2B19D11B00C86E8A /* LanguageSwitcherModels.swift */,
-			);
-			path = LanguageSwitcher;
 			sourceTree = "<group>";
 		};
 		4B993DB62B37382D008C1FE7 /* Popover */ = {
@@ -928,6 +901,7 @@
 				4BB2046E2B755BDB007E0308 /* ForecastDay.swift in Sources */,
 				2ECB2CDF306F6BA9008FBC43 /* OpenMeteoCurrent.swift in Sources */,
 				2EA70338304B35AE0084D75B /* MeteoDataCategory.swift in Sources */,
+				2E22E74030BD49950015BFF6 /* Notifications.swift in Sources */,
 				4B5F7D412B9AD05900121946 /* MeteoDataDictionary.swift in Sources */,
 				2EBB4CB22ED73E0E00C44504 /* LoggerWindowController.swift in Sources */,
 				2E2020092E891BE200D8D496 /* SuggestionsView.swift in Sources */,
@@ -943,7 +917,7 @@
 				2EBB4CA72ED73C4F00C44504 /* SelfieViewPresenter.swift in Sources */,
 				4BB204632B70F2FE007E0308 /* ForecastOpenWeatherParser.swift in Sources */,
 				4B5D62362C418E700064EFB8 /* OpenWeatherCode.swift in Sources */,
-				4B3384682B547609004682DF /* JsonDataPrettyPrintedGift.swift in Sources */,
+				4B3384682B547609004682DF /* JsonDataPrettyPrinted.swift in Sources */,
 				2ED71CB530A2F92900DB929A /* PerseusProxyCredentials.swift in Sources */,
 				4B1CA6A32B549358003F3EBF /* MeteoClientManager.swift in Sources */,
 				2EE7ABF330677D1000BF64B0 /* Functions.swift in Sources */,
@@ -954,7 +928,6 @@
 				4BB2047C2B7936CB007E0308 /* ForecastHoursViewItem.swift in Sources */,
 				2E20200F2E899D0700D8D496 /* MouseTrackingAreaView.swift in Sources */,
 				4B8426332B0F8E0D00C86E8A /* LanguageSwitcher.swift in Sources */,
-				4B8426392B18810900C86E8A /* PerseusSecretCredentials.swift in Sources */,
 				4B5F7D372B985C5D00121946 /* MeteoSourceReader.swift in Sources */,
 				2E05D20030491BE800D347B2 /* Lang.swift in Sources */,
 				2EDEBCCB3070B529009A5E9D /* OpenWeatherCurrent.swift in Sources */,
@@ -971,15 +944,14 @@
 				2EBB4CA62ED73C4F00C44504 /* SelfieViewController.swift in Sources */,
 				2EE4ED0E2F8F984B006D4D9C /* Extensions.swift in Sources */,
 				2EB30B243078CDB7000916A3 /* OpenMeteoCode.swift in Sources */,
-				4B8426362B13523600C86E8A /* PerseusDataDefender.swift in Sources */,
+				4B8426362B13523600C86E8A /* PerseusKeyChain.swift in Sources */,
 				2EC294362ECDE1B400FC06F1 /* MVPViewDelegate.swift in Sources */,
 				4BB204742B7805DF007E0308 /* ForecastHour.swift in Sources */,
-				4BEAB2E52B66D1C100AEACF5 /* CurrentSystemLanguageGift.swift in Sources */,
+				4BEAB2E52B66D1C100AEACF5 /* CurrentSystemLanguage.swift in Sources */,
 				4B5F7D3D2B9906F300121946 /* CurrentDictionary.swift in Sources */,
 				4BB2045F2B70EE69007E0308 /* MeteoProvider.swift in Sources */,
 				2E98E3213072217900672FF5 /* OpenWeatherSuggestions.swift in Sources */,
 				2E05D20230491FB100D347B2 /* DataFormat.swift in Sources */,
-				4B8426402B19D11B00C86E8A /* LanguageSwitcherModels.swift in Sources */,
 				2EBB4CA42ED73C4F00C44504 /* SelfieWindowController.swift in Sources */,
 				4B5F7D392B98CA3900121946 /* CurrentReader.swift in Sources */,
 				2E98458C2EE044110079F726 /* PopoverViewPresenter.swift in Sources */,
@@ -999,12 +971,12 @@
 				4B1483F82912892F0013B76E /* BundleTests.swift in Sources */,
 				4B5921B32B5C339800D312B9 /* PopoverAppearanceTests.swift in Sources */,
 				4B5921C12B5CCC4900D312B9 /* TranslationTests.swift in Sources */,
-				4B5921A92B5C0E4800D312B9 /* LocalizedExpectationGift.swift in Sources */,
+				4B5921A92B5C0E4800D312B9 /* LocalizedExpectation.swift in Sources */,
 				4B5921BC2B5C38F000D312B9 /* OptionsAppearanceTests.swift in Sources */,
 				4B5921AF2B5C22A700D312B9 /* PopoverLocalizationTests.swift in Sources */,
 				4B26A2EF2B0B584E00FCEA9B /* OptionsConnectionsTests.swift in Sources */,
 				4B76913E2B50123E007F09D9 /* CompassDirectionTests.swift in Sources */,
-				4B6F987A2927EF0E00ADB03A /* LocalizedInfoPlistGift.swift in Sources */,
+				4B6F987A2927EF0E00ADB03A /* LocalizedInfoPlist.swift in Sources */,
 				4B6F987C2927F08D00ADB03A /* OptionsLocalizationTests.swift in Sources */,
 				4BB957432B568EDB005EB98E /* PerseusLogger.swift in Sources */,
 				4BBE90652912911D008F734D /* TestingAppDelegate.swift in Sources */,

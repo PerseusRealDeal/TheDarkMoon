@@ -19,12 +19,16 @@
 import Foundation
 import Security
 
+// MARK: - KeychainQueryable Protocol
+
 public protocol KeychainQueryable {
     var keychainQuery: [String: Any] { get } // To remove, update, or add a secret
     var keychainLoadQuery: [String: Any] { get } // To load a secret
 }
 
-public enum DataDefenderError: Error, CustomStringConvertible {
+// MARK: - DataDefenderError Enum
+
+public enum PerseusKeyChainError: Error, CustomStringConvertible {
 
     case noData
     case string2DataError
@@ -46,6 +50,64 @@ public enum DataDefenderError: Error, CustomStringConvertible {
     }
 }
 
+// MARK: - SecretCredentials Struct
+
+public struct SecretCredentials {
+
+    let dataSecured: String // Secured note
+
+    let service: String // Name field in Keychain app.
+    let account: String // Account field in Keychain app.
+    let description: String // Kind field in Keychain app.
+
+    init(secret: String = "",
+         service: String = "Weather",
+         account: String = "Snowman",
+         description: String = "Personal Weather Service") {
+
+        self.dataSecured = secret
+
+        self.service = service
+        self.account = account
+        self.description = description
+    }
+}
+
+// MARK: - KeyChain Query
+
+extension SecretCredentials: KeychainQueryable {
+
+    public var keychainQuery: [String: Any] {
+
+        var query: [String: Any] = [:]
+
+        query[String(kSecClass)] = kSecClassGenericPassword
+        query[String(kSecAttrService)] = service
+        query[String(kSecAttrAccount)] = account
+        query[String(kSecAttrDescription)] = description
+
+        return query
+    }
+
+    public var keychainLoadQuery: [String: Any] {
+
+        var query: [String: Any] = [:]
+
+        query[String(kSecClass)] = kSecClassGenericPassword
+        query[String(kSecAttrService)] = service
+        query[String(kSecAttrAccount)] = account
+        query[String(kSecAttrDescription)] = description
+
+        query[String(kSecMatchLimit)] = kSecMatchLimitOne
+        query[String(kSecReturnAttributes)] = kCFBooleanTrue
+        query[String(kSecReturnData)] = kCFBooleanTrue
+
+        return query
+    }
+}
+
+// MARK: - KeyChain Save and Remove (PerseusDataDefender)
+
 final class PerseusDataDefender: NSObject {
 
     public static let shared: PerseusDataDefender = { return PerseusDataDefender() }()
@@ -59,7 +121,7 @@ final class PerseusDataDefender: NSObject {
         // Get data of note
         guard let secretData = secret.dataSecured.data(using: .utf8)
         else {
-            let error = DataDefenderError.string2DataError
+            let error = PerseusKeyChainError.string2DataError
             log.message(error.logMessage, .error)
 
             throw error
@@ -81,7 +143,7 @@ final class PerseusDataDefender: NSObject {
             status = SecItemUpdate(query as CFDictionary, updateKeychainItem as CFDictionary)
 
             if status != errSecSuccess {
-                let error = DataDefenderError.unhandledError(from: status)
+                let error = PerseusKeyChainError.unhandledError(from: status)
                 log.message(error.logMessage, .error)
 
                 throw error
@@ -98,7 +160,7 @@ final class PerseusDataDefender: NSObject {
             status = SecItemAdd(query as CFDictionary, nil)
 
             if status != errSecSuccess {
-                let error = DataDefenderError.unhandledError(from: status)
+                let error = PerseusKeyChainError.unhandledError(from: status)
                 let text = "[\(type(of: self))].\(#function) - \(error)"
 
                 log.message(text, .error)
@@ -109,7 +171,7 @@ final class PerseusDataDefender: NSObject {
             return
 
         default:
-            let error = DataDefenderError.unhandledError(from: status)
+            let error = PerseusKeyChainError.unhandledError(from: status)
             log.message(error.logMessage, .error)
 
             throw error
@@ -122,7 +184,7 @@ final class PerseusDataDefender: NSObject {
         let status = SecItemDelete(query as CFDictionary)
 
         guard status == errSecSuccess || status == errSecItemNotFound else {
-            let error = DataDefenderError.unhandledError(from: status)
+            let error = PerseusKeyChainError.unhandledError(from: status)
             log.message(error.logMessage, .error)
 
             throw error
@@ -134,13 +196,13 @@ final class PerseusDataDefender: NSObject {
             return
 
         case errSecItemNotFound:
-            let error = DataDefenderError.noData
+            let error = PerseusKeyChainError.noData
             log.message(error.logMessage, .error)
 
             throw error
 
         default:
-            let error = DataDefenderError.unhandledError(from: status)
+            let error = PerseusKeyChainError.unhandledError(from: status)
             log.message(error.logMessage, .error)
 
             throw error
@@ -167,7 +229,7 @@ final class PerseusDataDefender: NSObject {
                 let secretData = queriedItem[String(kSecValueData)] as? Data,
                 let secret = String(data: secretData, encoding: .utf8)
             else {
-                let error = DataDefenderError.string2DataError
+                let error = PerseusKeyChainError.string2DataError
                 log.message(error.logMessage, .error)
 
                 throw error
@@ -177,13 +239,13 @@ final class PerseusDataDefender: NSObject {
             return secret
 
         case errSecItemNotFound:
-            let error = DataDefenderError.noData
+            let error = PerseusKeyChainError.noData
             log.message(error.logMessage, .error)
 
             throw error
 
         default:
-            let error = DataDefenderError.unhandledError(from: status)
+            let error = PerseusKeyChainError.unhandledError(from: status)
             log.message(error.logMessage, .error)
 
             throw error

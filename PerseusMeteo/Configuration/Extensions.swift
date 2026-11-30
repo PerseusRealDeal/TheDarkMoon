@@ -48,20 +48,20 @@ extension String {
         let opts: JSONSerialization.ReadingOptions = [.mutableContainers]
 
         guard let jsonData = self.data(using: .utf16) else {
-            log.message("\(#function): jsonData", .error, .standard)
+            log.message("\(#function): jsonData", .error)
             return Data()
         }
 
         do {
             let object = try JSONSerialization.jsonObject(with: jsonData, options: opts)
-            // log.message("\(#function): serialized", .info, .standard)
+            // log.message("\(#function): serialized", .info)
 
             let data = try JSONSerialization.data(withJSONObject: object)
-            // log.message("\(#function):\n\(data.prettyPrinted ?? "")", .info, .standard)
+            // log.message("\(#function):\n\(data.prettyPrinted ?? "")", .info)
 
             return data
         } catch let error as NSError {
-            log.message("\(#function): \(error.debugDescription)", .error, .standard)
+            log.message("\(#function): \(error.debugDescription)", .error)
         }
 
         return Data()
@@ -87,12 +87,6 @@ extension String {
     mutating func capitalizeFirstLetter() { // Generated with Google AI
         self = self.capitalizingFirstLetter()
     }
-}
-
-extension Notification.Name {
-    public static let suggestionNotification = Notification.Name("suggestionNotification")
-    public static let favoriteNotification = Notification.Name("favoriteNotification")
-    public static let bookmarkNotification = Notification.Name("bookmarkNotification")
 }
 
 extension GeoPoint {

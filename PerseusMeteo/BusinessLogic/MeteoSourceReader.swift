@@ -24,7 +24,7 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
 
     internal var meteoProvider: MeteoProvider? {
 
-        log.message("[\(type(of: self))].\(#function): Property called", .info, .standard)
+        log.message("[\(type(of: self))].\(#function): Property called", .info)
 
         return self.jsonPath?()?.1
     }
@@ -33,7 +33,7 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
 
     public var responseClientReceivedTime: Int? {
         didSet {
-            log.message("[\(type(of: self))].\(#function): Setted!", .info, .standard)
+            log.message("[\(type(of: self))].\(#function): Setted!", .info)
         }
     }
 
@@ -55,7 +55,7 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
     public func refreshData() {
 
         // Each time when meteo data changes, this method should be called.
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function)", .info)
 
         guard
             let meteoDictionary = self.meteoDictionary,

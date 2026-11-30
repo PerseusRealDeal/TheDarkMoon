@@ -155,7 +155,7 @@ class ForecastView: NSView {
 
     public func reloadData(saveSelection: Bool = false) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)", .debug)
 
         // dataSource.refresh()
 
@@ -173,7 +173,7 @@ class ForecastView: NSView {
         viewForecastDays.selectItems(at: indexes, scrollPosition: .top)
 
         // let logmsg = "[\(type(of: self))].\(#function) The first day selected."
-        // log.message(logmsg, .debug, .standard)
+        // log.message(logmsg, .debug)
     }
 
     // TODO: - Select the nearest hour to current hour automatically on data loaded event.

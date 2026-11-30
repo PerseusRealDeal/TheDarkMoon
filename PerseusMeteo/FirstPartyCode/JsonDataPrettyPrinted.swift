@@ -1,5 +1,5 @@
 //
-//  JsonDataPrettyPrintedGift.swift
+//  JsonDataPrettyPrinted.swift
 //  Gifts
 //
 //  Just a gift.

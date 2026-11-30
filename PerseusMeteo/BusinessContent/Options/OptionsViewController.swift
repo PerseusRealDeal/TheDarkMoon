@@ -17,6 +17,7 @@
 
 import Cocoa
 
+// TODO: Add "Delete Secrets" e.g. "Clear KeyChein" button.
 class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     // MARK: - Presenter
@@ -120,7 +121,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
         let isOn = sender.state == .on ? true : false
 
-        log.message("[\(type(of: self))].\(#function): \(isOn)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function): \(isOn)", .debug)
 
         if isOn {
             if let proxyServerPort = AppOptions.proxyServerPort,
@@ -174,12 +175,12 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonSaveProxyCredentialsTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)", .debug)
 
         var text = textFieldProxy.stringValue
         let limit = PROXY_CREDENTIALS_TEXT_LIMIT
 
-        log.message("[\(type(of: self))].\(#function) count: \(text.count)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function) count: \(text.count)", .debug)
 
         if text.count > limit {
             let index = text.index(text.startIndex, offsetBy: limit)
@@ -201,7 +202,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonLockProxyCredentialsTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
         lockProxyTextField()
     }
 
@@ -345,7 +346,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     func controlTextDidChange(_ obj: Notification) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
 
         guard
             let tf = obj.object as? NSTextField,
@@ -365,7 +366,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     // MARK: Proxy Credentials Hole
 
     private func textFieldProxyDidChange(_ tf: NSTextField) {
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
         buttonSaveProxyCredentials.isEnabled = true
     }
 
@@ -405,7 +406,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     private func textFieldOpenWeatherKeyDidChange(_ tf: NSTextField) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug, .standard)
+        log.message("[\(type(of: self))].\(#function)")
 
         var text = tf.stringValue
         let limit = OPEN_WEATHER_API_KEY_TEXT_LIMIT

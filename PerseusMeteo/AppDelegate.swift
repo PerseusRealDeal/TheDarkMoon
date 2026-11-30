@@ -19,7 +19,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
 
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.message("[\(type(of: self))].\(#function)", .info)
 
         // Observe system sleep events
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -43,7 +43,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         GeoCoordinator.reloadGeoComponents()
         ContentCoordinator.startUpdateTimerIfNeeded()
 
-        log.message("Started with business matter purpose...", .info, .standard)
+        log.message("Started with business matter purpose...", .info)
     }
 
     @objc func systemWillSleep(_ notification: Notification) {
@@ -67,6 +67,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Unregister observers when the application terminates
         NSWorkspace.shared.notificationCenter.removeObserver(self)
 
-        log.message("The app terminated", .info, .standard)
+        log.message("The app terminated", .info)
     }
 }

@@ -19,7 +19,7 @@ import Foundation
 
 public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info, .standard)
+    // log.message("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()
@@ -87,7 +87,7 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
 
 public func suggestionsOpenWeather(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info, .standard)
+    // log.message("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()

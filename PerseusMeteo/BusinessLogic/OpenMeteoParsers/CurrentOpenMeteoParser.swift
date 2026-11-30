@@ -76,13 +76,18 @@ public class CurrentOpenMeteoParser: CurrentParserProtocol {
 
         guard
             let current = dictionary["current"] as? [String: Any],
-            let weather_code = getInstance("weather_code", Int.self, current),
-            let is_day = getInstance("is_day", Int.self, current)
+            let is_day = getInstance("is_day", Int.self, current),
+            let weather_code = getInstance("weather_code", Int.self, current)
+            // let daily = dictionary["daily"] as? [String: Any],
+            // let weather_code = (daily["weather_code"] as? [Int])?.first
         else {
             return nil
         }
 
-        return "\(weather_code)\(is_day == 1 ? "d" : "n")"
+        let iconCode = "\(weather_code)\(is_day == 1 ? "d" : "n")"
+        // log.text("IconName: \(iconCode)")
+
+        return iconCode
     }
 
     // MARK: - Temperature

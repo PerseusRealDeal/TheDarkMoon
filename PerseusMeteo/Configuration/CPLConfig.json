@@ -3,7 +3,7 @@
     "category"    : "Lover",
     "turned"      : "on",
     "level"       : 5,
-    "output"      : "custom",
+    "output"      : "standard",
     "subsecond"   : "nanosecond",
     "tidnumber"   : "decimal",
     "format"      : "short",

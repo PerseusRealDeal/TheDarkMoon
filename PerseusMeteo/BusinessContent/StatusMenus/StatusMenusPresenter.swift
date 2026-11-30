@@ -215,6 +215,7 @@ public class StatusMenusPresenter {
         }
 
         let icon = NSImage(named: dataSource.weatherIconName.symbolName(isLight: false))
+        log.text("IMAGE: \(String(describing: icon?.name()))")
 
         if let button = statusItem?.button, let resized = icon {
             resized.resizeProportionally(to: button.frame.height, padding: 4.0)

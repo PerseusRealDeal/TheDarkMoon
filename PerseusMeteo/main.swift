@@ -22,7 +22,7 @@ let report = PerseusLogger.Report()
 log.turned = .on
 
 log.customActionOnMessage = report.report(_:)
-log.message(loadCPLProfile("CPLConfig").info, .info, .standard)
+log.message(loadCPLProfile("CPLConfig").info, .info)
 
 // MARK: - The start line
 

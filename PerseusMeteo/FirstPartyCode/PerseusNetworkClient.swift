@@ -208,7 +208,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
         switch result {
 
         case .success(let data):
-            log.message("[\(type(of: self))].\(#function): \(data)", .debug, .standard)
+            log.message("[\(type(of: self))].\(#function): \(data)", .debug)
 
         case .failure(let error):
             var errStr = ""

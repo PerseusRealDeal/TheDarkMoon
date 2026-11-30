@@ -1,5 +1,5 @@
 //
-//  LocalizedInfoPlistGift.swift
+//  LocalizedInfoPlist.swift
 //  Gifts
 //
 //  Just a gift, tested with Swift 4.2 compiler.

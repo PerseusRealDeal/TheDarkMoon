@@ -333,7 +333,7 @@ class AppOptions {
                 )
 
                 secret = try defender.load(credentials)
-            } catch DataDefenderError.unhandledError {
+            } catch PerseusKeyChainError.unhandledError {
                 return nil // Rejected to load a value
             } catch {
                 return "" // There's no value
@@ -390,7 +390,7 @@ class AppOptions {
                 )
 
                 secret = try defender.load(credentials)
-            } catch DataDefenderError.unhandledError {
+            } catch PerseusKeyChainError.unhandledError {
                 return nil // Rejected to load a value
             } catch {
                 return "" // There's no value
@@ -426,7 +426,7 @@ class AppOptions {
             } else {
                 // Save secret
                 try? defender.save(credentials)
-                log.message("SAVED", .debug, .standard)
+                log.message("SAVED", .debug)
             }
         }
     }
