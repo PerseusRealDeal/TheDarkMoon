@@ -283,7 +283,7 @@ __The Clear BSD License__, see [LICENSE](/LICENSE) for details.
 Copyright `© 7531 - 7535 Mikhail A. Zhigulin of Novosibirsk`<br/>
 Copyright `© 7531 - 7535 PerseusRealDeal`
 
-- The year starts from the creation of the world according to a Slavic calendar.
+- The year starts from the creation of the World in the Star temple, a Slavic calendar.
 - September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 
 Other required licenses details
