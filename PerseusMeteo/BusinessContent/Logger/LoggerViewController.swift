@@ -4,8 +4,8 @@
 //
 //  Created by Mikhail Zhigulin of Novosibirsk in 7534 (23.11.2025).
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Unlicensed Free Software
 //

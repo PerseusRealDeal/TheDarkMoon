@@ -4,18 +4,19 @@
 //
 //  Created by Mikhail Zhigulin in 7531.
 //
-//  Copyright © 7531 Mikhail Zhigulin of Novosibirsk.
-//  Copyright © 7531 PerseusRealDeal.
+//  Copyright © 7531 — 7535 Mikhail Zhigulin of Novosibirsk.
+//  Copyright © 7531 — 7535 PerseusRealDeal.
+//
 //  All rights reserved.
 //
 //
 //  MIT License
 //
-//  Copyright © 7531 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7531 PerseusRealDeal
+//  Copyright © 7531 — 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7531 — 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
-//  September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Permission is hereby granted, free of charge, to any person obtaining a copy
 //  of this software and associated documentation files (the "Software"), to deal
