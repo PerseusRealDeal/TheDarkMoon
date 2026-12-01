@@ -152,15 +152,15 @@ public class PerseusNetworkClient: CustomStringConvertible {
             if let error = error {
                 if (error as NSError).code == NSURLErrorTimedOut {
                     // error code: -1001
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .timedOut
                 } else if (error as NSError).code == NSURLErrorCancelled {
                     // error code: -999
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .cancelled
                 } else if (error as NSError).code == NSURLErrorNotConnectedToInternet {
                     // error code: -1009
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .notConnectedToInternet
                 } else {
                     // WRONG: https://apiiiii.openweathermap.org/...

@@ -69,18 +69,18 @@ public class LoggerWindowController: NSWindowController, NSWindowDelegate {
     public override func windowDidLoad() {
         super.windowDidLoad()
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         if let window = self.window {
             window.delegate = self
         } else {
-            log.message("[\(type(of: self))].\(#function) window instance is nil", .error)
+            log.text("[\(type(of: self))].\(#function) Window instance is nil", .error)
         }
     }
 
     public func windowShouldClose(_ sender: NSWindow) -> Bool {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         self.window?.orderOut(sender)
 
         return false

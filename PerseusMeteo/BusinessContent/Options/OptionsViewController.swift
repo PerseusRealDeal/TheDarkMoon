@@ -28,7 +28,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Setup content options.
 
@@ -40,7 +40,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     override func viewDidAppear() {
         super.viewDidAppear()
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         presenter?.viewDidAppear()
     }
@@ -48,7 +48,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     override func viewWillDisappear() {
         super.viewWillDisappear()
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         presenter?.viewWillDisappear()
     }
@@ -117,10 +117,11 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     // MARK: - Actions
 
     @IBAction func checkBoxProxy(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         let isOn = sender.state == .on ? true : false
 
-        log.message("[\(type(of: self))].\(#function): \(isOn)", .debug)
+        log.text("[\(type(of: self))].\(#function): \(isOn)")
 
         if isOn {
             if let proxyServerPort = AppOptions.proxyServerPort,
@@ -148,6 +149,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonRefreshProxyConnectionStatusTapped(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         if AppOptions.proxyOption {
             if let proxyServerPort = AppOptions.proxyServerPort,
@@ -174,12 +176,12 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonSaveProxyCredentialsTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function)", .debug)
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         var text = textFieldProxy.stringValue
         let limit = PROXY_CREDENTIALS_TEXT_LIMIT
 
-        log.message("[\(type(of: self))].\(#function) count: \(text.count)", .debug)
+        log.text("[\(type(of: self))].\(#function) count: \(text.count)")
 
         if text.count > limit {
             let index = text.index(text.startIndex, offsetBy: limit)
@@ -201,11 +203,12 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonLockProxyCredentialsTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
         lockProxyTextField()
     }
 
     @IBAction func buttonUnlockProxyCredentialsTapped(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         if let serverPort = AppOptions.proxyServerPort,
            let loginPassword = AppOptions.proxyLoginPassword {
@@ -227,6 +230,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func buttonUnlockOpenWeatherKeyTapped(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         if self.textFieldOpenWeatherKey.isEditable {
             lockOpenWeatherKeyHole()
@@ -247,43 +251,43 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     @IBAction func controlDarkModeDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlDarkMode.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlDarkMode.selectedSegment)")
         presenter?.forceDarkMode(sender.selectedSegment)
     }
 
     @IBAction func controlLanguageDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlLanguage.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlLanguage.selectedSegment)")
         presenter?.forceLanguage(sender.selectedSegment)
     }
 
     @IBAction func controlTimeFormatDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlTimeFormat.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlTimeFormat.selectedSegment)")
         presenter?.forceTimeFormat(sender.selectedSegment)
     }
 
     @IBAction func controlTemperatureDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlTemperature.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlTemperature.selectedSegment)")
         presenter?.forceTemperatureUnit(sender.selectedSegment)
     }
 
     @IBAction func controlWindSpeedDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlWindSpeed.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlWindSpeed.selectedSegment)")
         presenter?.forceWindSpeedUnit(sender.selectedSegment)
     }
 
     @IBAction func controlPressureDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlPressure.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlPressure.selectedSegment)")
         presenter?.forcePressureUnit(sender.selectedSegment)
     }
 
     @IBAction func controlDistanceDidChanged(_ sender: NSSegmentedControl) {
-        log.message("[\(type(of: self))].\(#function) - \(controlDistance.selectedSegment)")
+        log.text("[\(type(of: self))].\(#function) \(controlDistance.selectedSegment)")
         presenter?.forceDistanceUnit(sender.selectedSegment)
     }
 
     @IBAction func checkBoxStatusMenusDidChanged(_ sender: NSButton) {
         let state = checkBoxCurrentWeatherStatusMenus.state
-        log.message("[\(type(of: self))].\(#function) - \(state)")
+        log.text("[\(type(of: self))].\(#function) \(state)")
 
         let isEnabled = sender.state == .on ? true : false
 
@@ -293,14 +297,14 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     @IBAction func comboBoxStatusMenusUpdatePeriodDidChanged(_ sender: NSComboBox) {
         let index = comboBoxStatusMenusUpdatePeriod.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceStatusMenusUpdatePeriod(sender.indexOfSelectedItem)
     }
 
     @IBAction func checkBoxTwoLinesDidChanged(_ sender: NSButton) {
         let state = checkBoxTwoLines.state
-        log.message("[\(type(of: self))].\(#function) - \(state)")
+        log.text("[\(type(of: self))].\(#function) \(state)")
 
         let isEnabled = sender.state == .on ? true : false
         presenter?.forceStatusMenusTwoLines(isEnabled)
@@ -308,35 +312,35 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     @IBAction func comboBoxSecondLineDidChanged(_ sender: NSComboBox) {
         let index = comboBoxStatusMenusUpdatePeriod.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceStatusMenusSecondLine(sender.indexOfSelectedItem)
     }
 
     @IBAction func comboBoxToolTipLeftDidChanged(_ sender: NSComboBox) {
         let index = comboBoxStatusMenusUpdatePeriod.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceStatusMenusToolTipLeft(sender.indexOfSelectedItem)
     }
 
     @IBAction func comboBoxToolTipRightDidChanged(_ sender: NSComboBox) {
         let index = comboBoxStatusMenusUpdatePeriod.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceStatusMenusToolTipRight(sender.indexOfSelectedItem)
     }
 
     @IBAction func comboBoxForMeteoProvidersDidChanged(_ sender: NSComboBox) {
         let index = comboBoxForMeteoProviders.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceMeteoDataProviderSelected(sender.indexOfSelectedItem)
     }
 
     @IBAction func comboBoxForGeoProvidersDidChanged(_ sender: NSComboBox) {
         let index = comboBoxForGeoProviders.indexOfSelectedItem
-        log.message("[\(type(of: self))].\(#function) - \(index)")
+        log.text("[\(type(of: self))].\(#function) \(index)")
 
         presenter?.forceGeoDataProviderSelected(sender.indexOfSelectedItem)
     }
@@ -345,7 +349,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     func controlTextDidChange(_ obj: Notification) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         guard
             let tf = obj.object as? NSTextField,
@@ -365,7 +369,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     // MARK: Proxy Credentials Hole
 
     private func textFieldProxyDidChange(_ tf: NSTextField) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         buttonSaveProxyCredentials.isEnabled = true
     }
 
@@ -405,7 +409,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     private func textFieldOpenWeatherKeyDidChange(_ tf: NSTextField) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         var text = tf.stringValue
         let limit = OPEN_WEATHER_API_KEY_TEXT_LIMIT
@@ -472,7 +476,7 @@ extension OptionsViewController: OptionsViewDelegate {
 
     func setupUI() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         textFieldOpenWeatherKey.delegate = self
         textFieldProxy.delegate = self
@@ -495,7 +499,7 @@ extension OptionsViewController: OptionsViewDelegate {
 
     func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         // view.layer?.backgroundColor = NSColor.perseusBlue.cgColor
 
@@ -508,7 +512,7 @@ extension OptionsViewController: OptionsViewDelegate {
     // swiftlint:disable:next function_body_length
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         self.view.window?.title = self.windowTitleLocalized
 
@@ -627,7 +631,7 @@ extension OptionsViewController {
 
     private func updateControlDarkMode() {
 
-        log.message("[\(type(of: self))].\(#function) \(DarkModeAgent.DarkModeUserChoice)")
+        log.text("[\(type(of: self))].\(#function) \(DarkModeAgent.DarkModeUserChoice)")
 
         switch DarkModeAgent.DarkModeUserChoice {
         case .auto:
@@ -641,7 +645,7 @@ extension OptionsViewController {
 
     private func updateControlLanguage() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.languageOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.languageOption)")
 
         switch AppOptions.languageOption {
         case .system:
@@ -655,7 +659,7 @@ extension OptionsViewController {
 
     private func updateControlTemperature() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.temperatureOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.temperatureOption)")
 
         switch AppOptions.temperatureOption {
         case .imperial:
@@ -669,7 +673,7 @@ extension OptionsViewController {
 
     private func updateControlWindSpeed() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.windSpeedOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.windSpeedOption)")
 
         switch AppOptions.windSpeedOption {
         case .mph:
@@ -683,7 +687,7 @@ extension OptionsViewController {
 
     private func updateControlPressure() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.pressureOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.pressureOption)")
 
         switch AppOptions.pressureOption {
         case .mb:
@@ -697,7 +701,7 @@ extension OptionsViewController {
 
     private func updateControlTimeFormat() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.timeFormatOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.timeFormatOption)")
 
         switch AppOptions.timeFormatOption {
         case .system:
@@ -711,7 +715,7 @@ extension OptionsViewController {
 
     private func updateControlDistance() {
 
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.distanceOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.distanceOption)")
 
         switch AppOptions.distanceOption {
         case .mile:
@@ -724,17 +728,17 @@ extension OptionsViewController {
     }
 
     private func udpateCheckBoxCurrentWeatherStatusMenus() {
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.statusMenusOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.statusMenusOption)")
         checkBoxCurrentWeatherStatusMenus.state = AppOptions.statusMenusOption ? .on : .off
     }
 
     private func udpateCheckBoxProxy() {
-        log.message("[\(type(of: self))].\(#function) \(AppOptions.proxyOption)")
+        log.text("[\(type(of: self))].\(#function) \(AppOptions.proxyOption)")
         checkBoxProxy.state = AppOptions.proxyOption ? .on : .off
     }
 
     private func udpateComboBoxStatusMenusUpdatePeriod() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         comboBoxStatusMenusUpdatePeriod.removeAllItems()
 
         for item in StatusMenusUpdatePeriodOption.allCases {
@@ -748,7 +752,7 @@ extension OptionsViewController {
     }
 
     private func udpateComboBoxForMeteoData() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         comboBoxForMeteoProviders.removeAllItems()
 
         let selectedIndex = AppOptions.currentMeteoProviderOption.rawValue
@@ -761,7 +765,7 @@ extension OptionsViewController {
     }
 
     private func udpateComboBoxForGeoData() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         comboBoxForGeoProviders.removeAllItems()
 
         let selectedIndex = AppOptions.currentGeoProviderOption.rawValue
@@ -774,7 +778,7 @@ extension OptionsViewController {
     }
 
     private func updateStatusMenusViewOptions() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         let options = AppOptions.statusMenusViewOptions
 
         if isLegacy { // Legacy OS doesn't support multiline status menus items.
@@ -801,7 +805,7 @@ extension OptionsViewController {
 
     private func refreshUI() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         updateControlDarkMode()
         updateControlLanguage()

@@ -147,13 +147,13 @@ extension LoggerViewController: LoggerViewDelegate {
     // MARK: - MVPViewDelegate
 
     func setupUI() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         texViewMessages.backgroundColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)
     }
 
     func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         // view.layer?.backgroundColor = NSColor.perseusBlue.cgColor
 
@@ -169,7 +169,7 @@ extension LoggerViewController: LoggerViewDelegate {
 
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // let title = "Button: Logger".localizedValue + " — " + "Product Name".localizedValue
         let title = "Logging of the Product"

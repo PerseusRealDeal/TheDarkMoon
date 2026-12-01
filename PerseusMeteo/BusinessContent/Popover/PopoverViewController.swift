@@ -31,7 +31,7 @@ extension PopoverViewController {
 
         guard let vc = sb.instantiateInitialController() as? PopoverViewController else {
             let text = "[\(type(of: self))].\(#function)"
-            log.message(text, .fault)
+            log.text(text, .fault)
             fatalError(text)
         }
 
@@ -363,7 +363,7 @@ public class PopoverViewController: NSViewController {
 
     @objc func bookmarkTapped() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         // Add item to favorites
 
@@ -460,7 +460,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func setupUI() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Setup content size
 
@@ -535,7 +535,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         if isHighSierra {
             view.window?.appearance = DarkModeAgent.DarkModeUserChoice == .on ?
@@ -553,7 +553,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Subviews
 

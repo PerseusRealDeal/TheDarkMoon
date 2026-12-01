@@ -101,7 +101,7 @@ public class MeteoClientManager {
         shouldUseProxy = useProxy == false ? useProxyDebug : true
 
         var logText = "[\(type(of: self))].\(#function) " +
-        "proxyOption: \(useProxy) proxyDebug: \(useProxyDebug) "
+        "proxyOption: \(useProxy), proxyDebug: \(useProxyDebug) "
 
         logText += serverPort != nil ? "\(serverPort!.server):\(serverPort!.port)" : ""
         log.text(logText, .info)

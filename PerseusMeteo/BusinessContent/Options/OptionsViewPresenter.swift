@@ -35,13 +35,13 @@ class OptionsViewPresenter: MVPPresenter {
 
     init(view: OptionsViewDelegate) {
         super.init(view: view)
+        log.text("[\(type(of: self))].\(#function)")
     }
 
     // MARK: - Life Circle
 
     func viewDidLoad() {
-
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         guard let view = view as? OptionsViewDelegate else { return }
 
@@ -52,8 +52,7 @@ class OptionsViewPresenter: MVPPresenter {
     }
 
     func viewDidAppear() {
-
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         guard let view = view as? OptionsViewDelegate else { return }
 
@@ -61,8 +60,7 @@ class OptionsViewPresenter: MVPPresenter {
     }
 
     func viewWillDisappear() {
-
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         guard let view = view as? OptionsViewDelegate else { return }
 
@@ -71,9 +69,10 @@ class OptionsViewPresenter: MVPPresenter {
 
     // MARK: - Business Contract
 
-    func forceDarkMode(_ selected: Int) {
+    func forceDarkMode(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             DarkModeAgent.force(.off)
         case 1:
@@ -85,9 +84,10 @@ class OptionsViewPresenter: MVPPresenter {
         }
     }
 
-    func forceLanguage(_ selected: Int) {
+    func forceLanguage(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.languageOption = .en
         case 1:
@@ -101,9 +101,10 @@ class OptionsViewPresenter: MVPPresenter {
         LanguageSwitcher.switchLanguageIfNeeded(AppOptions.languageOption)
     }
 
-    func forceTimeFormat(_ selected: Int) {
+    func forceTimeFormat(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.timeFormatOption = .hour24
         case 1:
@@ -117,13 +118,12 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
-    func forceTemperatureUnit(_ selected: Int) {
+    func forceTemperatureUnit(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.temperatureOption = .standard
         case 1:
@@ -137,13 +137,12 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
-    func forceWindSpeedUnit(_ selected: Int) {
+    func forceWindSpeedUnit(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.windSpeedOption = .ms
         case 1:
@@ -157,13 +156,12 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
-    func forcePressureUnit(_ selected: Int) {
+    func forcePressureUnit(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.pressureOption = .hPa
         case 1:
@@ -177,13 +175,12 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
-    func forceDistanceUnit(_ selected: Int) {
+    func forceDistanceUnit(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        switch selected {
+        switch index {
         case 0:
             AppOptions.distanceOption = .kilometre
         case 1:
@@ -195,11 +192,10 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceProxy(_ credentials: PerseusProxyLoginPassword? = nil) {
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         AppGlobals.notificationCenter.post(
             Notification.init(
@@ -208,20 +204,22 @@ class OptionsViewPresenter: MVPPresenter {
                 userInfo: credentials == nil ? nil : ["credentials": credentials!]
             )
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenus(_ turned: Bool) {
+        log.text("[\(type(of: self))].\(#function) \(turned)", .notice)
+
         AppOptions.statusMenusOption = turned
         AppGlobals.notificationCenter.post(
             Notification.init(name: .updateCurrentWeatherByTimerCommand)
         )
 
-        log.message("[\(type(of: self))].\(#function)", .info)
+        log.text("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenusUpdatePeriod(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let period = StatusMenusUpdatePeriodOption(rawValue: index)
         else {
@@ -233,20 +231,20 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .updateCurrentWeatherByTimerCommand)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenusTwoLines(_ turned: Bool) {
+        log.text("[\(type(of: self))].\(#function) \(turned)", .notice)
+
         AppOptions.statusMenusViewOptions.twoLines = turned
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenusSecondLine(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let parameter = MeteoParameter(rawValue: index)
         else {
@@ -258,11 +256,11 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenusToolTipLeft(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let parameter = MeteoParameter(rawValue: index)
         else {
@@ -274,11 +272,11 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceStatusMenusToolTipRight(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let parameter = MeteoParameter(rawValue: index)
         else {
@@ -290,11 +288,11 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceMeteoDataProviderSelected(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let currentMeteoProvider = MeteoProvider(rawValue: index)
         else {
@@ -307,10 +305,11 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func forceGeoDataProviderSelected(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
+
         guard
             let currentGeoProvider = GeoCodingProvider(rawValue: index)
         else {
@@ -323,10 +322,10 @@ class OptionsViewPresenter: MVPPresenter {
         AppGlobals.notificationCenter.post(
             Notification.init(name: .meteoDataOptionsNotification)
         )
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 
     func resetToDefaults() {
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         let ud = AppGlobals.userDefaults
 
@@ -357,7 +356,5 @@ class OptionsViewPresenter: MVPPresenter {
         nc.post(Notification.init(name: .proxyCredentialsChangedNotification))
 
         LanguageSwitcher.switchLanguageIfNeeded(AppOptions.languageOption)
-
-        log.message("[\(type(of: self))].\(#function)", .info)
     }
 }

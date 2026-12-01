@@ -35,7 +35,7 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
     public func getForecastDays(from dictionary: [String: Any]) -> [ForecastDay]? {
 
         count += 1
-        log.message("[\(type(of: self))].\(#function) \(count)")
+        log.text("[\(type(of: self))].\(#function) \(count)")
 
         guard
             let timezone = getTimeZone(from: dictionary),
@@ -44,14 +44,14 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
             let hourly = dictionary["hourly"] as? [String: Any],
             let hourlyTime = hourly["time"] as? [Int?]
         else {
-            log.message("[\(type(of: self))].\(#function) \(count)", .error)
+            log.text("[\(type(of: self))].\(#function) \(count)", .error)
             return nil
         }
 
         // TODO: Problem: What if time item in null?
 
         let hoursInTimeZone = hourlyTime.map { prepareTimeInTimeZone($0, timezone) }
-        // log.message("\(hoursInTimeZone)")
+        // log.text("\(hoursInTimeZone)")
 
         var forecastDays = [ForecastDay]()
 
@@ -67,12 +67,12 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
                 continue
             }
 
-            // log.message("\(dayInTimeZone)")
+            // log.text("\(dayInTimeZone)")
 
             let hoursIndices = hoursInTimeZone.indices.filter {
 
                 if let item = hoursInTimeZone[$0] {
-                    // log.message("\(item)")
+                    // log.text("\(item)")
                     return item.hasPrefix(dayInTimeZone)
                 }
                 return false
@@ -82,7 +82,7 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
                 continue
             }
 
-            // log.message("\(hoursIndices)")
+            // log.text("\(hoursIndices)")
 
             let hours = getHours(hoursIndices, hourly, timezone)
 
@@ -128,7 +128,7 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
                           _ hours: [String: Any],
                           _ timeoffset: Int) -> [ForecastHour] {
 
-        // log.message("min\(timeIndices.min()!) max\(timeIndices.max()!)")
+        // log.text("min\(timeIndices.min()!) max\(timeIndices.max()!)")
 
         var forecastHours = [ForecastHour]()
 
@@ -289,7 +289,7 @@ public func prepareOpenMeteoForecastHourData(_ index: Int,
                                              _ hours: [String: Any]) -> MeteoGroupData {
 
     count += 1
-    // log.message("\(#function): called \(count)")
+    // log.text("\(#function) Called \(count)")
 
     // Set titles up
 

@@ -51,13 +51,13 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
                     return code.description
 
                 } else {
-                    log.message("\(#function) [id] doesn't exist", .error)
+                    log.text("\(#function) [id] doesn't exist", .error)
                 }
             } else {
-                log.message("\(#function) weather.first wrong", .error)
+                log.text("\(#function) weather.first wrong", .error)
             }
         } else {
-            log.message("\(#function) \"weather\" doesn't exist", .error)
+            log.text("\(#function) \"weather\" doesn't exist", .error)
         }
 
         return nil
@@ -76,13 +76,13 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
                     return "OW_\(icon)"
 
                 } else {
-                    log.message("[\(type(of: self))].\(#function) [id.icon] mistaken", .error)
+                    log.text("[\(type(of: self))].\(#function) [id.icon] mistaken", .error)
                 }
             } else {
-                log.message("[\(type(of: self))].\(#function) weather.first mistaken", .error)
+                log.text("[\(type(of: self))].\(#function) weather.first mistaken", .error)
             }
         } else {
-            log.message("[\(type(of: self))].\(#function) \"weather\" doesn't exist", .error)
+            log.text("[\(type(of: self))].\(#function) \"weather\" doesn't exist", .error)
         }
 
         return nil
@@ -91,7 +91,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func temperature(from dictionary: [String: Any]) -> String? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
             return nil
         }
 
@@ -103,7 +103,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func temperatureFeelsLike(from dictionary: [String: Any]) -> String? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
             return nil
         }
 
@@ -115,7 +115,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func temperatureMinimum(from dictionary: [String: Any]) -> String? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
             return nil
         }
 
@@ -127,7 +127,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func temperatureMaximum(from dictionary: [String: Any]) -> String? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .error)
             return nil
         }
 
@@ -139,7 +139,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func windSpeed(from dictionary: [String: Any]) -> String? {
 
         guard let wind = dictionary["wind"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
             return nil
         }
 
@@ -151,7 +151,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func windGusts(from dictionary: [String: Any]) -> String? {
 
         guard let wind = dictionary["wind"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
             return nil
         }
 
@@ -163,7 +163,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func windDirection(from dictionary: [String: Any]) -> String? {
 
         guard let wind = dictionary["wind"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"wind\" doesn't exist", .notice)
             return nil
         }
 
@@ -175,7 +175,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func pressure(from dictionary: [String: Any]) -> String? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .notice)
             return nil
         }
 
@@ -187,7 +187,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func humidity(from dictionary: [String: Any]) -> Int? {
 
         guard let main = dictionary["main"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"main\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"main\" doesn't exist", .notice)
             return nil
         }
 
@@ -199,7 +199,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func cloudiness(from dictionary: [String: Any]) -> Int? {
 
         guard let clouds = dictionary["clouds"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"clouds\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"clouds\" doesn't exist", .notice)
             return nil
         }
 
@@ -211,7 +211,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func sunrise(from dictionary: [String: Any]) -> Int? {
 
         guard let sys = dictionary["sys"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"sys\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"sys\" doesn't exist", .notice)
             return nil
         }
 
@@ -223,7 +223,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func sunset(from dictionary: [String: Any]) -> Int? {
 
         guard let sys = dictionary["sys"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"sys\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"sys\" doesn't exist", .notice)
             return nil
         }
 
@@ -259,7 +259,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func rain(from dictionary: [String: Any]) -> Double? {
 
         guard let rain = dictionary["rain"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"rain\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"rain\" doesn't exist", .notice)
             return nil
         }
 
@@ -271,7 +271,7 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
     public func snow(from dictionary: [String: Any]) -> Double? {
 
         guard let snow = dictionary["snow"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) \"snow\" doesn't exist", .notice)
+            log.text("[\(type(of: self))].\(#function) \"snow\" doesn't exist", .notice)
             return nil
         }
 
@@ -292,13 +292,13 @@ public class CurrentOpenWeatherParser: CurrentParserProtocol {
                     value = WeatherConditions(code: code, name: icon)
 
                 } else {
-                    log.message("\(#function) [id.icon] mistaken", .error)
+                    log.text("\(#function) [id.icon] mistaken", .error)
                 }
             } else {
-                log.message("\(#function) weather.first wrong", .error)
+                log.text("\(#function) weather.first wrong", .error)
             }
         } else {
-            log.message("\(#function) \"weather\" mistaken", .error)
+            log.text("\(#function) \"weather\" mistaken", .error)
         }
 
         guard let conditions = value else { return MeteoFactsDefaults.weatherConditions }
@@ -343,7 +343,7 @@ public func mappedOpenWeatherIcon(_ id: Int, _ icon: String) -> String {
         iconName = AppGlobals.statusMenusButtonIconName
     }
 
-    log.message(#function + " \(icon) " + iconName)
+    log.text(#function + " \(icon) " + iconName)
 
     return iconName
 }

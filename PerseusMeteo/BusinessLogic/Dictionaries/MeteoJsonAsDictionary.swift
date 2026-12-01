@@ -29,7 +29,7 @@ public class MeteoJsonAsDictionary {
 
     public var jsonAsDictionary: [String: Any]? { // JSON as Dictionary
 
-        log.message("[\(type(of: self))].\(#function): Property called", .info)
+        log.text("[\(type(of: self))].\(#function) Invoked")
 
         guard let source = jsonPath, let jsonDataSource = source()?.0 else { return nil }
 
@@ -37,21 +37,21 @@ public class MeteoJsonAsDictionary {
 
         do {
             let object = try JSONSerialization.jsonObject(with: jsonDataSource, options: opts)
-            let logMsg = "[\(type(of: self))].\(#function): JSON data serialized"
-
-            log.message(logMsg, .info)
+            log.text("[\(type(of: self))].\(#function) Json serialized", .info)
 
             guard
                 let dictionary = object as? [String: Any]
             else {
-                log.message("[\(type(of: self))].\(#function): Can't go as Dictionary", .error)
+                log.text("[\(type(of: self))].\(#function) Can't go as Dictionary", .error)
                 return nil
             }
 
             return dictionary
 
         } catch {
-            log.message("[\(type(of: self))].\(#function): Wrong JSON data\n\(error)", .error)
+            let logText = "[\(type(of: self))].\(#function) Serialization went wrong: \(error)"
+            log.text(logText, .error)
+
             return nil
         }
     }

@@ -131,7 +131,7 @@ class LanguageSwitcher: NSObject {
         }
 
         let switching = "from \(currentUserChoice.code) to \(switchToLanguage)"
-        // log.message("[\(type(of: self))].\(#function) - \(switching)")
+        // log.text("[\(type(of: self))].\(#function) - \(switching)")
 
         // Update bundle for selected language
         guard let path = Bundle.main.path(forResource: switchToLanguage, ofType: "lproj")

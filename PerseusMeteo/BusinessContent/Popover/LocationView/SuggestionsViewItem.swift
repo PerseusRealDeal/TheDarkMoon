@@ -119,7 +119,7 @@ class SuggestionsViewItem: NSCollectionViewItem {
 
     public override func mouseDown(with event: NSEvent) {
         super.mouseDown(with: event)
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
         mouseTapped()
     }
 

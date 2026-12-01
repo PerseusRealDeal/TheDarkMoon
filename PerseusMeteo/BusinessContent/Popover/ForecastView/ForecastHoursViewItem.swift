@@ -84,7 +84,7 @@ class ForecastHoursViewItem: NSCollectionViewItem {
 
         guard let hour = self.data else { return }
 
-        // log.message("[\(type(of: self))].\(#function) hour \(hour.label)")
+        // log.text("[\(type(of: self))].\(#function) hour \(hour.label)")
 
         /*
         textField?.stringValue = hour.label

@@ -48,20 +48,20 @@ extension String {
         let opts: JSONSerialization.ReadingOptions = [.mutableContainers]
 
         guard let jsonData = self.data(using: .utf16) else {
-            log.message("\(#function): jsonData", .error)
+            log.text("\(#function) jsonData using .utf16", .error)
             return Data()
         }
 
         do {
             let object = try JSONSerialization.jsonObject(with: jsonData, options: opts)
-            // log.message("\(#function): serialized", .info)
+            // log.text("\(#function): serialized")
 
             let data = try JSONSerialization.data(withJSONObject: object)
-            // log.message("\(#function):\n\(data.prettyPrinted ?? "")", .info)
+            // log.text("\(#function):\n\(data.prettyPrinted ?? "")")
 
             return data
         } catch let error as NSError {
-            log.message("\(#function): \(error.debugDescription)", .error)
+            log.text("\(#function): \(error.debugDescription)", .error)
         }
 
         return Data()

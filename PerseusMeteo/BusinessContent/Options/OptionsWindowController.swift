@@ -26,8 +26,7 @@ extension OptionsWindowController {
             let vc = screen.contentViewController as? OptionsViewController
         else {
             let text = "[\(type(of: self))].\(#function)"
-            log.message(text, .error)
-            fatalError(text)
+            log.text(text, .error); fatalError(text)
         }
 
         vc.presenter = OptionsViewPresenter(view: vc)
@@ -53,7 +52,7 @@ public class OptionsWindowController: NSWindowController, NSWindowDelegate {
     public override func awakeFromNib() {
         super.awakeFromNib()
 
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
 
         let nc = AppGlobals.notificationCenter
 
@@ -69,7 +68,7 @@ public class OptionsWindowController: NSWindowController, NSWindowDelegate {
 
     public func windowShouldClose(_ sender: NSWindow) -> Bool {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         self.window?.orderOut(sender)
         return false

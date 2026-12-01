@@ -58,17 +58,17 @@ class ForecastView: NSView {
 /*
     override func viewWillDraw() {
         super.viewWillDraw()
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
     }
 
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
     }
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
     }
 */
     override init(frame: CGRect) {
@@ -83,7 +83,7 @@ class ForecastView: NSView {
 
     private func commonInit() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Create a new instance from *xib and reference it to contentView outlet.
 
@@ -91,11 +91,11 @@ class ForecastView: NSView {
             let className = type(of: self).className().components(separatedBy: ".").last,
             let nib = NSNib(nibNamed: className, bundle: Bundle(for: type(of: self)))
         else {
-            let text = "[\(type(of: self))].\(#function) No nib loaded."
-            log.message(text, .fault); fatalError(text)
+            let text = "[\(type(of: self))].\(#function) No nib loaded"
+            log.text(text, .fault); fatalError(text)
         }
 
-        // log.message("[\(type(of: self))].\(#function) \(className)")
+        // log.text("[\(type(of: self))].\(#function) \(className)")
 
         nib.instantiate(withOwner: self, topLevelObjects: nil)
 
@@ -155,7 +155,7 @@ class ForecastView: NSView {
 
     public func reloadData(saveSelection: Bool = false) {
 
-        log.message("[\(type(of: self))].\(#function)", .debug)
+        log.text("[\(type(of: self))].\(#function)")
 
         // dataSource.refresh()
 
@@ -172,8 +172,8 @@ class ForecastView: NSView {
 
         viewForecastDays.selectItems(at: indexes, scrollPosition: .top)
 
-        // let logmsg = "[\(type(of: self))].\(#function) The first day selected."
-        // log.message(logmsg, .debug)
+        // let logText = "[\(type(of: self))].\(#function) The first day selected"
+        // log.text(logText)
     }
 
     // TODO: - Select the nearest hour to current hour automatically on data loaded event.
@@ -187,10 +187,10 @@ class ForecastView: NSView {
         let daySelected = viewForecastDays.selectionIndexPaths
 
         if !forecastReader.forecastDays.isEmpty {
-            // log.message("[\(type(of: self))].\(#function) ForecastDays not empty.")
+            // log.text("[\(type(of: self))].\(#function) ForecastDays not empty")
 
             if !forecastReader.forecastDays[0].hours.isEmpty {
-                // log.message("[\(type(of: self))].\(#function) Hours not empty.")
+                // log.text("[\(type(of: self))].\(#function) Hours not empty")
 
                 if let daySelectedIndex = daySelected.first {
                     let index = daySelectedIndex.item
@@ -207,7 +207,7 @@ class ForecastView: NSView {
             }
         }
 
-        log.message("[\(type(of: self))].\(#function) The first hour selected.")
+        log.text("[\(type(of: self))].\(#function) The first hour selected", .notice)
     }
 
     // MARK: - Realization
@@ -222,7 +222,7 @@ class ForecastView: NSView {
             viewForecastDays.selectItems(at: paths, scrollPosition: .nearestHorizontalEdge)
         }
 
-        log.message("[\(type(of: self))].\(#function) Days collection reloaded.")
+        log.text("[\(type(of: self))].\(#function) Days collection reloaded")
     }
 
     private func reloadHoursCollection(selectionSaved: Bool) {
@@ -251,12 +251,12 @@ class ForecastView: NSView {
         let indexHour = paths.first
 
         if !forecastReader.forecastDays.isEmpty && indexDay != nil {
-            // log.message("[\(type(of: self))].\(#function) forecastDays not empty")
+            // log.text("[\(type(of: self))].\(#function) forecastDays not empty")
 
             let dayItem = indexDay!.item
 
             if !forecastReader.forecastDays[dayItem].hours.isEmpty && indexHour != nil {
-                // log.message("[\(type(of: self))].\(#function) hours not empty")
+                // log.text("[\(type(of: self))].\(#function) hours not empty")
 
                 let hourItem = indexHour!.item
                 let item = forecastReader.forecastDays[dayItem].hours[hourItem]
@@ -267,7 +267,7 @@ class ForecastView: NSView {
         }
 
         // viewMeteoGroup.reload()
-        log.message("[\(type(of: self))].\(#function) Hours collection reloaded.")
+        log.text("[\(type(of: self))].\(#function) Hours collection reloaded")
     }
 }
 
@@ -280,7 +280,7 @@ extension ForecastView: NSCollectionViewDataSource {
     func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection
         section: Int) -> Int {
 
-        // log.message("[\(type(of: self))].\(#function) : \(dataSource.forecastDays.count)")
+        // log.text("[\(type(of: self))].\(#function) : \(dataSource.forecastDays.count)")
 
         // Amount of items in the Forecast Days collection.
 
@@ -322,7 +322,7 @@ extension ForecastView: NSCollectionViewDataSource {
             let index = (indexPath as NSIndexPath).item
             var data = forecastReader.forecastDays[index]
 
-            // log.message("day \(index) : \(dataSource.forecastDays.count)", .info)
+            // log.text("day \(index) : \(dataSource.forecastDays.count)")
 
             data.title = "\(index)"
 
@@ -355,7 +355,7 @@ extension ForecastView: NSCollectionViewDataSource {
                 let index = (indexPath as NSIndexPath).item
                 var data = day.hours[index]
 
-                // log.message("hour \(index) : \(dataSource.forecastDays.count)", .info)
+                // log.text("hour \(index) : \(dataSource.forecastDays.count)")
 
                 data.title = "\(index)"
 
@@ -383,7 +383,7 @@ extension ForecastView: NSCollectionViewDelegate {
     func collectionView(_ collectionView: NSCollectionView,
                         didSelectItemsAt indexPaths: Set<IndexPath>) {
 
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
 
         if collectionView.identifier == daysID {
             viewMeteoGroup.data = MeteoGroupData()
@@ -425,7 +425,7 @@ extension ForecastView {
 
     public func makeup() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         if isHighSierra {
             self.appearance = LIGHT_APPEARANCE_DEFAULT_IN_USE
@@ -461,7 +461,7 @@ extension ForecastView {
 
     public func localize() {
 
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
 
         forecastReader.refreshData()
         reloadData(saveSelection: true)

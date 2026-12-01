@@ -33,7 +33,7 @@ class PopoverViewPresenter: MVPPresenter {
 
     func viewDidLoad() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         view?.setupUI()
 
@@ -50,7 +50,7 @@ class PopoverViewPresenter: MVPPresenter {
 
     func performFetchMeteo(_ category: MeteoDataCategory) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         switch category {
         case .currentWeather:
@@ -66,7 +66,7 @@ class PopoverViewPresenter: MVPPresenter {
 
     func performCancellation(_ category: MeteoDataCategory) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         switch category {
         case .currentWeather:

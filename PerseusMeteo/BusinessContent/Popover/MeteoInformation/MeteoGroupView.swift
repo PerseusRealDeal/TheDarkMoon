@@ -62,7 +62,7 @@ class MeteoGroupView: NSView {
 
         super.init(coder: coder)
 
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
 
         // Create a new instance from *xib and reference it to contentView outlet.
 
@@ -70,11 +70,11 @@ class MeteoGroupView: NSView {
             let className = type(of: self).className().components(separatedBy: ".").last,
             let nib = NSNib(nibNamed: className, bundle: Bundle(for: type(of: self)))
         else {
-                let text = "[\(type(of: self))].\(#function) No nib loaded."
-            log.message(text, .fault); fatalError(text)
+            let text = "[\(type(of: self))].\(#function) No nib loaded"
+            log.text(text, .fault); fatalError(text)
         }
 
-        // log.message("[\(type(of: self))].\(#function) \(className)")
+        // log.text("[\(type(of: self))].\(#function) \(className)")
 
         nib.instantiate(withOwner: self, topLevelObjects: nil)
 

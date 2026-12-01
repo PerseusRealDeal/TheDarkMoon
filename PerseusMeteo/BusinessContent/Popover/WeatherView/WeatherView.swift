@@ -69,7 +69,7 @@ class WeatherView: NSView {
     override func awakeFromNib() {
         super.awakeFromNib()
 
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
 
         // localize()
         startProgressIndicator = false
@@ -87,18 +87,18 @@ class WeatherView: NSView {
 
     private func commonInit() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Create a new instance from *xib and reference it to viewContent outlet.
 
         guard let className = type(of: self).className().components(separatedBy: ".").last,
               let nib = NSNib(nibNamed: className, bundle: Bundle(for: type(of: self)))
         else {
-            let text = "[\(type(of: self))].\(#function) No nib loaded."
-            log.message(text, .fault); fatalError(text)
+            let text = "[\(type(of: self))].\(#function) No nib loaded"
+            log.text(text, .fault); fatalError(text)
         }
 
-        // log.message("[\(type(of: self))].\(#function) \(className)")
+        // log.text("[\(type(of: self))].\(#function) \(className)")
 
         nib.instantiate(withOwner: self, topLevelObjects: nil)
 
@@ -134,7 +134,7 @@ class WeatherView: NSView {
 
     public func reloadData() {
 
-        log.message("[\(type(of: self))].\(#function)", .debug)
+        log.text("[\(type(of: self))].\(#function)")
 
         // Temperature, Weather Description, and Icon
 
@@ -336,8 +336,7 @@ extension WeatherView {
 
     public func makeup() {
 
-        // log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
-        log.message("[\(type(of: self))].\(#function)", .debug)
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         let isDarkModeInLight = DarkModeAgent.shared.style == .light
         let imageName = weatherReader.weatherIconName.symbolName(isLight: isDarkModeInLight)
@@ -394,7 +393,7 @@ extension WeatherView {
 
 extension WeatherView {
     public func localize() {
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
         reloadData()
     }
 }

@@ -342,8 +342,7 @@ class AppOptions {
             let limit = PROXY_CREDENTIALS_TEXT_LIMIT
 
             if text.count > limit {
-                let logMsg = "[\(type(of: self))].\(#function): The line is out of length"
-                log.message(logMsg, .error)
+                log.text("[\(type(of: self))].\(#function) Out of length", .error)
             }
 
             return secret
@@ -362,10 +361,20 @@ class AppOptions {
 
             if value.isEmpty {
                 // Remove secret
-                try? defender.remove(credentials)
+                do {
+                    try defender.remove(credentials)
+                    log.text("[\(type(of: self))].\(#function) Removed", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             } else {
                 // Save secret
-                try? defender.save(credentials)
+                do {
+                    try defender.save(credentials)
+                    log.text("[\(type(of: self))].\(#function) Saved", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             }
         }
     }
@@ -399,8 +408,7 @@ class AppOptions {
             let limit = OPEN_WEATHER_API_KEY_TEXT_LIMIT
 
             if text.count > limit {
-                let logMsg = "[\(type(of: self))].\(#function): The line is out of length"
-                log.message(logMsg, .error)
+                log.text("[\(type(of: self))].\(#function) Out of length", .error)
             }
 
             return secret
@@ -419,11 +427,20 @@ class AppOptions {
 
             if value.isEmpty {
                 // Remove secret
-                try? defender.remove(credentials)
+                do {
+                    try defender.remove(credentials)
+                    log.text("[\(type(of: self))].\(#function) Removed", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             } else {
                 // Save secret
-                try? defender.save(credentials)
-                log.message("SAVED", .debug)
+                do {
+                    try defender.save(credentials)
+                    log.text("[\(type(of: self))].\(#function) Saved", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             }
         }
     }
@@ -596,7 +613,7 @@ extension AppOptions {
 
     public static func removeAll() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         let ud = AppGlobals.userDefaults
 

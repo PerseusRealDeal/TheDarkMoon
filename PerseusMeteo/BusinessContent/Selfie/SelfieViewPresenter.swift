@@ -61,7 +61,7 @@ class SelfieViewPresenter: MVPPresenter {
 
     func viewDidLoad() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         view?.setupUI()
 

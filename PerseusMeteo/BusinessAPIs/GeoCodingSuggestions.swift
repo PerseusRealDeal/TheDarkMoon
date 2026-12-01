@@ -19,7 +19,7 @@ import Foundation
 
 public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info)
+    // log.text("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()
@@ -38,16 +38,16 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
                 results = arrayObjects
 
             } else {
-                log.message("There are no suggestions received".localizedValue,
-                            .notice, .custom, .enduser)
+                let message = "There are no suggestions received".localizedValue
+                log.message(message, .notice, .custom, .enduser)
                 return nil
             }
         } else {
-            log.message("\(#function) Open-Meteo response can't go as dictionary", .error)
+            log.text("\(#function) Open-Meteo response can't go as dictionary", .error)
             return nil
         }
     } catch {
-        log.message("\(#function) Open-Meteo response can't go as json", .error)
+        log.text("\(#function) Open-Meteo response can't go as json", .error)
         return nil
     }
 
@@ -87,7 +87,7 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
 
 public func suggestionsOpenWeather(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info)
+    // log.text("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()

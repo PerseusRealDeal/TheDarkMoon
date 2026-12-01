@@ -36,14 +36,14 @@ class MouseTrackingAreaView: NSView {
 
     override func mouseEntered(with event: NSEvent) {
         super.mouseEntered(with: event)
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
         SuggestionsView.single?.deselectAllItems()
         suggestionsViewItem?.isSelected = true
     }
 
     override func mouseExited(with event: NSEvent) {
         super.mouseExited(with: event)
-        // log.message("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)")
         suggestionsViewItem?.isSelected = false
     }
 }

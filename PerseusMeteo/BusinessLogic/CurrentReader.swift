@@ -73,7 +73,7 @@ public class CurrentReader: MeteoSourceReader {
             return MeteoFactsDefaults.weatherIconName
         }
 
-        log.message(#function + " \(value)", .info)
+        log.text("[\(type(of: self))].\(#function) \(value)")
 
         return value
     }
