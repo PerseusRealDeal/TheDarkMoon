@@ -37,7 +37,7 @@ public enum PerseusKeyChainError: Error, CustomStringConvertible {
     public var description: String {
         switch self {
         case .noData:
-            return "Nothing of queried data is found"
+            return "Nothing of data required is found"
         case .string2DataError:
             return "Getting data of string went wrong"
         case .unhandledError( _:):

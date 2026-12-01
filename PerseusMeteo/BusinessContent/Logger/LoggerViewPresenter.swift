@@ -146,10 +146,10 @@ class LoggerViewPresenter: MVPPresenter {
         }
     }
 
-    func forceFormat(_ stringFormat: String) {
-        log.text("[\(type(of: self))].\(#function) \(stringFormat)", .notice)
+    func forceFormat(_ number: Int) {
+        log.text("[\(type(of: self))].\(#function) \(number)", .notice)
 
-        guard let item = PerseusLogger.MessageFormat(rawValue: stringFormat)
+        guard let item = PerseusLogger.MessageFormat(rawValue: abs(number - 3))
         else {
             log.text("[\(type(of: self))].\(#function)", .error)
             return

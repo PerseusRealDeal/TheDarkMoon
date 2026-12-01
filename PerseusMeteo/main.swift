@@ -17,7 +17,7 @@ import Cocoa
 
 // MARK: - The logger
 
-let report = PerseusLogger.Report()
+let report = PerseusLogger.Report(limited: 30000)
 
 log.turned = .on
 

@@ -670,7 +670,7 @@ public func getRainSnow(_ source: [String: Any]) -> String {
             log.text("\(#function)[snow] [3h]", .error)
         }
     } else {
-        log.text("\(#function) No tags [rain], [snow]", .notice)
+        // log.text("\(#function) No tags [rain], [snow]")
     }
 
     return rainsnow.0.isEmpty ?
@@ -723,7 +723,7 @@ public func getRainSnow(from source: [String: Any]) -> (Double, String, Double)?
             log.text("\(#function) [snow] [3h]", .error)
         }
     } else {
-        log.text("\(#function) No tags [rain], [snow]", .notice)
+        // log.text("\(#function) No tags [rain], [snow]")
     }
 
     return precipitation

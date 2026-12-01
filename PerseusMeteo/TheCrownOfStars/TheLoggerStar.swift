@@ -1,6 +1,6 @@
 //
 //  TheLoggerStar.swift
-//  Version: 1.7.2
+//  Version: 1.7.3
 //
 //  Standalone ConsolePerseusLogger.
 //
@@ -146,18 +146,18 @@ public class PerseusLogger {
     }
 
     public enum Output: String, Decodable, CaseIterable {
-        case standard // In Use: Swift.print("").
+        case standard   // In Use: Swift.print("").
         case consoleapp // In Use: Logger structure from iOS 14.0, macOS 11.0, NSLog otherwise.
-        case custom // In Use: customActionOnMessage?(_:).
+        case custom     // In Use: customActionOnMessage?(_:).
     }
 
-    // log.message("Notification...", .notice, .custom, .enduser)
+    // log.message("an end-user message", .notice, .custom, .enduser)
     public enum User: String, Decodable, CaseIterable {
-        case enduser // Ignores status turned == .off; level == .notice is recommended.
-        case operative
+        case enduser    // Ignores status turned == .off; level == .notice is recommended.
+        case operative  // Default.
     }
 
-    public enum Level: Int, CustomStringConvertible, Decodable, CaseIterable {
+    public enum Level: Int, Decodable, CaseIterable, CustomStringConvertible {
 
         public var description: String {
             switch self {
@@ -196,9 +196,20 @@ public class PerseusLogger {
         case decimal
     }
 
-    public enum MessageFormat: String, Decodable, CaseIterable {
+    public enum MessageFormat: Int, Decodable, CaseIterable, CustomStringConvertible {
 
-        case short // Depends on message details visibility flags.
+        public var description: String {
+            switch self {
+            case .short:
+                return "SHORT"
+            case .full:
+                return "FULL"
+            case .textonly:
+                return "TEXT ONLY"
+            }
+        }
+
+        case short    = 3 // Depends on message details visibility flags.
 
 // marks true, time false, owner false, directives false
 // [DEBUG] message
@@ -227,11 +238,12 @@ public class PerseusLogger {
 // marks false, time false, owner false, directives false
 // message
 
-        case full // Forcefully. No matter what message details visibility flags are.
+        case full     = 2 // Forcefully. No matter what message details visibility flags are.
 // [DEBUG] [2025-04-17] [20:31:53:630918979] [6317:0x2519d] message, file: File.swift, line: 29
 
-        case textonly // Forcefully. No matter what message details visibility flags are.
+        case textonly = 1 // Forcefully. No matter what message details visibility flags are.
 // message
+
     }
 
     public enum LineMode {
@@ -648,7 +660,7 @@ private let debugRoutineProfile =
     "output"      : "standard",
     "subsecond"   : "nanosecond",
     "tidnumber"   : "hexadecimal",
-    "format"      : "short",
+    "format"      : 3,
     "marks"       : true,
     "time"        : true,
     "owner"       : false,
@@ -667,7 +679,7 @@ private let debugConcurrencyProfile =
     "output"      : "standard",
     "subsecond"   : "nanosecond",
     "tidnumber"   : "hexadecimal",
-    "format"      : "short",
+    "format"      : 3,
     "marks"       : false,
     "time"        : false,
     "owner"       : true,
@@ -686,7 +698,7 @@ private let defaultDebugProfile =
     "output"      : "standard",
     "subsecond"   : "nanosecond",
     "tidnumber"   : "hexadecimal",
-    "format"      : "short",
+    "format"      : 3,
     "marks"       : true,
     "time"        : false,
     "owner"       : false,

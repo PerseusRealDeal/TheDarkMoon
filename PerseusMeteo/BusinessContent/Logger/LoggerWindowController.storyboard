@@ -40,17 +40,17 @@
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <scrollView borderType="none" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" horizontalScrollElasticity="none" translatesAutoresizingMaskIntoConstraints="NO" id="4uD-je-v1e">
-                                <rect key="frame" x="110" y="40" width="760" height="301"/>
+                                <rect key="frame" x="120" y="40" width="750" height="301"/>
                                 <clipView key="contentView" id="ta0-vY-Xbf">
-                                    <rect key="frame" x="0.0" y="0.0" width="760" height="301"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="750" height="301"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <textView editable="NO" importsGraphics="NO" richText="NO" verticallyResizable="YES" spellingCorrection="YES" smartInsertDelete="YES" id="PPo-gV-iDw">
-                                            <rect key="frame" x="0.0" y="0.0" width="760" height="301"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="750" height="301"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                            <size key="minSize" width="760" height="301"/>
+                                            <size key="minSize" width="750" height="301"/>
                                             <size key="maxSize" width="760" height="10000000"/>
                                             <color key="insertionPointColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                         </textView>
@@ -61,7 +61,7 @@
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                                 <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="Vf7-8p-en1">
-                                    <rect key="frame" x="744" y="0.0" width="16" height="301"/>
+                                    <rect key="frame" x="734" y="0.0" width="16" height="301"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                             </scrollView>
@@ -90,7 +90,7 @@
                                 </connections>
                             </button>
                             <comboBox verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Mvl-Ks-h3G">
-                                <rect key="frame" x="10" y="211" width="93" height="25"/>
+                                <rect key="frame" x="10" y="201" width="103" height="25"/>
                                 <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" completes="NO" numberOfVisibleItems="5" id="gsy-mg-hqE">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -106,7 +106,7 @@
                                 </connections>
                             </comboBox>
                             <comboBox verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Sp5-n0-LSD">
-                                <rect key="frame" x="10" y="166" width="93" height="25"/>
+                                <rect key="frame" x="10" y="156" width="103" height="25"/>
                                 <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" completes="NO" numberOfVisibleItems="5" id="HaJ-Jx-qIc">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -122,7 +122,7 @@
                                 </connections>
                             </comboBox>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hgd-13-dsY">
-                                <rect key="frame" x="8" y="239" width="40" height="16"/>
+                                <rect key="frame" x="8" y="229" width="40" height="16"/>
                                 <textFieldCell key="cell" lineBreakMode="clipping" title="Level:" id="pXD-im-9H0">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -130,7 +130,7 @@
                                 </textFieldCell>
                             </textField>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZK7-SY-ZL8">
-                                <rect key="frame" x="8" y="194" width="51" height="16"/>
+                                <rect key="frame" x="8" y="184" width="51" height="16"/>
                                 <textFieldCell key="cell" lineBreakMode="clipping" title="Format:" id="0d1-Qg-NeP">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -178,7 +178,7 @@
                                 </connections>
                             </button>
                             <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="dHs-Ya-7tg">
-                                <rect key="frame" x="20" y="265" width="70" height="70"/>
+                                <rect key="frame" x="20" y="255" width="80" height="80"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="dHs-Ya-7tg" secondAttribute="height" multiplier="1:1" id="sUY-F9-xZK"/>
                                 </constraints>
@@ -227,7 +227,7 @@
                             <constraint firstItem="dHs-Ya-7tg" firstAttribute="leading" secondItem="l6X-2e-Dmj" secondAttribute="leading" constant="20" id="AJP-O6-bWP"/>
                             <constraint firstItem="Sp5-n0-LSD" firstAttribute="leading" secondItem="l6X-2e-Dmj" secondAttribute="leading" constant="10" id="BvZ-fE-e3H"/>
                             <constraint firstItem="Mvl-Ks-h3G" firstAttribute="leading" secondItem="l6X-2e-Dmj" secondAttribute="leading" constant="10" id="HU5-m3-fuw"/>
-                            <constraint firstItem="4uD-je-v1e" firstAttribute="leading" secondItem="l6X-2e-Dmj" secondAttribute="leading" constant="110" id="Hu3-Q4-xdo"/>
+                            <constraint firstItem="4uD-je-v1e" firstAttribute="leading" secondItem="l6X-2e-Dmj" secondAttribute="leading" constant="120" id="Hu3-Q4-xdo"/>
                             <constraint firstItem="4uD-je-v1e" firstAttribute="top" secondItem="l6X-2e-Dmj" secondAttribute="top" constant="39" id="MrC-Nq-bFU"/>
                             <constraint firstAttribute="trailing" secondItem="4uD-je-v1e" secondAttribute="trailing" constant="10" id="OQN-QG-n3Z"/>
                             <constraint firstItem="r0r-2y-WfQ" firstAttribute="centerY" secondItem="1vb-ky-Svo" secondAttribute="centerY" id="OfH-3P-RWs"/>

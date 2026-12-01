@@ -37,7 +37,7 @@ public class MeteoJsonAsDictionary {
 
         do {
             let object = try JSONSerialization.jsonObject(with: jsonDataSource, options: opts)
-            log.text("[\(type(of: self))].\(#function) Json serialized", .info)
+            log.text("[\(type(of: self))].\(#function) json: serialized", .info)
 
             guard
                 let dictionary = object as? [String: Any]

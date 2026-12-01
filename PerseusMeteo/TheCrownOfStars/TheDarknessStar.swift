@@ -12,16 +12,16 @@
 //
 //  Created by Mikhail Zhigulin in 7530.
 //
-//  Copyright © 7530 - 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7533 - 7534 PerseusRealDeal
+//  Copyright © 7530 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7533 - 7535 PerseusRealDeal
 //
 //  All rights reserved.
 //
 //
 //  MIT License
 //
-//  Copyright © 7530 - 7534 Mikhail A. Zhigulin of Novosibirsk
-//  Copyright © 7533 - 7534 PerseusRealDeal
+//  Copyright © 7530 - 7535 Mikhail A. Zhigulin of Novosibirsk
+//  Copyright © 7533 - 7535 PerseusRealDeal
 //
 //  The year starts from the creation of the World in the Star temple, a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.

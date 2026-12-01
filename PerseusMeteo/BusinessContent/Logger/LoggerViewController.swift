@@ -113,7 +113,7 @@ class LoggerViewController: NSViewController {
     }
 
     @IBAction func actionFormatDidChanged(_ sender: NSComboBox) {
-        presenter?.forceFormat(sender.stringValue)
+        presenter?.forceFormat(sender.indexOfSelectedItem)
     }
 
     @IBAction func actionLevelDidChanged(_ sender: NSComboBox) {
