@@ -14,7 +14,7 @@
 
 # macOS approbation result
 
-> Approbated capability: current weather (Popover and StatusMenusButton with OpenWeather)<br/>
+> Approbated capability: Fetching current location<br/>
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
@@ -27,7 +27,7 @@
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
 
-> Approbated capability: forecast<br/>
+> Approbated capability: Fetching current weather (Popover and StatusMenusButton) via Open-Meteo API<br/>
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
@@ -40,7 +40,7 @@
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
 
-> Approbated capability: city search by name (direct geocoding with OpenWeather)<br/>
+> Approbated capability: Fetching current weather (Popover and StatusMenusButton) via OpenWeatherMap API<br/>
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
@@ -53,7 +53,7 @@
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
 
-> Approbated capability: the list of favorite places (CRUD operations)<br/>
+> Approbated capability: Fetching forecast via Open-Meteo API<br/>
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
@@ -66,7 +66,59 @@
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
 
-> Approbated capability: options (window with the app's options, also and all other options)<br/>
+> Approbated capability: Fetching forecast via OpenWeatherMap API<br/>
+
+| macOS       | Version  | Ok? | Details |
+| ----------- | -------- | --- | ------- |
+| High Sierra | 10.13.6  | ??  | -       |
+| Mojave      | 10.14.6  | ??  | -       |
+| Catalina    | 10.15.7  | ??  | -       |
+| Big Sur     | 11.7.10  | ??  | -       |
+| Monterey    | 12.7.6   | ??  | -       |
+| Ventura     | 13.7.4   | ??  | -       |
+| Sonoma      | 14.7.4   | ??  | -       |
+| Sequoia     | 15.3.1   | ??  | -       |
+
+> Approbated capability: Fetching list of locations by name using direct geocoding via Open-Meteo API<br/>
+
+| macOS       | Version  | Ok? | Details |
+| ----------- | -------- | --- | ------- |
+| High Sierra | 10.13.6  | ??  | -       |
+| Mojave      | 10.14.6  | ??  | -       |
+| Catalina    | 10.15.7  | ??  | -       |
+| Big Sur     | 11.7.10  | ??  | -       |
+| Monterey    | 12.7.6   | ??  | -       |
+| Ventura     | 13.7.4   | ??  | -       |
+| Sonoma      | 14.7.4   | ??  | -       |
+| Sequoia     | 15.3.1   | ??  | -       |
+
+> Approbated capability: Fetching list of locations by name using direct geocoding via OpenWeatherMap API<br/>
+
+| macOS       | Version  | Ok? | Details |
+| ----------- | -------- | --- | ------- |
+| High Sierra | 10.13.6  | ??  | -       |
+| Mojave      | 10.14.6  | ??  | -       |
+| Catalina    | 10.15.7  | ??  | -       |
+| Big Sur     | 11.7.10  | ??  | -       |
+| Monterey    | 12.7.6   | ??  | -       |
+| Ventura     | 13.7.4   | ??  | -       |
+| Sonoma      | 14.7.4   | ??  | -       |
+| Sequoia     | 15.3.1   | ??  | -       |
+
+> Approbated capability: Favorite places option (CRUD operations)<br/>
+
+| macOS       | Version  | Ok? | Details |
+| ----------- | -------- | --- | ------- |
+| High Sierra | 10.13.6  | ??  | -       |
+| Mojave      | 10.14.6  | ??  | -       |
+| Catalina    | 10.15.7  | ??  | -       |
+| Big Sur     | 11.7.10  | ??  | -       |
+| Monterey    | 12.7.6   | ??  | -       |
+| Ventura     | 13.7.4   | ??  | -       |
+| Sonoma      | 14.7.4   | ??  | -       |
+| Sequoia     | 15.3.1   | ??  | -       |
+
+> Approbated capability: Options (window with the app's options, also and all other options)<br/>
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
