@@ -42,6 +42,8 @@ PerseusProxyLoginPassword(proxyCredentialsLoginPasswordDebug)
 
 // MARK: - KeyChain Credentials
 
+// TODO: Add "Delete Secrets from KeyChein" as an end-user option e.g. button.
+
 let proxyKeyChain = (service: "Snowman Proxy Service",
                      account: "Snowman",
                      description: "Proxy Login and Password")
@@ -53,12 +55,7 @@ let openWeatherKeyChain = (service: "Snowman Weather Service",
 // MARK: - Notifications
 
 extension Notification.Name {
-    public static let meteoDataOptionsNotification =
-        Notification.Name("meteoDataOptionsNotification")
-    public static let updateCurrentWeatherByTimerCommand =
-        Notification.Name("updateCurrentWeatherByTimerCommand")
-    public static let proxyCredentialsChangedNotification =
-        Notification.Name("proxyCredentialsChangedNotification")
+    // Look at Notifications.swift file.
 }
 
 // MARK: - Keys

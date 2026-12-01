@@ -22,11 +22,11 @@ let report = PerseusLogger.Report()
 log.turned = .on
 
 log.customActionOnMessage = report.report(_:)
-log.message(loadCPLProfile("CPLConfig").info, .info)
+log.text(loadCPLProfile("CPLConfig").info, .info)
 
 // MARK: - The start line
 
-log.message("The start line...", .info)
+log.text("The start line...", .info)
 
 AppGlobals.setup()
 
@@ -38,7 +38,7 @@ ContentCoordinator.start()
 
 // MARK: - The app's run
 
-log.message("The app is about to run...", .info)
+log.text("The app is about to run...", .info)
 
 app.setActivationPolicy(.accessory)
 app.delegate = appDelegate as? NSApplicationDelegate

@@ -71,7 +71,7 @@ public enum PerseusCompassDirectionError: String, Error, CustomStringConvertible
     }
 
     public var logError: String {
-        return "[\(type(of: self))].\(#function) - \(self)"
+        return "[\(type(of: self))].\(#function) \(self)"
     }
 }
 

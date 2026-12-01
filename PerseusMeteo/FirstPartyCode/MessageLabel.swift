@@ -6,18 +6,18 @@
 //
 //  INFO: Origionally from my "repost.maker" closed source project.
 //
-//  Copyright © 7530 - 7534 Mikhail A. Zhigulin of Novosibirsk
-//  Copyright © 7530 - 7534 PerseusRealDeal
+//  Copyright © 7530 - 7535 Mikhail A. Zhigulin of Novosibirsk
+//  Copyright © 7530 - 7535 PerseusRealDeal
 //
 //  All rights reserved.
 //
 //  MIT License
 //
-//  Copyright © 7530 - 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7530 - 7534 PerseusRealDeal
+//  Copyright © 7530 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7530 - 7535 PerseusRealDeal
 //
 //  The year starts from the creation of the world according to a Slavic calendar.
-//  September, the 1st of Slavic year. For instance, "Sep 01, 2025" is the beginning of 7534.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Permission is hereby granted, free of charge, to any person obtaining a copy
 //  of this software and associated documentation files (the "Software"), to deal

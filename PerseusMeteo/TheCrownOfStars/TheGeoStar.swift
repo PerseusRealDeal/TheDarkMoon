@@ -152,7 +152,7 @@ public class GeoAgent: NSObject {
     private static let sharedInstance = GeoAgent()
     private override init() {
 
-        log.message("[\(GeoAgent.self)].\(#function)", .notice)
+        log.text("[\(GeoAgent.self)].\(#function)", .info)
 
         locationManager = CLLocationManager()
         notificationCenter = NotificationCenter.default
@@ -179,8 +179,7 @@ public class GeoAgent: NSObject {
 
     public static func register(_ stakeholder: Any, _ selector: Selector, _ event: GeoEvent) {
 
-        let detail = "for \(type(of: stakeholder)) > \(event)"
-        log.message("[\(type(of: self))].\(#function) \(detail)")
+        log.text("[\(type(of: self))].\(#function) \(type(of: stakeholder)):\(event)", .info)
 
         let nc = sharedInstance.notificationCenter
         nc.addObserver(stakeholder, selector: selector, name: event.name, object: nil)
@@ -191,7 +190,7 @@ public class GeoAgent: NSObject {
     public static func showRedirectAlert(_ parentViewController: UIViewController,
                                          _ titles: ActionAlertText = REDIRECT_TEXT_DEFAULT) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         ActionAlert(redirectToSettingsApp, titles).show(using: parentViewController)
     }
@@ -200,7 +199,7 @@ public class GeoAgent: NSObject {
 
     public static func showRedirectAlert(_ titles: ActionAlertText = REDIRECT_TEXT_DEFAULT) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         ActionAlert(redirectToSettingsApp, titles).show()
     }
@@ -213,12 +212,12 @@ public class GeoAgent: NSObject {
 
         var status = geoStatus
 
-        log.message("[\(type(of: self))].\(#function) status: \(status)", .notice)
+        log.text("[\(type(of: self))].\(#function) status: \(status)", .notice)
 
 #if os(iOS)
 
         guard status == .notDetermined else {
-            log.message("[\(type(of: self))].\(#function) status: \(status)", .notice)
+            log.text("[\(type(of: self))].\(#function) status: \(status)", .notice)
             actionIfAlreadyDetermined?(status)
             return
         }
@@ -235,7 +234,7 @@ public class GeoAgent: NSObject {
             }
 
             status = geoStatus
-            log.message("[\(type(of: self))].\(#function) status: \(status)", .notice)
+            log.text("[\(type(of: self))].\(#function) status: \(status)", .notice)
 
             actionIfAlreadyDetermined?(status)
             return
@@ -270,13 +269,13 @@ public class GeoAgent: NSObject {
 
     public func requestCurrentLocation() throws {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         let status = geoStatus
 
         guard status == .allowed else {
 
-            log.message("[\(type(of: self))].\(#function) status: \(status)", .notice)
+            log.text("[\(type(of: self))].\(#function) status: \(status)", .notice)
 
             locationManager.stopUpdatingLocation()
             order = .none
@@ -303,13 +302,13 @@ public class GeoAgent: NSObject {
 
     public func requestUpdatingLocation() throws {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         let status = geoStatus
 
         guard status == .allowed else {
 
-            log.message("[\(type(of: self))].\(#function) status: \(status)", .notice)
+            log.text("[\(type(of: self))].\(#function) status: \(status)", .notice)
 
             locationManager.stopUpdatingLocation()
             order = .none
@@ -325,7 +324,7 @@ public class GeoAgent: NSObject {
 
     public func stopUpdatingLocation() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         locationManager.stopUpdatingLocation()
         order = .none
@@ -339,7 +338,8 @@ public class GeoAgent: NSObject {
 
     internal func reInitLocationManager() {
 
-        log.message("[\(type(of: self))].\(#function) [REINIT LOCATION MANAGER]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
+
 #if os(macOS)
         isReinitLocationManagerTried = true
 #endif
@@ -378,7 +378,7 @@ extension CLAuthorizationStatus {
         case .authorizedWhenInUse: // iOS only.
             return "authorizedWhenInUse"
         @unknown default:
-            log.message("Unknown CLAuthorizationStatus", .notice)
+            log.text("Unknown CLAuthorizationStatus", .notice)
             // fatalError("Unknown CLAuthorizationStatus")
             return "unknown"
         }
@@ -402,7 +402,7 @@ extension GeoAgent: CLLocationManagerDelegate {
         let note = "[CASE - SIMULATOR]"
         let details = "\(nsError.domain), code: \(nsError.code)"
 
-        log.message("[\(type(of: self))].\(#function) \(note) \(details)")
+        log.text("[\(type(of: self))].\(#function) \(note) \(details)", .notice)
 
         return
     }
@@ -411,7 +411,7 @@ extension GeoAgent: CLLocationManagerDelegate {
 
     public func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
 
-        log.message("[\(type(of: self))].\(#function) [ERROR ENTERED]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         // locationManager.stopUpdatingLocation()
 
@@ -450,7 +450,7 @@ extension GeoAgent: CLLocationManagerDelegate {
             order = .none
 
             let note = "[CASE - THE CURRENT LOCATION DIALOG]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .error)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .error)
 
             return
         }
@@ -466,7 +466,7 @@ extension GeoAgent: CLLocationManagerDelegate {
             // Reinit location manager.
 
             let note = "[CASE - OPENCORE]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .error)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .error)
 
             reInitLocationManager()
 
@@ -480,7 +480,7 @@ extension GeoAgent: CLLocationManagerDelegate {
             isErrorCased = true
 
             let note = "[CASE - HARDWARE]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .error)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .error)
         }
 
         // CASE -5- REPORTED, Authorization
@@ -492,12 +492,12 @@ extension GeoAgent: CLLocationManagerDelegate {
             isErrorCased = true
 
             let note = "[CASE - AUTHORIZATION]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .error)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .error)
         }
 
         if isErrorCased == false {
             let note = "[CASE - NOT KNOWN]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .error)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .error)
 
             let errorInfo = "[NOTKNOWN] " + error.localizedDescription
             locationError = .failedRequest(errorInfo, nsError.domain, nsError.code)
@@ -516,7 +516,7 @@ extension GeoAgent: CLLocationManagerDelegate {
     public func locationManager(_ manager: CLLocationManager,
                                 didChangeAuthorization status: CLAuthorizationStatus) {
 
-        log.message("[\(type(of: self))].\(#function) [STATUS CHANGED ENTERED]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
 #if os(iOS)
         if [.authorizedAlways, .authorizedWhenInUse].contains(status) {
@@ -536,11 +536,11 @@ extension GeoAgent: CLLocationManagerDelegate {
             // MARK: HOTFIX: Location Services Status in OpenCore usage case.
 
             let note = "[POSSIBLE CASE - OPENCORE]"
-            log.message("[\(type(of: self))].\(#function) \(note) \(details)", .notice)
+            log.text("[\(type(of: self))].\(#function) \(note) \(details)", .notice)
 
             // MARK: If reinit doesn't help, offer redirect (from v1.2.2)
             if isReinitLocationManagerTried {
-                log.message("[\(type(of: self))].\(#function): alert invoked", .notice)
+                log.text("[\(type(of: self))].\(#function) Alert invoked", .notice)
 
                 isReinitLocationManagerTried = false
 
@@ -553,7 +553,7 @@ extension GeoAgent: CLLocationManagerDelegate {
 
         isReinitLocationManagerTried = false
 #endif
-        log.message("[\(type(of: self))].\(#function) \(details)", .notice)
+        log.text("[\(type(of: self))].\(#function) \(details)", .notice)
 
         notificationCenter.post(name: GeoEvent.locationStatus.name, object: status)
     }
@@ -568,7 +568,7 @@ extension GeoAgent: CLLocationManagerDelegate {
             // MARK: HOTFIX: Location Services Status in OpenCore usage case.
 
             let note = "[STATUS .notDetermined]"
-            log.message("[\(type(of: self))].\(#function) \(note)", .notice)
+            log.text("[\(type(of: self))].\(#function) \(note)", .notice)
 
             return
         }
@@ -576,7 +576,7 @@ extension GeoAgent: CLLocationManagerDelegate {
         if order == .none {
 
             let note = "[ORDER .none]"
-            log.message("[\(type(of: self))].\(#function) \(note)", .notice)
+            log.text("[\(type(of: self))].\(#function) \(note)", .notice)
 
             locationManager.stopUpdatingLocation()
             return
@@ -585,7 +585,7 @@ extension GeoAgent: CLLocationManagerDelegate {
         if order == .permission {
 
             let note = "[ORDER .permission]"
-            log.message("[\(type(of: self))].\(#function) \(note)", .notice)
+            log.text("[\(type(of: self))].\(#function) \(note)", .notice)
 
             locationManager.stopUpdatingLocation()
             order = .none
@@ -595,11 +595,11 @@ extension GeoAgent: CLLocationManagerDelegate {
         if order == .currentLocation {
 
             if locations.isEmpty {
-                let note = "[NO LOCATIONS]" // Something went wrong.
-                log.message("[\(type(of: self))].\(#function) \(note)", .notice)
+                let note = "No locations!" // Something went wrong.
+                log.text("[\(type(of: self))].\(#function) \(note)", .notice)
             } else if locations.first != nil {
-                let note = "[CATCHED]"
-                log.message("[\(type(of: self))].\(#function) \(note)")
+                let note = "Location update!"
+                log.text("[\(type(of: self))].\(#function) \(note)", .info)
             }
 
             locationManager.stopUpdatingLocation()
@@ -614,11 +614,11 @@ extension GeoAgent: CLLocationManagerDelegate {
         } else if order == .locationUpdates {
 
             if locations.isEmpty {
-                let note = "[NO LOCATIONS]" // Something went wrong.
-                log.message("[\(type(of: self))].\(#function) \(note)", .notice)
+                let note = "No locations!" // Something went wrong.
+                log.text("[\(type(of: self))].\(#function) \(note)", .notice)
             } else if locations.first != nil {
-                let note = "[CATCHED]"
-                log.message("[\(type(of: self))].\(#function) \(note)")
+                let note = "Location update!"
+                log.text("[\(type(of: self))].\(#function) \(note)")
             }
 
             let result: Result<[GeoPoint], LocationError> = locations.isEmpty ?
@@ -925,7 +925,7 @@ public class ActionAlert {
     public var titles: ActionAlertText? {
         didSet {
 
-            log.message("[\(type(of: self))].\(#function)")
+            log.text("[\(type(of: self))].\(#function)")
 
             self.alertText = titles ?? ActionAlertText()
             self.alert = create()
@@ -944,7 +944,7 @@ public class ActionAlert {
 
     init(_ function: @escaping () -> Void, _ titles: ActionAlertText? = nil) {
 
-        log.message("[\(type(of: self))].\(#function)", .info)
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         self.action = function
         self.alertText = titles ?? ActionAlertText()
@@ -954,7 +954,7 @@ public class ActionAlert {
 
     private func create() -> UIAlertController {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         let alert = UIAlertController(title: alertText.title,
                                       message: alertText.message,
@@ -973,7 +973,7 @@ public class ActionAlert {
 
     public func show(using parent: UIViewController) {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         if let alert = alert {
             parent.present(alert, animated: true, completion: nil)
@@ -990,7 +990,7 @@ public class ActionAlert {
     public var titles: ActionAlertText? {
         didSet {
 
-            log.message("[\(type(of: self))].\(#function)")
+            log.text("[\(type(of: self))].\(#function)")
 
             self.alertText = titles ?? ActionAlertText()
             self.alert = create()
@@ -1006,7 +1006,7 @@ public class ActionAlert {
 
     init(_ function: @escaping () -> Void, _ titles: ActionAlertText? = nil) {
 
-        log.message("[\(type(of: self))].\(#function)", .info)
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         self.action = function
         self.alertText = titles ?? ActionAlertText()
@@ -1016,7 +1016,7 @@ public class ActionAlert {
 
     private func create() -> NSAlert {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         let alert = NSAlert.init()
 
@@ -1035,11 +1035,11 @@ public class ActionAlert {
 
     public func show() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         guard let alert = alert, alert.runModal() == .alertFirstButtonReturn
         else {
-            log.message("[\(type(of: self))].\(#function) tapped cancel.")
+            log.text("[\(type(of: self))].\(#function) tapped cancel.", .notice)
             return
         }
 
@@ -1056,20 +1056,20 @@ public class ActionAlert {
 public func redirectToSettingsApp() {
 
     guard let settingsURL = URL(string: OPENSETTINGS_URL) else {
-        log.message("\(#function) URL not corrent", .error)
+        log.text("\(#function) URL not correct", .error)
         return
     }
 
     guard UIApplication.shared.canOpenURL(settingsURL) else {
-        log.message("\(#function) right URL, but cann't be opened", .error)
+        log.text("\(#function) URL is correct, but cann't be opened", .error)
         return
     }
 
     UIApplication.shared.open(settingsURL) { (opened) in
         if opened {
-            log.message("\(#function) opened")
+            log.text("\(#function) Opened")
         } else {
-            log.message("\(#function) not opened", .error)
+            log.text("\(#function) Not opened", .error)
         }
     }
 }
@@ -1081,14 +1081,14 @@ public func redirectToSettingsApp() {
 
     guard let pathURL = URL(string: OPENSETTINGS_URL)
     else {
-        log.message("\(#function) URL not corrent", .error)
+        log.text("\(#function) URL not correct", .error)
         return
     }
 
     if NSWorkspace.shared.open(pathURL) {
-        log.message("\(#function) opened")
+        log.text("\(#function) Opened")
     } else {
-        log.message("\(#function) not opened", .error)
+        log.text("\(#function) Not opened", .error)
     }
 }
 
@@ -1210,7 +1210,7 @@ public class LocationDealer {
             try GeoAgent.shared.requestCurrentLocation()
         } catch LocationError.permissionRequired(let status) { // Permission required.
 
-            log.message("[\(type(of: self))].\(#function) permission required", .notice)
+            log.text("[\(type(of: self))].\(#function) Permission required", .notice)
 
             if status == .notDetermined {
                 GeoAgent.shared.requestPermission() // Request permission.
@@ -1220,7 +1220,7 @@ public class LocationDealer {
             }
 
         } catch {
-            log.message("[\(type(of: self))].\(#function) something went wrong", .error)
+            log.text("[\(type(of: self))].\(#function) Something went wrong", .error)
         }
     }
 
@@ -1237,7 +1237,7 @@ public class LocationDealer {
             }
 
         } catch {
-            log.message("[\(type(of: self))].\(#function) something went wrong", .error)
+            log.text("[\(type(of: self))].\(#function) Something went wrong", .error)
         }
     }
 
@@ -1259,7 +1259,7 @@ public class LocationDealer {
             try GeoAgent.shared.requestCurrentLocation()
         } catch LocationError.permissionRequired(let status) { // Permission required.
 
-            log.message("[\(type(of: self))].\(#function) permission required", .notice)
+            log.text("[\(type(of: self))].\(#function) Permission required", .notice)
 
             if status == .notDetermined {
                 GeoAgent.shared.requestPermission() // Request permission.
@@ -1269,7 +1269,7 @@ public class LocationDealer {
             }
 
         } catch {
-            log.message("[\(type(of: self))].\(#function) something went wrong", .error)
+            log.text("[\(type(of: self))].\(#function) Something went wrong", .error)
         }
     }
 
@@ -1286,7 +1286,7 @@ public class LocationDealer {
             }
 
         } catch {
-            log.message("[\(type(of: self))].\(#function) something went wrong", .error)
+            log.text("[\(type(of: self))].\(#function) Something went wrong", .error)
         }
     }
 
@@ -1313,7 +1313,7 @@ public class GeoCoordinator: NSObject {
 
     private override init() {
 
-        log.message("[\(GeoCoordinator.self)].\(#function)", .notice)
+        log.text("[\(GeoCoordinator.self)].\(#function)", .info)
 
         super.init()
 
@@ -1333,14 +1333,14 @@ public class GeoCoordinator: NSObject {
     }
 
     public static func reloadGeoComponents() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         shared.updateGeoComponents()
     }
 
     // MARK: - Implementation
 
     private func updateGeoComponents() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         self.notifier?.post(name: .ReloadGeoDataNotification, object: nil)
     }
 
@@ -1348,12 +1348,12 @@ public class GeoCoordinator: NSObject {
 
     @objc private func locationErrorHandler(_ notification: Notification) {
 
-        log.message("[\(type(of: self))].\(#function) [EVENT]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
         var errtext = ""
 
         guard let error = notification.object as? LocationError else {
-            errtext = "nothing is about error"
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            errtext = "Nothing is about error"
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
             return
         }
 
@@ -1365,9 +1365,9 @@ public class GeoCoordinator: NSObject {
             } else {
                 switch code {
                 case 0:
-                    errtext = "hardware issue: try to tap Wi-Fi in system tray, \(domaincode)"
+                    errtext = "Hardware issue: try to tap Wi-Fi in system tray, \(domaincode)"
                 case 1:
-                    errtext = "permission required, \(domaincode)"
+                    errtext = "Permission required, \(domaincode)"
                 default:
                     break
                 }
@@ -1376,14 +1376,14 @@ public class GeoCoordinator: NSObject {
             break
         }
 
-        log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+        log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
     }
 
     @objc private func locationStatusHandler(_ notification: Notification) {
 
         guard let sysStatus = notification.object as? CLAuthorizationStatus else {
-            let errtext = "nothing is about status event"
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            let errtext = "Nothing is about status event"
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
             return
         }
 
@@ -1391,12 +1391,12 @@ public class GeoCoordinator: NSObject {
 
         if lmStatus != sysStatus {
             let statues = "lm status: \(lmStatus), system status: \(sysStatus)"
-            log.message("[\(type(of: self))].\(#function) \(statues)", .error)
+            log.text("[\(type(of: self))].\(#function) \(statues)", .error)
         }
 
         let status = GeoAgent.currentStatus
 
-        log.message("[\(type(of: self))].\(#function) currentStatus: \(status) [EVENT]")
+        log.text("[\(type(of: self))].\(#function) currentStatus: \(status)", .notice)
 
         updateGeoComponents()
 
@@ -1407,14 +1407,14 @@ public class GeoCoordinator: NSObject {
 
     @objc private func currentLocationHandler(_ notification: Notification) {
 
-        log.message("[\(type(of: self))].\(#function) [EVENT]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         var errtext = ""
         var location: GeoPoint?
 
         guard let result = notification.object as? Result<GeoPoint, LocationError> else {
-            errtext = "nothing is about location"
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            errtext = "Nothing is about location"
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
             return
         }
 
@@ -1428,21 +1428,21 @@ public class GeoCoordinator: NSObject {
         if let current = location {
             locationRecieved?(current)
         } else if !errtext.isEmpty {
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
         }
 
         updateGeoComponents()
     }
 
     @objc private func locationUpdatesHandler(_ notification: Notification) {
-        log.message("[\(type(of: self))].\(#function) [EVENT]")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         var errtext = ""
         var updates: [GeoPoint]?
 
         guard let result = notification.object as? Result<[GeoPoint], LocationError> else {
-            errtext = "nothing is about location updates"
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            errtext = "Nothing is about location updates"
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
             return
         }
 
@@ -1456,7 +1456,7 @@ public class GeoCoordinator: NSObject {
         if let updates = updates {
             locationUpdatesRecieved?(updates)
         } else if !errtext.isEmpty {
-            log.message("[\(type(of: self))].\(#function) \(errtext)", .error)
+            log.text("[\(type(of: self))].\(#function) \(errtext)", .error)
         }
 
         updateGeoComponents()

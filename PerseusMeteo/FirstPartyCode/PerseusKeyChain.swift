@@ -37,16 +37,16 @@ public enum PerseusKeyChainError: Error, CustomStringConvertible {
     public var description: String {
         switch self {
         case .noData:
-            return "Nothing of queried data is found."
+            return "Nothing of queried data is found"
         case .string2DataError:
-            return "Getting data of string went wrong."
+            return "Getting data of string went wrong"
         case .unhandledError( _:):
-            return "The query is rejected for some reasons."
+            return "The query is rejected for some reasons"
         }
     }
 
-    public var logMessage: String {
-        return "[\(type(of: self))].\(#function) - \(self)"
+    public var logText: String {
+        return "[\(type(of: self))] \(self)"
     }
 }
 
@@ -122,7 +122,7 @@ final class PerseusDataDefender: NSObject {
         guard let secretData = secret.dataSecured.data(using: .utf8)
         else {
             let error = PerseusKeyChainError.string2DataError
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
         }
@@ -135,7 +135,7 @@ final class PerseusDataDefender: NSObject {
 
         switch status {
         case errSecSuccess: // There is a copy of data that already exists
-            log.message("[\(type(of: self))].\(#function) - errSecSuccess")
+            log.text("[\(type(of: self))].\(#function) errSecSuccess")
             // Update the keychain item
             var updateKeychainItem: [String: Any] = [:]
 
@@ -144,16 +144,16 @@ final class PerseusDataDefender: NSObject {
 
             if status != errSecSuccess {
                 let error = PerseusKeyChainError.unhandledError(from: status)
-                log.message(error.logMessage, .error)
+                log.text(error.logText, .error)
 
                 throw error
             }
 
-            log.message("[\(type(of: self))].\(#function) - secret updated.")
+            log.text("[\(type(of: self))].\(#function) Secret updated", .notice)
             return
 
         case errSecItemNotFound: // There is no copy of data that found in keychain
-            log.message("[\(type(of: self))].\(#function) - errSecItemNotFound")
+            log.text("[\(type(of: self))].\(#function) errSecItemNotFound")
             // Add new keychain item
             query[String(kSecValueData)] = secretData
 
@@ -161,18 +161,16 @@ final class PerseusDataDefender: NSObject {
 
             if status != errSecSuccess {
                 let error = PerseusKeyChainError.unhandledError(from: status)
-                let text = "[\(type(of: self))].\(#function) - \(error)"
-
-                log.message(text, .error)
+                log.text(error.logText, .error)
 
                 throw error
             }
-            log.message("[\(type(of: self))].\(#function) - secret added.")
+            log.text("[\(type(of: self))].\(#function) Secret added", .notice)
             return
 
         default:
             let error = PerseusKeyChainError.unhandledError(from: status)
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
         }
@@ -185,25 +183,25 @@ final class PerseusDataDefender: NSObject {
 
         guard status == errSecSuccess || status == errSecItemNotFound else {
             let error = PerseusKeyChainError.unhandledError(from: status)
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
         }
 
         switch status {
         case errSecSuccess:
-            log.message("[\(type(of: self))].\(#function) - secret removed.")
+            log.text("[\(type(of: self))].\(#function) Secret removed", .notice)
             return
 
         case errSecItemNotFound:
             let error = PerseusKeyChainError.noData
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
 
         default:
             let error = PerseusKeyChainError.unhandledError(from: status)
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
         }
@@ -230,23 +228,23 @@ final class PerseusDataDefender: NSObject {
                 let secret = String(data: secretData, encoding: .utf8)
             else {
                 let error = PerseusKeyChainError.string2DataError
-                log.message(error.logMessage, .error)
+                log.text(error.logText, .error)
 
                 throw error
             }
 
-            log.message("[\(type(of: self))].\(#function) - secret loaded.")
+            log.text("[\(type(of: self))].\(#function) Secret loaded", .notice)
             return secret
 
         case errSecItemNotFound:
             let error = PerseusKeyChainError.noData
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
 
         default:
             let error = PerseusKeyChainError.unhandledError(from: status)
-            log.message(error.logMessage, .error)
+            log.text(error.logText, .error)
 
             throw error
         }

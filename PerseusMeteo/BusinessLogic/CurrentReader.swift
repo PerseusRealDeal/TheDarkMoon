@@ -25,6 +25,8 @@ public class CurrentReader: MeteoSourceReader {
 
     private init() {
         super.init(category: .currentWeather)
+
+        log.text("[\(type(of: self))].\(#function)", .info)
     }
 
     // MARK: - Properties

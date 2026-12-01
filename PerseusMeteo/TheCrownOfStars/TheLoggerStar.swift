@@ -377,10 +377,10 @@ extension PerseusLogger {
                 reloadOptions(jsonConfig)
                 return true
             }
-            log.message("Failed to decode CPL json config data!", .error)
+            log.text("Failed to decode json!", .error)
             return false
         }
-        log.message("Failed to load CPL config data!", .error)
+        log.text("Failed to load config file!", .error)
         return false
     }
 
@@ -391,13 +391,13 @@ extension PerseusLogger {
                     reloadOptions(jsonConfig)
                     return true
                 }
-                log.message("Failed to decode CPL json config data!", .error)
+                log.text("Failed to decode json!", .error)
                 return false
             }
-            log.message("Failed to load CPL config data!", .error)
+            log.text("Failed to load config file!", .error)
             return false
         }
-        log.message("CPL config file doesn't exist!", .error)
+        log.text("Config file doesn't exist!", .error)
         return false
     }
 }
@@ -822,7 +822,7 @@ extension PerseusLogger {
         private func appendLastMessageToReport() {
 
             guard lastMessage.isEmpty == false else {
-                log.message("[\(type(of: self))].\(#function) message text is empty", .notice)
+                log.text("[\(type(of: self))].\(#function) Message text is empty", .notice)
                 return
             }
 
@@ -830,10 +830,10 @@ extension PerseusLogger {
 
             guard textLength <= limit else {
 
-                let addInfo = "message is too long"
+                let addInfo = "Message is too long"
                 let limits = "limit \(limit), text \(textLength), report \(report.count)"
 
-                log.message("[\(type(of: self))].\(#function) \(addInfo), \(limits)", .notice)
+                log.text("[\(type(of: self))].\(#function) \(addInfo), \(limits)", .notice)
 
                 return
             }
@@ -843,10 +843,10 @@ extension PerseusLogger {
 
             guard limit - length >= 0 else {
 
-                let addInfo = "message is too long"
+                let addInfo = "Message is too long"
                 let limits = "limit \(limit), text \(textLength), report \(report.count)"
 
-                log.message("[\(type(of: self))].\(#function) \(addInfo), \(limits)", .notice)
+                log.text("[\(type(of: self))].\(#function) \(addInfo), \(limits)", .notice)
 
                 return
             }

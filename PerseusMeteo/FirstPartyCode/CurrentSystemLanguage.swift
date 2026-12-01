@@ -20,14 +20,14 @@ extension Locale {
         guard
             let identifier = preferredLanguages.first
         else {
-            log.message("[\(type(of: self))].\(#function), first", .error)
+            log.text("[\(type(of: self))].\(#function) first", .error)
             return nil
         }
 
         guard
             let languageCode = Locale(identifier: identifier).languageCode
         else {
-            log.message("[\(type(of: self))].\(#function), languageCode", .error)
+            log.text("[\(type(of: self))].\(#function) languageCode", .error)
             return nil
         }
 

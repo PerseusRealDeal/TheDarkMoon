@@ -21,7 +21,7 @@ protocol Localizable {
 
 extension Notification.Name {
     public static let languageSwitchedManuallyNotification =
-        Notification.Name("languageSwitchedManuallyNotification")
+    Notification.Name("languageSwitchedManuallyNotification")
 }
 
 extension String {
@@ -87,7 +87,7 @@ class LanguageSwitcher: NSObject {
     }
 
     @objc private func languageChangedHandler(_ notification: Notification) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Relaunch the app
 
@@ -130,7 +130,7 @@ class LanguageSwitcher: NSObject {
             switchToLanguage = currentUserChoice.code
         }
 
-        let switching = "\(currentUserChoice.code) > \(switchToLanguage)"
+        let switching = "from \(currentUserChoice.code) to \(switchToLanguage)"
         // log.message("[\(type(of: self))].\(#function) - \(switching)")
 
         // Update bundle for selected language
@@ -143,6 +143,6 @@ class LanguageSwitcher: NSObject {
         let nc = AppGlobals.notificationCenter
         nc.post(Notification.init(name: .languageSwitchedManuallyNotification))
 
-        log.message("[\(type(of: self))].\(#function) - \(switching) called", .info)
+        log.text("[\(type(of: self))].\(#function) \(switching) called", .notice)
     }
 }

@@ -113,7 +113,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
 
         self.responseHandler = responseDelegateDefault
 
-        log.message("[\(type(of: self))].\(#function): \(self)", .notice)
+        log.text("[\(type(of: self))].\(#function) \(self)", .info)
     }
 
     // MARK: - Contract
@@ -208,7 +208,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
         switch result {
 
         case .success(let data):
-            log.message("[\(type(of: self))].\(#function): \(data)", .debug)
+            log.text("[\(type(of: self))].\(#function): \(data)")
 
         case .failure(let error):
             var errStr = ""
@@ -231,7 +231,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
                 errStr = errText
             }
 
-            log.message("[\(type(of: self))].\(#function): \(errStr)", .error)
+            log.text("[\(type(of: self))].\(#function) \(errStr)", .error)
         }
     }
 }

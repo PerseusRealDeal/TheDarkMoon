@@ -50,7 +50,7 @@ public class StatusMenusPresenter {
 
     init() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         // Observe localization events
         AppGlobals.notificationCenter.addObserver(
@@ -76,7 +76,7 @@ public class StatusMenusPresenter {
 
         // StatusMenusItem button
         guard let button = statusItem?.button else {
-            log.message("[\(type(of: self))].\(#function) statusItem?.button is nil", .error)
+            log.text("[\(type(of: self))].\(#function) statusItem?.button is nil", .error)
             return
         }
 
@@ -92,7 +92,7 @@ public class StatusMenusPresenter {
     // MARK: - Contract
 
     public func reloadData() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         refresh()
     }
 
@@ -116,7 +116,7 @@ public class StatusMenusPresenter {
 
     @objc private func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         ContentCoordinator.shared.statusMenus.popover?.appearance =
         DarkModeAgent.shared.style == .light ? LIGHT_APPEARANCE_DEFAULT_IN_USE :
@@ -127,13 +127,13 @@ public class StatusMenusPresenter {
 
     @objc private func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         reset()
     }
 
     @objc private func refresh() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         reConfigureViewStructureIfNeeded()
         reset()
@@ -141,7 +141,7 @@ public class StatusMenusPresenter {
 
     private func reset() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         updateWeatherConditionsImage()
 
@@ -171,7 +171,7 @@ public class StatusMenusPresenter {
 
     private func reConfigureViewStructureIfNeeded() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         self.customStatusMenusItemContent?.removeFromSuperview()
         self.customStatusMenusItemContent = nil
@@ -200,7 +200,7 @@ public class StatusMenusPresenter {
 
     private func updateWeatherConditionsImage() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         if AppOptions.statusMenusOption == false {
             if isLegacy || AppOptions.statusMenusViewOptions.twoLines == false {
@@ -214,8 +214,10 @@ public class StatusMenusPresenter {
             return
         }
 
-        let icon = NSImage(named: dataSource.weatherIconName.symbolName(isLight: false))
-        log.text("IMAGE: \(String(describing: icon?.name()))")
+        let iconName = dataSource.weatherIconName.symbolName(isLight: false)
+        let icon = NSImage(named: iconName)
+
+        log.text("[\(type(of: self))].\(#function) iconName: \(iconName)")
 
         if let button = statusItem?.button, let resized = icon {
             resized.resizeProportionally(to: button.frame.height, padding: 4.0)

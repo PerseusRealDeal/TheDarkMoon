@@ -175,7 +175,7 @@ public class DarkModeAgent {
 
     private static var instance = { DarkModeAgent() }()
     private init() {
-        log.message("[\(type(of: self))].\(#function)", .notice)
+        log.text("[\(type(of: self))].\(#function)", .info)
 #if os(macOS)
         if #available(macOS 10.14, *) {
             DarkModeAgent.distributedNCenter.addObserver(
@@ -221,7 +221,7 @@ public class DarkModeAgent {
             DarkModeAgent.instance.notifyAllRegistered()
         }
 #endif
-        log.message("[\(type(of: self))].\(#function) called", .info)
+        log.text("[\(type(of: self))].\(#function) Called", .notice)
     }
 
     public static func makeUp() {

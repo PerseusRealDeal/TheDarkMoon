@@ -23,6 +23,8 @@ public class ForecastReader: MeteoSourceReader {
 
     private init() {
         super.init(category: .forecast)
+
+        log.text("[\(type(of: self))].\(#function)", .info)
     }
 
     // MARK: - Properties

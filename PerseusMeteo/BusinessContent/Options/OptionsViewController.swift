@@ -17,7 +17,6 @@
 
 import Cocoa
 
-// TODO: Add "Delete Secrets" e.g. "Clear KeyChein" button.
 class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     // MARK: - Presenter

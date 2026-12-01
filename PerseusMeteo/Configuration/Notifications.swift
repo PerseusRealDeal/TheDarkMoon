@@ -16,7 +16,23 @@
 import Foundation
 
 extension Notification.Name {
-    public static let suggestionNotification = Notification.Name("suggestionNotification")
-    public static let favoriteNotification = Notification.Name("favoriteNotification")
-    public static let bookmarkNotification = Notification.Name("bookmarkNotification")
+
+    // Weather changes
+
+    public static let suggestionNotification =
+    Notification.Name("suggestionNotification")
+    public static let favoriteNotification =
+    Notification.Name("favoriteNotification")
+    public static let bookmarkNotification =
+    Notification.Name("bookmarkNotification")
+
+    // Options changes
+
+    public static let meteoDataOptionsNotification =
+    Notification.Name("meteoDataOptionsNotification")
+    public static let updateCurrentWeatherByTimerCommand =
+    Notification.Name("updateCurrentWeatherByTimerCommand")
+    public static let proxyCredentialsChangedNotification =
+    Notification.Name("proxyCredentialsChangedNotification")
+
 }
