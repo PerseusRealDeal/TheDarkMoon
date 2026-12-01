@@ -7,7 +7,7 @@
 //  Copyright © 7531 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -19,7 +19,7 @@ import Foundation
 
 public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info, .standard)
+    // log.text("Open-Meteo Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()
@@ -38,16 +38,16 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
                 results = arrayObjects
 
             } else {
-                log.message("There are no suggestions received".localizedValue,
-                            .notice, .custom, .enduser)
+                let message = "There are no suggestions received".localizedValue
+                log.message(message, .notice, .custom, .enduser)
                 return nil
             }
         } else {
-            log.message("\(#function) Open-Meteo response can't go as dictionary", .error)
+            log.text("\(#function) Open-Meteo response can't go as dictionary", .error)
             return nil
         }
     } catch {
-        log.message("\(#function) Open-Meteo response can't go as json", .error)
+        log.text("\(#function) Open-Meteo response can't go as json", .error)
         return nil
     }
 
@@ -87,7 +87,7 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
 
 public func suggestionsOpenWeather(json: Data, usePrepared: Bool = false) -> [Location]? {
 
-    // log.message("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info, .standard)
+    // log.text("OpenWeather Suggestions:\n\(json.prettyPrinted ?? "")", .info)
 
     guard usePrepared == false else {
         return sampleSuggestions()

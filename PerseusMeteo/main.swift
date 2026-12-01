@@ -7,8 +7,8 @@
 //  Copyright © 7531 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -22,11 +22,11 @@ let report = PerseusLogger.Report()
 log.turned = .on
 
 log.customActionOnMessage = report.report(_:)
-log.message(loadCPLProfile("CPLConfig").info, .info, .standard)
+log.text(loadCPLProfile("CPLConfig").info, .info)
 
 // MARK: - The start line
 
-log.message("The start line...", .info)
+log.text("The start line...", .info)
 
 AppGlobals.setup()
 
@@ -38,7 +38,7 @@ ContentCoordinator.start()
 
 // MARK: - The app's run
 
-log.message("The app is about to run...", .info)
+log.text("The app is about to run...", .info)
 
 app.setActivationPolicy(.accessory)
 app.delegate = appDelegate as? NSApplicationDelegate

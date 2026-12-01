@@ -7,8 +7,8 @@
 //  Copyright © 7531 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -22,26 +22,26 @@ func quitTheApp() {
 func openDefaultBrowser(string link: String) {
 
     guard let url = NSURL(string: link) as URL? else {
-        log.message(#function, .error)
+        log.text(#function, .error)
         return
     }
 
     _ = NSWorkspace.shared.open(url) ?
-    log.message("\(#function): Default browser opened") :
-    log.message("\(#function): Default browser not opened")
+    log.text("\(#function) Default browser invoked") :
+    log.text("\(#function) Default browser not invoked")
 
-    log.message("\(#function): Called: \(link)", .info)
+    log.text("\(#function) Called: \(link)", .info)
 }
 
 func loadCPLProfile(_ name: String) -> (status: Bool, info: String) {
     if let path = Bundle.main.url(forResource: name, withExtension: "json") {
         if log.loadConfig(path) {
-            return (true, "Logging options successfully reseted")
+            return (true, "CPL options successfully configured!")
         } else {
-            return (false, "Failed to reset options")
+            return (false, "Failed to reset options!")
         }
     } else {
-        return (false, "Failed to create URL")
+        return (false, "Failed to create URL!")
     }
 }
 

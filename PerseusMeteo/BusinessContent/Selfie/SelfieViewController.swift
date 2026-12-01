@@ -4,7 +4,7 @@
 //
 //  Created by Mikhail Zhigulin of Novosibirsk in 7534 (7.11.2025).
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -117,7 +117,7 @@ extension SelfieViewController: SelfieViewDelegate {
 
     func setupUI() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         self.view.wantsLayer = true
 
@@ -163,7 +163,7 @@ extension SelfieViewController: SelfieViewDelegate {
     func makeUp() {
 
         let currentStyle = DarkModeAgent.shared.style
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(currentStyle)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(currentStyle)")
 
         // view.layer?.backgroundColor = NSColor.perseusBlue.cgColor
 
@@ -193,7 +193,7 @@ extension SelfieViewController: SelfieViewDelegate {
 
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         self.view.window?.title = "Title: The Dark Moon".localizedValue
 

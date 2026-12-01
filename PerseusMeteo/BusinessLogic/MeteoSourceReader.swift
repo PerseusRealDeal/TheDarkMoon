@@ -7,7 +7,7 @@
 //  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -24,7 +24,7 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
 
     internal var meteoProvider: MeteoProvider? {
 
-        log.message("[\(type(of: self))].\(#function): Property called", .info, .standard)
+        log.text("[\(type(of: self))].\(#function) invoked")
 
         return self.jsonPath?()?.1
     }
@@ -33,7 +33,9 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
 
     public var responseClientReceivedTime: Int? {
         didSet {
-            log.message("[\(type(of: self))].\(#function): Setted!", .info, .standard)
+            responseClientReceivedTime == nil ?
+            log.text("[\(type(of: self))].\(#function) cleared", .notice) :
+            log.text("[\(type(of: self))].\(#function) didSet", .notice)
         }
     }
 
@@ -42,6 +44,8 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
     init(category: MeteoDataCategory) {
         self.meteoCategory = category
         super.init()
+
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         renewDictionary()
     }
@@ -55,7 +59,7 @@ public class MeteoSourceReader: MeteoJsonAsDictionary {
     public func refreshData() {
 
         // Each time when meteo data changes, this method should be called.
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.text("[\(type(of: self))].\(#function)")
 
         guard
             let meteoDictionary = self.meteoDictionary,

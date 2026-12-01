@@ -1,19 +1,73 @@
 //
 //  LanguageSwitcher.swift
-//  PerseusMeteo
+//  TheDarkMoon
 //
 //  Created by Mikhail Zhigulin in 7532.
 //
-//  Copyright © 7532 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7532 PerseusRealDeal
+//  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
-//  September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
 
 import Foundation
+
+protocol Localizable {
+    func localize()
+}
+
+extension Notification.Name {
+    public static let languageSwitchedManuallyNotification =
+    Notification.Name("languageSwitchedManuallyNotification")
+}
+
+extension String {
+
+    static var bundle: Bundle?
+
+    var localizedValue: String {
+
+        guard
+            let bundle = String.bundle
+        else {
+            return NSLocalizedString(self, comment: "")
+        }
+
+        return NSLocalizedString(self, tableName: nil, bundle: bundle, value: "", comment: "")
+    }
+}
+
+public enum LanguageOption: Int, CustomStringConvertible {
+
+    case system = 2
+    case ru     = 1
+    case en     = 0
+
+    public var description: String {
+        switch self {
+        case .en:
+            return "English"
+        case .ru:
+            return "Russian"
+        case .system:
+            return "System"
+        }
+    }
+
+    public var code: String {
+        switch self {
+        case .en:
+            return "en"
+        case .ru:
+            return "ru"
+        case .system:
+            return "system"
+        }
+    }
+}
 
 class LanguageSwitcher: NSObject {
 
@@ -33,7 +87,7 @@ class LanguageSwitcher: NSObject {
     }
 
     @objc private func languageChangedHandler(_ notification: Notification) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Relaunch the app
 
@@ -76,8 +130,8 @@ class LanguageSwitcher: NSObject {
             switchToLanguage = currentUserChoice.code
         }
 
-        let switching = "\(currentUserChoice.code) > \(switchToLanguage)"
-        // log.message("[\(type(of: self))].\(#function) - \(switching)")
+        let switching = "from \(currentUserChoice.code) to \(switchToLanguage)"
+        // log.text("[\(type(of: self))].\(#function) - \(switching)")
 
         // Update bundle for selected language
         guard let path = Bundle.main.path(forResource: switchToLanguage, ofType: "lproj")
@@ -89,6 +143,6 @@ class LanguageSwitcher: NSObject {
         let nc = AppGlobals.notificationCenter
         nc.post(Notification.init(name: .languageSwitchedManuallyNotification))
 
-        log.message("[\(type(of: self))].\(#function) - \(switching) called", .info)
+        log.text("[\(type(of: self))].\(#function) \(switching) called", .notice)
     }
 }

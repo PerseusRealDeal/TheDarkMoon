@@ -4,8 +4,8 @@
 //
 //  Created by Mikhail Zhigulin of Novosibirsk in 7534 (23.11.2025).
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Unlicensed Free Software
 //
@@ -67,7 +67,7 @@ class LoggerViewPresenter: MVPPresenter {
 
     func viewDidLoad() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         view?.setupUI()
 
@@ -81,14 +81,14 @@ class LoggerViewPresenter: MVPPresenter {
             // Infinite recursion leads to stack overflow.
             // You must be careful to avoid infinite recursion.
 
-            // log.message("[\(type(of: self))].\(#function)") // Case to the code crash! 
+            // log.text("[\(type(of: self))].\(#function)") // Case to the code crash!
             (self.view as? LoggerViewDelegate)?.reloadMessages()
         }
     }
 
     func viewDidAppear() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         guard let delegate = view as? LoggerViewDelegate else {
             return
@@ -101,8 +101,8 @@ class LoggerViewPresenter: MVPPresenter {
     // MARK: - Business Contract
 
     func forceTurned(_ turned: Bool) {
+        log.text("[\(type(of: self))].\(#function) \(turned)", .notice)
 
-        log.message("[\(type(of: self))].\(#function)")
         log.turned = turned == true ? .on : .off
 
         if log.turned == .off {
@@ -112,29 +112,29 @@ class LoggerViewPresenter: MVPPresenter {
     }
 
     func forceMarks(_ marks: Bool) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function) \(marks)", .notice)
         log.marks = marks
     }
 
     func forceTime(_ time: Bool) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function) \(time)", .notice)
         log.time = time
     }
 
     func forceOwner(_ owner: Bool) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function) \(owner)", .notice)
         log.owner = owner
     }
 
     func forceDirrectives(_ dirrectives: Bool) {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function) \(dirrectives)", .notice)
         log.directives = dirrectives
     }
 
-    func forceOutput(_ selected: Int) {
+    func forceOutput(_ index: Int) {
+        log.text("[\(type(of: self))].\(#function) \(index)", .notice)
 
-        log.message("[\(type(of: self))].\(#function)")
-        switch selected {
+        switch index {
         case 0:
             log.output = .standard
         case 1:
@@ -147,11 +147,11 @@ class LoggerViewPresenter: MVPPresenter {
     }
 
     func forceFormat(_ stringFormat: String) {
+        log.text("[\(type(of: self))].\(#function) \(stringFormat)", .notice)
 
-        log.message("[\(type(of: self))].\(#function)")
         guard let item = PerseusLogger.MessageFormat(rawValue: stringFormat)
         else {
-            log.message("[\(type(of: self))].\(#function)", .error)
+            log.text("[\(type(of: self))].\(#function)", .error)
             return
         }
 
@@ -159,11 +159,11 @@ class LoggerViewPresenter: MVPPresenter {
     }
 
     func forceLevel(_ number: Int) {
+        log.text("[\(type(of: self))].\(#function) \(number)", .notice)
 
-        log.message("[\(type(of: self))].\(#function)")
         guard let item = PerseusLogger.Level(rawValue: abs(number - 5))
         else {
-            log.message("[\(type(of: self))].\(#function)", .error)
+            log.text("[\(type(of: self))].\(#function)", .error)
             return
         }
 
@@ -171,6 +171,8 @@ class LoggerViewPresenter: MVPPresenter {
     }
 
     func forceClear() {
+        log.text("[\(type(of: self))].\(#function)", .notice)
+
         report.clear()
         (view as? LoggerViewDelegate)?.clear()
     }

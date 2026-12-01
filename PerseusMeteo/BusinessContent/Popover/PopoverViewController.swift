@@ -4,11 +4,11 @@
 //
 //  Created by Mikhail Zhigulin in 7532.
 //
-//  Copyright © 7532 - 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7532 - 7534 PerseusRealDeal
+//  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -31,7 +31,7 @@ extension PopoverViewController {
 
         guard let vc = sb.instantiateInitialController() as? PopoverViewController else {
             let text = "[\(type(of: self))].\(#function)"
-            log.message(text, .fault)
+            log.text(text, .fault)
             fatalError(text)
         }
 
@@ -363,7 +363,7 @@ public class PopoverViewController: NSViewController {
 
     @objc func bookmarkTapped() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         // Add item to favorites
 
@@ -460,7 +460,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func setupUI() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Setup content size
 
@@ -535,7 +535,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         if isHighSierra {
             view.window?.appearance = DarkModeAgent.DarkModeUserChoice == .on ?
@@ -553,7 +553,7 @@ extension PopoverViewController: PopoverViewDelegate {
 
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // Subviews
 

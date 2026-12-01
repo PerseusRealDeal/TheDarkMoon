@@ -4,8 +4,8 @@
 //
 //  Created by Mikhail Zhigulin of Novosibirsk in 7534 (23.11.2025).
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Unlicensed Free Software
 //
@@ -147,13 +147,13 @@ extension LoggerViewController: LoggerViewDelegate {
     // MARK: - MVPViewDelegate
 
     func setupUI() {
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         texViewMessages.backgroundColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)
     }
 
     func makeUp() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         // view.layer?.backgroundColor = NSColor.perseusBlue.cgColor
 
@@ -169,7 +169,7 @@ extension LoggerViewController: LoggerViewDelegate {
 
     func localize() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         // let title = "Button: Logger".localizedValue + " — " + "Product Name".localizedValue
         let title = "Logging of the Product"

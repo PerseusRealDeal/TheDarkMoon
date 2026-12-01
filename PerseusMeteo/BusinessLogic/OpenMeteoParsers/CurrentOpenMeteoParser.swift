@@ -7,7 +7,7 @@
 //  Copyright © 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -76,13 +76,18 @@ public class CurrentOpenMeteoParser: CurrentParserProtocol {
 
         guard
             let current = dictionary["current"] as? [String: Any],
-            let weather_code = getInstance("weather_code", Int.self, current),
-            let is_day = getInstance("is_day", Int.self, current)
+            let is_day = getInstance("is_day", Int.self, current),
+            let weather_code = getInstance("weather_code", Int.self, current)
+            // let daily = dictionary["daily"] as? [String: Any],
+            // let weather_code = (daily["weather_code"] as? [Int])?.first
         else {
             return nil
         }
 
-        return "\(weather_code)\(is_day == 1 ? "d" : "n")"
+        let iconCode = "\(weather_code)\(is_day == 1 ? "d" : "n")"
+        // log.text("IconName: \(iconCode)")
+
+        return iconCode
     }
 
     // MARK: - Temperature

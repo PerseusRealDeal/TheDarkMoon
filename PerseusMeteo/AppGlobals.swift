@@ -7,7 +7,7 @@
 //  Copyright © 7531 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -64,11 +64,11 @@ struct AppGlobals {
     static var currentLocation: GeoPoint? {
         didSet {
             guard let description = currentLocation?.description else {
-                log.message("[\(type(of: self))].\(#function): Erased", .info)
+                log.text("[\(type(of: self))].\(#function) Erased", .notice)
                 return
             }
 
-            log.message("[\(type(of: self))].\(#function) \(description): Setted", .info)
+            log.text("[\(type(of: self))].\(#function) \(description) Updated", .notice)
             ContentCoordinator.startUpdateTimerIfNeeded()
         }
     }
@@ -79,12 +79,12 @@ struct AppGlobals {
                 let description = suggestion?.description,
                 let point = suggestion?.point
             else {
-                log.message("[\(type(of: self))].\(#function): Erased", .info)
+                log.text("[\(type(of: self))].\(#function) Erased", .notice)
                 return
             }
 
             let selected = "\(description): \(point)"
-            log.message("[\(type(of: self))].\(#function) \(selected)", .info, .standard)
+            log.text("[\(type(of: self))].\(#function) \(selected)", .notice)
         }
     }
 
@@ -93,12 +93,12 @@ struct AppGlobals {
 
             if weather == nil {
                 currentReader.clearData()
-                log.message("[\(type(of: self))].\(#function): Erased and reseted", .info)
+                log.text("[\(type(of: self))].\(#function) Erased", .notice)
                 return
             }
 
             let logmsg = "\n\(weather?.data.prettyPrinted ?? "")"
-            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info, .standard)
+            log.text("[\(type(of: self))].\(#function) json:\(logmsg)", .notice)
 
             currentReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             currentReader.refreshData()
@@ -110,13 +110,13 @@ struct AppGlobals {
 
             if forecast == nil {
                 forecastReader.clearData()
-                log.message("[\(type(of: self))].\(#function): Erased and reseted", .info)
+                log.text("[\(type(of: self))].\(#function) Erased", .notice)
                 return
             }
 
             // let logmsg = "\n\(forecast?.data.prettyPrinted ?? "")"
-            let logmsg = " Setted!"
-            log.message("[\(type(of: self))].\(#function): Data:\(logmsg)", .info, .standard)
+            let logmsg = "updated!"
+            log.text("[\(type(of: self))].\(#function) json: \(logmsg)", .notice)
 
             forecastReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             forecastReader.refreshData()
@@ -142,7 +142,7 @@ struct AppGlobals {
 
     static func setup() {
 
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         CurrentReader.shared.path = { AppGlobals.weather }
         ForecastReader.shared.path = { AppGlobals.forecast }
@@ -164,8 +164,8 @@ struct AppGlobals {
 
         GeoCoordinator.shared.locationUpdatesRecieved = { updates in
             if let thelastone = updates.last {
-                // log.message("Location Updates: \(updates.count)")
-                // geolog.message("Location Updates: \(updates.count)", .debug, .custom)
+                // log.text("Location Updates: \(updates.count)")
+                // geolog.text("Location Updates: \(updates.count)", .debug, .custom)
                 AppGlobals.currentLocation = thelastone
             }
         }
@@ -173,10 +173,10 @@ struct AppGlobals {
 
     // MARK: - Contract Methods
 
-    // To request meteo data (current, forecast or suggestions)
+    // To request API data, need for current, forecast, and suggestions
     static func getLocationPoint() -> GeoPoint? {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         var locationCardType: LocationType?
 

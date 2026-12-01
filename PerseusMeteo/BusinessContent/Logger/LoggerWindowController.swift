@@ -4,8 +4,8 @@
 //
 //  Created by Mikhail Zhigulin of Novosibirsk in 7534 (23.11.2025).
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Unlicensed Free Software
 //
@@ -69,18 +69,18 @@ public class LoggerWindowController: NSWindowController, NSWindowDelegate {
     public override func windowDidLoad() {
         super.windowDidLoad()
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         if let window = self.window {
             window.delegate = self
         } else {
-            log.message("[\(type(of: self))].\(#function) window instance is nil", .error)
+            log.text("[\(type(of: self))].\(#function) Window instance is nil", .error)
         }
     }
 
     public func windowShouldClose(_ sender: NSWindow) -> Bool {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
         self.window?.orderOut(sender)
 
         return false

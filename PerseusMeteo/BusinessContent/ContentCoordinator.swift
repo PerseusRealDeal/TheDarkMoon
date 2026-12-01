@@ -4,11 +4,11 @@
 //
 //  Created by Mikhail Zhigulin in 7534 (02.12.2025.)
 //
-//  Copyright © 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7534 PerseusRealDeal
+//  Copyright © 7534 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7534 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -64,7 +64,7 @@ class ContentCoordinator {
 
     init() {
 
-        log.message("[\(type(of: self))].\(#function)", .notice)
+        log.text("[\(type(of: self))].\(#function)", .info)
 
         statusMenus = StatusMenusPresenter()
         meteoClientManager = MeteoClientManager()
@@ -82,7 +82,7 @@ class ContentCoordinator {
 
     static func start() {
 
-        log.message("[\(type(of: self))].\(#function)", .notice)
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         // The statements before the app's delegate called put here
 
@@ -193,10 +193,10 @@ class ContentCoordinator {
                     manager.fetchCurrentOpenWeather()
                 }
 
-                log.message("[\(type(of: self))].\(#function) the timer fired", .info)
+                log.text("[\(type(of: self))].\(#function) the timer fired!", .notice)
             }
 
-        log.message("[\(type(of: self))].\(#function) the timer fired", .info)
+        log.text("[\(type(of: self))].\(#function) the timer fired!", .notice)
 
         switch currentMeteoSource {
         case .serviceOpenMeteo:

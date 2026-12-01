@@ -7,7 +7,7 @@
 //  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -100,7 +100,7 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
     public func getTimeZone(from dictionary: [String: Any]) -> Int? {
 
         guard let city = dictionary["city"] as? [String: Any] else {
-            log.message("[\(type(of: self))].\(#function) [city] mistaken", .error)
+            log.text("[\(type(of: self))].\(#function) [city]", .error)
             return nil
         }
 
@@ -110,15 +110,19 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
     public func getForecastDays(from dictionary: [String: Any]) -> [ForecastDay]? {
 
         count += 1
-        log.message("[\(type(of: self))].\(#function) \(count)", .debug, .standard)
+        log.text("[\(type(of: self))].\(#function) \(count)")
 
         guard
-            let list = dictionary["list"] as? [Any],
+            let list = dictionary["list"] as? [Any]
+        else {
+            log.text("[\(type(of: self))].\(#function) [list]", .error)
+            return nil
+        }
+
+        guard
             let timezone = getTimeZone(from: dictionary)
         else {
-
-            log.message("[\(type(of: self))].\(#function) There's no items list.", .error)
-
+            log.text("[\(type(of: self))].\(#function) Getting timezone", .error)
             return nil
         }
 
@@ -128,7 +132,7 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
         for item in daysSorted {
 
             // let addition = "DAY KEY: \(item.key) : count \(item.value.count)"
-            // log.message("[\(type(of: self))].\(#function) \(addition)")
+            // log.text("[\(type(of: self))].\(#function) \(addition)")
 
             let hours = prepareHours(item.value, timezone)
 
@@ -142,7 +146,7 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
             forecastDays.append(day)
         }
 
-        // log.message("[\(type(of: self))].\(#function): \(forecastDays)")
+        // log.text("[\(type(of: self))].\(#function): \(forecastDays)")
 
         return forecastDays
     }
@@ -168,12 +172,12 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
 
                     let theDay = formatter.string(from: day)
 
-                    // log.message("[\(type(of: self))].\(#function) dt: \(theDay)")
+                    // log.text("[\(type(of: self))].\(#function) dt: \(theDay)")
 
                     return theDay
 
                 } else {
-                    log.message("[\(type(of: self))].\(#function) dt wrong", .error)
+                    log.text("[\(type(of: self))].\(#function) [dt]", .error)
                 }
 
                 return "-1"
@@ -181,8 +185,8 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
 
             days.removeValue(forKey: "-1")
 
-            // log.message("[\(type(of: self))].\(#function) DAYS: \(days.count)")
-            // log.message("[\(type(of: self))].\(#function) LIST ITEMS: \(listItems.count)")
+            // log.text("[\(type(of: self))].\(#function) DAYS: \(days.count)")
+            // log.text("[\(type(of: self))].\(#function) LIST ITEMS: \(listItems.count)")
 
             let daysSorted = days.sorted(by: {
                 createDate(from: $0.key)! < createDate(from: $1.key)!
@@ -240,7 +244,7 @@ public func getFormattedDayLocalized(from source: [String: Any], timezone: Int) 
         value = dt
 
     } else {
-        log.message("[\(#function) [dt] mistaken", .error)
+        log.text("\(#function) [dt]", .error)
     }
 
     guard value != -1 else { return MeteoFactsDefaults.forecastDate }
@@ -276,7 +280,7 @@ public func getForecastHourDt(from source: [String: Any], timezone: Int) -> Stri
         value = dt
 
     } else {
-        log.message("[\(#function) [dt] mistaken", .error)
+        log.text("\(#function) [dt]", .error)
     }
 
     guard value != -1 else { return MeteoFactsDefaults.timeFormat }
@@ -304,10 +308,10 @@ public func getForecastHourTemp(from source: [String: Any]) -> String {
             value = temp_min.description
 
         } else {
-            log.message("[\(#function) [temp] mistaken", .error)
+            log.text("\(#function) [temp]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.temperature }
@@ -335,10 +339,10 @@ public func getForecastHourTempMin(from source: [String: Any]) -> String {
             value = temp_min.description
 
         } else {
-            log.message("[\(#function) [temp_min] mistaken", .error)
+            log.text("\(#function) [temp_min]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.temperature }
@@ -366,10 +370,10 @@ public func getForecastHourTempMax(from source: [String: Any]) -> String {
             value = temp_max.description
 
         } else {
-            log.message("[\(#function) [temp_max] mistaken", .error)
+            log.text("\(#function) [temp_max]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.temperature }
@@ -397,10 +401,10 @@ public func getForecastHourTempKinda(from source: [String: Any]) -> String {
             value = feels_like.description
 
         } else {
-            log.message("[\(#function) [feels_like] mistaken", .error)
+            log.text("\(#function) [feels_like]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.temperature }
@@ -427,7 +431,7 @@ public func getForecastHourVisibility(from source: [String: Any]) -> String {
         value = visibility
 
     } else {
-        log.message("[\(#function) [visibility] mistaken", .error)
+        log.text("\(#function) [visibility]", .error)
     }
 
     guard value != -1 else { return MeteoFactsDefaults.visibility }
@@ -455,10 +459,10 @@ public func getForecastHourWindSpeed(from source: [String: Any]) -> String {
             value = speed.description
 
         } else {
-            log.message("[\(#function) [speed] mistaken", .error)
+            log.text("\(#function) [speed]", .error)
         }
     } else {
-        log.message("[\(#function) [wind] mistaken", .error)
+        log.text("\(#function) [wind]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.windSpeed }
@@ -485,10 +489,10 @@ public func getForecastHourWindDirection(from source: [String: Any]) -> String {
             value = deg.description
 
         } else {
-            log.message("[\(#function) [deg] mistaken", .error)
+            log.text("\(#function) [deg]", .error)
         }
     } else {
-        log.message("[\(#function) [wind] mistaken", .error)
+        log.text("\(#function) [wind]", .error)
     }
 
     guard
@@ -515,10 +519,10 @@ public func getForecastHourWindGusts(from source: [String: Any]) -> String {
             value = gust.description
 
         } else {
-            log.message("[\(#function) [gust] mistaken", .error)
+            log.text("\(#function) [gust]", .error)
         }
     } else {
-        log.message("[\(#function) [wind] mistaken", .error)
+        log.text("\(#function) [wind]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.windSpeed }
@@ -546,10 +550,10 @@ public func getForecastHourPressure(from source: [String: Any]) -> String {
             value = pressure.description
 
         } else {
-            log.message("[\(#function) [pressure] mistaken", .error)
+            log.text("\(#function) [pressure]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != "" else { return MeteoFactsDefaults.pressure }
@@ -577,10 +581,10 @@ public func getForecastHourHumidity(from source: [String: Any]) -> String {
             value = humidity
 
         } else {
-            log.message("[\(#function) [humidity] mistaken", .error)
+            log.text("\(#function) [humidity]", .error)
         }
     } else {
-        log.message("[\(#function) [main] mistaken", .error)
+        log.text("\(#function) [main]", .error)
     }
 
     guard value != -1 else { return MeteoFactsDefaults.humidity }
@@ -603,10 +607,10 @@ public func getForecastHourCloudiness(from source: [String: Any]) -> String {
             value = all
 
         } else {
-            log.message("[\(#function) [all] mistaken", .error)
+            log.text("\(#function) [all]", .error)
         }
     } else {
-        log.message("[\(#function) [clouds] mistaken", .error)
+        log.text("\(#function) [clouds]", .error)
     }
 
     guard value != -1 else { return MeteoFactsDefaults.cloudiness }
@@ -654,7 +658,7 @@ public func getRainSnow(_ source: [String: Any]) -> String {
             rainsnow.1 = mm.cut(.two) // 3. Rain volume for last 3 hours, mm.
 
         } else {
-            log.message("[\(#function) [rain 3h] mistaken", .error)
+            log.text("\(#function) [rain] [3h]", .error)
         }
     } else if let snow = source["snow"] as? [String: Any] { // Snow probability.
         if let mm = snow["3h"] as? Double {
@@ -663,10 +667,10 @@ public func getRainSnow(_ source: [String: Any]) -> String {
             rainsnow.1 = mm.cut(.two) // 3. Snow volume for last 3 hours, mm.
 
         } else {
-            log.message("[\(#function) [snow 3h] mistaken", .error)
+            log.text("\(#function)[snow] [3h]", .error)
         }
     } else {
-        log.message("[\(#function) [rain], [snow] is empty", .notice)
+        log.text("\(#function) No tags [rain], [snow]", .notice)
     }
 
     return rainsnow.0.isEmpty ?
@@ -693,7 +697,7 @@ public func getRainSnow(from source: [String: Any]) -> (Double, String, Double)?
         precipitation.0 = pop // 1. Probability of precipitation between 0 and 1.
 
     } else {
-        log.message("[\(#function) [pop] mistaken", .error)
+        log.text("\(#function) [pop]", .error)
     }
 
 /*
@@ -707,7 +711,7 @@ public func getRainSnow(from source: [String: Any]) -> (Double, String, Double)?
             precipitation.2 = mm.cut(.two) // 3. Rain volume for last 3 hours, mm.
 
         } else {
-            log.message("[\(#function) [rain 3h] mistaken", .error)
+            log.text("\(#function) [rain] [3h]", .error)
         }
     } else if let snow = source["snow"] as? [String: Any] { // Snow probability.
         if let mm = snow["3h"] as? Double {
@@ -716,10 +720,10 @@ public func getRainSnow(from source: [String: Any]) -> (Double, String, Double)?
             precipitation.2 = mm.cut(.two) // 3. Snow volume for last 3 hours, mm.
 
         } else {
-            log.message("[\(#function) [snow 3h] mistaken", .error)
+            log.text("\(#function) [snow] [3h]", .error)
         }
     } else {
-        log.message("[\(#function) [rain], [snow] is empty", .notice)
+        log.text("\(#function) No tags [rain], [snow]", .notice)
     }
 
     return precipitation
@@ -754,13 +758,13 @@ public func getWeatherConditions(from source: [String: Any]) -> OpenWeatherIconC
                 value = OpenWeatherIconCode(code: code, name: icon)
 
             } else {
-                log.message("\(#function) [id / icon] mistaken", .error)
+                log.text("\(#function) [id] [icon]", .error)
             }
         } else {
-            log.message("\(#function) weatherFirst wrong", .error)
+            log.text("\(#function) weatherFirst", .error)
         }
     } else {
-        log.message("\(#function) [weather] mistaken", .error)
+        log.text("\(#function) [weather]", .error)
     }
 
     guard let conditions = value else { return MeteoFactsDefaults.weatherConditions }
@@ -841,10 +845,10 @@ public func initTemperatures(_ hours: [[String: Any]?]) -> (Double?, Double?) {
                 }
 
             } else {
-                log.message("[\(#function) [temp] wrong.", .error)
+                log.text("\(#function) [temp]", .error)
             }
         } else {
-            // log.message("[\(#function) [main] wrong.", .error)
+            // log.text("\(#function) [main]", .error)
         }
     }
 
@@ -905,7 +909,7 @@ private var count = 0 // For debug purpose
 public func prepareOpenWeatherForecastHourData(_ hour: [String: Any]) -> MeteoGroupData {
 
     count += 1
-    // log.message("\(#function): called \(count)", .debug, .standard)
+    // log.text("\(#function): called \(count)")
 
     // Set titles up
 

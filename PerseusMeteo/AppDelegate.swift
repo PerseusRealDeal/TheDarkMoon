@@ -7,8 +7,8 @@
 //  Copyright © 7531 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -19,7 +19,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
 
-        log.message("[\(type(of: self))].\(#function)", .info, .standard)
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         // Observe system sleep events
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -43,16 +43,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         GeoCoordinator.reloadGeoComponents()
         ContentCoordinator.startUpdateTimerIfNeeded()
 
-        log.message("Started with business matter purpose...", .info, .standard)
+        log.text("Started with business matter purpose...", .notice)
     }
 
     @objc func systemWillSleep(_ notification: Notification) {
-        log.message("[\(type(of: self))].\(#function): System is about to sleep", .info)
+        log.text("[\(type(of: self))].\(#function) System is about to sleep", .notice)
         ContentCoordinator.deinitTimer()
     }
 
     @objc func systemDidWake(_ notification: Notification) {
-        log.message("[\(type(of: self))].\(#function): System has woken up", .info)
+        log.text("[\(type(of: self))].\(#function) System has woken up", .notice)
         ContentCoordinator.startUpdateTimerIfNeeded()
     }
 
@@ -67,6 +67,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Unregister observers when the application terminates
         NSWorkspace.shared.notificationCenter.removeObserver(self)
 
-        log.message("The app terminated", .info, .standard)
+        log.text("[\(type(of: self))].\(#function) The app terminated", .notice)
     }
 }

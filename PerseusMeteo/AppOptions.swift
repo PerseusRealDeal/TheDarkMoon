@@ -7,8 +7,8 @@
 //  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
 //  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -42,6 +42,8 @@ PerseusProxyLoginPassword(proxyCredentialsLoginPasswordDebug)
 
 // MARK: - KeyChain Credentials
 
+// TODO: Add "Delete Secrets from KeyChein" as an end-user option e.g. button.
+
 let proxyKeyChain = (service: "Snowman Proxy Service",
                      account: "Snowman",
                      description: "Proxy Login and Password")
@@ -53,12 +55,7 @@ let openWeatherKeyChain = (service: "Snowman Weather Service",
 // MARK: - Notifications
 
 extension Notification.Name {
-    public static let meteoDataOptionsNotification =
-        Notification.Name("meteoDataOptionsNotification")
-    public static let updateCurrentWeatherByTimerCommand =
-        Notification.Name("updateCurrentWeatherByTimerCommand")
-    public static let proxyCredentialsChangedNotification =
-        Notification.Name("proxyCredentialsChangedNotification")
+    // Look at Notifications.swift file.
 }
 
 // MARK: - Keys
@@ -333,7 +330,7 @@ class AppOptions {
                 )
 
                 secret = try defender.load(credentials)
-            } catch DataDefenderError.unhandledError {
+            } catch PerseusKeyChainError.unhandledError {
                 return nil // Rejected to load a value
             } catch {
                 return "" // There's no value
@@ -345,8 +342,7 @@ class AppOptions {
             let limit = PROXY_CREDENTIALS_TEXT_LIMIT
 
             if text.count > limit {
-                let logMsg = "[\(type(of: self))].\(#function): The line is out of length"
-                log.message(logMsg, .error)
+                log.text("[\(type(of: self))].\(#function) Out of length", .error)
             }
 
             return secret
@@ -365,10 +361,20 @@ class AppOptions {
 
             if value.isEmpty {
                 // Remove secret
-                try? defender.remove(credentials)
+                do {
+                    try defender.remove(credentials)
+                    log.text("[\(type(of: self))].\(#function) Removed", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             } else {
                 // Save secret
-                try? defender.save(credentials)
+                do {
+                    try defender.save(credentials)
+                    log.text("[\(type(of: self))].\(#function) Saved", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             }
         }
     }
@@ -390,7 +396,7 @@ class AppOptions {
                 )
 
                 secret = try defender.load(credentials)
-            } catch DataDefenderError.unhandledError {
+            } catch PerseusKeyChainError.unhandledError {
                 return nil // Rejected to load a value
             } catch {
                 return "" // There's no value
@@ -402,8 +408,7 @@ class AppOptions {
             let limit = OPEN_WEATHER_API_KEY_TEXT_LIMIT
 
             if text.count > limit {
-                let logMsg = "[\(type(of: self))].\(#function): The line is out of length"
-                log.message(logMsg, .error)
+                log.text("[\(type(of: self))].\(#function) Out of length", .error)
             }
 
             return secret
@@ -422,11 +427,20 @@ class AppOptions {
 
             if value.isEmpty {
                 // Remove secret
-                try? defender.remove(credentials)
+                do {
+                    try defender.remove(credentials)
+                    log.text("[\(type(of: self))].\(#function) Removed", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             } else {
                 // Save secret
-                try? defender.save(credentials)
-                log.message("SAVED", .debug, .standard)
+                do {
+                    try defender.save(credentials)
+                    log.text("[\(type(of: self))].\(#function) Saved", .notice)
+                } catch {
+                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                }
             }
         }
     }
@@ -599,7 +613,7 @@ extension AppOptions {
 
     public static func removeAll() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)", .notice)
 
         let ud = AppGlobals.userDefaults
 

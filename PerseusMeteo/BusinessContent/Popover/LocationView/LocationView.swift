@@ -4,11 +4,11 @@
 //
 //  Created by Mikhail Zhigulin in 7532.
 //
-//  Copyright © 7532 - 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7532 - 7534 PerseusRealDeal
+//  Copyright © 7532 - 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7532 - 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world in the Star temple
-//  according to a Slavic calendar. September, the 1st of Slavic year.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
+//  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
 //
@@ -116,7 +116,7 @@ class LocationView: NSView, NSTextFieldDelegate {
 
     @IBAction func updateCurrentLocationButtonTapped(_ sender: NSButton) {
 
-        log.message("[\(type(of: self))].\(#function) button tapped", .info)
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         guard locationType == .current else {
             let text = "Current Location should be selected".localizedValue
@@ -128,13 +128,13 @@ class LocationView: NSView, NSTextFieldDelegate {
     }
 
     @IBAction func autoSuggestionsRequestTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function) button tapped", .info)
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
         AppOptions.autoSuggestionsRequestOption = sender.state == .on ? true : false
     }
 
     @IBAction func suggestionsRequestButtonTapped(_ sender: Any) {
 
-        log.message("[\(type(of: self))].\(#function) button tapped", .info)
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
         if textFieldLocationNameSearch.stringValue.isEmpty {
             let text = "Location Name should be typed".localizedValue
@@ -155,7 +155,7 @@ class LocationView: NSView, NSTextFieldDelegate {
     }
 
     @IBAction func bookmarkButtonTapped(_ sender: NSButton) {
-        log.message("[\(type(of: self))].\(#function) button tapped", .info)
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
         AppGlobals.notificationCenter.post(Notification.init(name: .bookmarkNotification))
     }
 
@@ -164,7 +164,7 @@ class LocationView: NSView, NSTextFieldDelegate {
         let index = sender.indexOfSelectedItem
 
         if index >= AppOptions.favoriteLocationsOption.count {
-            log.message("[\(type(of: self))].\(#function) out of index", .error)
+            log.text("[\(type(of: self))].\(#function) Out of index", .error)
             return
         }
 
@@ -213,11 +213,11 @@ class LocationView: NSView, NSTextFieldDelegate {
         guard let className = type(of: self).className().components(separatedBy: ".").last,
               let nib = NSNib(nibNamed: className, bundle: Bundle(for: type(of: self)))
         else {
-            let text = "[\(type(of: self))].\(#function) No nib loaded."
-            log.message(text, .fault); fatalError(text)
+            let text = "[\(type(of: self))].\(#function) No nib loaded"
+            log.text(text, .fault); fatalError(text)
         }
 
-        // log.message("[\(type(of: self))].\(#function) \(className)")
+        // log.text("[\(type(of: self))].\(#function) \(className)")
 
         nib.instantiate(withOwner: self, topLevelObjects: nil)
 
@@ -277,7 +277,7 @@ class LocationView: NSView, NSTextFieldDelegate {
 
     @objc public func reloadData() {
 
-        log.message("[\(type(of: self))].\(#function)")
+        log.text("[\(type(of: self))].\(#function)")
 
         labelPermissionStatus.stringValue = permissionStatusLocalized()
         labelGeoCodingService.stringValue = "\("Label: GeoCodingService".localizedValue):"
@@ -393,7 +393,7 @@ class LocationView: NSView, NSTextFieldDelegate {
             viewSuggestions.suggestionsArray.removeAll()
             collectionSuggestions.reloadData()
 
-            log.message("[\(type(of: self))].\(#function) deepCounter: \(typeDeepCounter)")
+            log.text("[\(type(of: self))].\(#function) deepCounter: \(typeDeepCounter)")
 
             return
         }
@@ -402,7 +402,7 @@ class LocationView: NSView, NSTextFieldDelegate {
 
         typeDeepCounter += 1
 
-        log.message("[\(type(of: self))].\(#function) : \(typeDeepCounter)")
+        log.text("[\(type(of: self))].\(#function) \(typeDeepCounter)")
 
         // start indicator
         self.indicatorCircular.isHidden = false
@@ -418,7 +418,7 @@ class LocationView: NSView, NSTextFieldDelegate {
                 let logText = "deepCounter > 0: \(self.typeDeepCounter)"
                 let searchText = self.textFieldLocationNameSearch.stringValue
 
-                log.message("[\(type(of: self))].\(#function) \(logText) \(searchText)")
+                log.text("[\(type(of: self))].\(#function) \(logText) \(searchText)")
             }
 
             guard
@@ -426,7 +426,7 @@ class LocationView: NSView, NSTextFieldDelegate {
                 self.textFieldLocationNameSearch.stringValue.isEmpty == false,
                 AppOptions.autoSuggestionsRequestOption == true
             else {
-                log.message("[\(type(of: self))].\(#function) guard: \(self.typeDeepCounter)")
+                log.text("[\(type(of: self))].\(#function) guard: \(self.typeDeepCounter)")
                 return
             }
 
@@ -466,7 +466,7 @@ extension LocationView {
 
     public func makeup() {
 
-        log.message("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+        log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
 
         if isHighSierra {
 

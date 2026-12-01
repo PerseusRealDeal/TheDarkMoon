@@ -4,10 +4,10 @@
 //
 //  Created by Mikhail Zhigulin in 7534 (15.04.2026.)
 //
-//  Copyright © 7534 Mikhail Zhigulin of Novosibirsk
-//  Copyright © 7534 PerseusRealDeal
+//  Copyright © 7534 — 7535 Mikhail Zhigulin of Novosibirsk
+//  Copyright © 7534 — 7535 PerseusRealDeal
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  See LICENSE for details. All rights reserved.
@@ -48,20 +48,20 @@ extension String {
         let opts: JSONSerialization.ReadingOptions = [.mutableContainers]
 
         guard let jsonData = self.data(using: .utf16) else {
-            log.message("\(#function): jsonData", .error, .standard)
+            log.text("\(#function) jsonData using .utf16", .error)
             return Data()
         }
 
         do {
             let object = try JSONSerialization.jsonObject(with: jsonData, options: opts)
-            // log.message("\(#function): serialized", .info, .standard)
+            // log.text("\(#function): serialized")
 
             let data = try JSONSerialization.data(withJSONObject: object)
-            // log.message("\(#function):\n\(data.prettyPrinted ?? "")", .info, .standard)
+            // log.text("\(#function):\n\(data.prettyPrinted ?? "")")
 
             return data
         } catch let error as NSError {
-            log.message("\(#function): \(error.debugDescription)", .error, .standard)
+            log.text("\(#function): \(error.debugDescription)", .error)
         }
 
         return Data()
@@ -87,12 +87,6 @@ extension String {
     mutating func capitalizeFirstLetter() { // Generated with Google AI
         self = self.capitalizingFirstLetter()
     }
-}
-
-extension Notification.Name {
-    public static let suggestionNotification = Notification.Name("suggestionNotification")
-    public static let favoriteNotification = Notification.Name("favoriteNotification")
-    public static let bookmarkNotification = Notification.Name("bookmarkNotification")
 }
 
 extension GeoPoint {

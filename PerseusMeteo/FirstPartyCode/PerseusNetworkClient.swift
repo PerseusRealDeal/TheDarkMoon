@@ -4,7 +4,7 @@
 //
 //  Created by Mikhail Zhigulin in 7534 (31.03.2026.)
 //
-//  The year starts from the creation of the world according to a Slavic calendar.
+//  The year starts from the creation of World in Star temple, according to a Slavic calendar.
 //  September, the 1st of Slavic year. For instance, "Sep 01, 2026" is the beginning of 7535.
 //
 //  Unlicensed Free Software
@@ -113,7 +113,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
 
         self.responseHandler = responseDelegateDefault
 
-        log.message("[\(type(of: self))].\(#function): \(self)", .notice)
+        log.text("[\(type(of: self))].\(#function) \(self)", .info)
     }
 
     // MARK: - Contract
@@ -152,15 +152,15 @@ public class PerseusNetworkClient: CustomStringConvertible {
             if let error = error {
                 if (error as NSError).code == NSURLErrorTimedOut {
                     // error code: -1001
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .timedOut
                 } else if (error as NSError).code == NSURLErrorCancelled {
                     // error code: -999
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .cancelled
                 } else if (error as NSError).code == NSURLErrorNotConnectedToInternet {
                     // error code: -1009
-                    log.message("\((error as NSError).code)", .info)
+                    log.text("\((error as NSError).code)", .notice)
                     errorChecked = .notConnectedToInternet
                 } else {
                     // WRONG: https://apiiiii.openweathermap.org/...
@@ -208,7 +208,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
         switch result {
 
         case .success(let data):
-            log.message("[\(type(of: self))].\(#function): \(data)", .debug, .standard)
+            log.text("[\(type(of: self))].\(#function): \(data)")
 
         case .failure(let error):
             var errStr = ""
@@ -231,7 +231,7 @@ public class PerseusNetworkClient: CustomStringConvertible {
                 errStr = errText
             }
 
-            log.message("[\(type(of: self))].\(#function): \(errStr)", .error)
+            log.text("[\(type(of: self))].\(#function) \(errStr)", .error)
         }
     }
 }

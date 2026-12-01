@@ -1,5 +1,5 @@
 //
-//  JsonDataPrettyPrintedGift.swift
+//  JsonDataPrettyPrinted.swift
 //  Gifts
 //
 //  Just a gift.
@@ -30,14 +30,14 @@ extension Data {
             guard
                 let prettyPrinted = NSString(data: data, encoding: enc)
             else {
-                log.message("[\(type(of: self))].\(#function), NSString", .error)
+                log.text("[\(type(of: self))].\(#function) NSString", .error)
                 return nil
             }
 
             return prettyPrinted
 
         } catch {
-            log.message("[\(type(of: self))].\(#function) \(error)", .error)
+            log.text("[\(type(of: self))].\(#function) \(error)", .error)
             return nil
         }
     }
