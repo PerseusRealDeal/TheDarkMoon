@@ -228,7 +228,8 @@ final class PerseusDataDefender: NSObject {
                 let secret = String(data: secretData, encoding: .utf8)
             else {
                 let error = PerseusKeyChainError.string2DataError
-                log.text(error.logText, .error)
+                let logText = "[\(type(of: self))].\(#function) case errSecSuccess: "
+                log.text(logText + error.logText, .error)
 
                 throw error
             }
@@ -238,13 +239,15 @@ final class PerseusDataDefender: NSObject {
 
         case errSecItemNotFound:
             let error = PerseusKeyChainError.noData
-            log.text(error.logText, .error)
+            let logText = "[\(type(of: self))].\(#function) case errSecItemNotFound: "
+            log.text(logText + error.logText, .notice)
 
             throw error
 
         default:
             let error = PerseusKeyChainError.unhandledError(from: status)
-            log.text(error.logText, .error)
+            let logText = "[\(type(of: self))].\(#function) case default: "
+            log.text(logText + error.logText, .error)
 
             throw error
         }

@@ -336,6 +336,8 @@
 	<string>Close</string>
 	<key>Button: Reset to Defaults</key>
 	<string>Reset to Defaults</string>
+	<key>Button: Delete Secrets</key>
+	<string>Delete Secrets</string>
 	<key>/* Compass Directions */</key>
 	<string>--</string>
 	<key>Compass: N</key>

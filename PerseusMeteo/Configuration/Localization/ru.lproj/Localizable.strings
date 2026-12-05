@@ -258,7 +258,8 @@
 "Button: TwoLines Info" = "Вторая строчка доступна с macOS Big Sur (11)";
 
 "Button: Close" = "Закрыть";
-"Button: Reset to Defaults" = "Всё сбросить";
+"Button: Reset to Defaults" = "Сбросить настройки";
+"Button: Delete Secrets" = "Удалить секреты";
 
 /* Compass Directions */
 

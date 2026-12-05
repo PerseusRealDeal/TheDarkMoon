@@ -335,7 +335,9 @@
 	<key>Button: Close</key>
 	<string>Закрыть</string>
 	<key>Button: Reset to Defaults</key>
-	<string>Всё сбросить</string>
+	<string>Сбросить настройки</string>
+	<key>Button: Delete Secrets</key>
+	<string>Удалить секреты</string>
 	<key>/* Compass Directions */</key>
 	<string>--</string>
 	<key>Compass: N</key>

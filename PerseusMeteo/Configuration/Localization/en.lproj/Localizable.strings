@@ -262,6 +262,7 @@
 
 "Button: Close" = "Close";
 "Button: Reset to Defaults" = "Reset to Defaults";
+"Button: Delete Secrets" = "Delete Secrets";
 
 /* Compass Directions */
 

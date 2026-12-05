@@ -444,6 +444,9 @@ class TranslationTests: XCTestCase {
 
         XCTAssertEqual("Button: Reset to Defaults".localizedExpectation,
                        "Button: Reset to Defaults".localizedValue)
+
+        XCTAssertEqual("Button: Delete Secrets".localizedExpectation,
+                       "Button: Delete Secrets".localizedValue)
     }
 
     func test_translation_of_OptionsScreen_SpecialOptions() {

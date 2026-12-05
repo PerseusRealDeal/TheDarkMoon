@@ -61,6 +61,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     @IBOutlet private(set) weak var buttonClose: NSButton!
     @IBOutlet private(set) weak var buttonResetAllSettings: NSButton!
+    @IBOutlet private(set) weak var buttonDeleteSecrets: NSButton!
 
     @IBOutlet private(set) weak var labelDarkMode: NSTextField!
     @IBOutlet private(set) weak var labelLanguage: NSTextField!
@@ -118,61 +119,12 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
 
     @IBAction func checkBoxProxy(_ sender: NSButton) {
         log.text("[\(type(of: self))].\(#function) Tapped", .notice)
-
-        let isOn = sender.state == .on ? true : false
-
-        log.text("[\(type(of: self))].\(#function): \(isOn)")
-
-        if isOn {
-            if let proxyServerPort = AppOptions.proxyServerPort,
-               let proxyLoginPassword = AppOptions.proxyLoginPassword,
-               !proxyServerPort.isEmpty,
-               !proxyLoginPassword.isEmpty {
-
-                let serverPort = PerseusProxyServerPort(proxyServerPort)
-                let loginPassword = PerseusProxyLoginPassword(proxyLoginPassword)
-
-                AppOptions.proxyOption = true
-                labelProxyCredentials.stringValue = "\(serverPort.server):\(serverPort.port)"
-
-                presenter?.forceProxy(loginPassword) // Turn on proxy
-                return
-            }
-        }
-
-        checkBoxProxy.state = .off
-
-        AppOptions.proxyOption = false
-        labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
-
-        presenter?.forceProxy() // Turn off proxy
+        refreshSessions(isProxyOn: (sender.state == .on ? true : false))
     }
 
     @IBAction func buttonRefreshProxyConnectionStatusTapped(_ sender: NSButton) {
         log.text("[\(type(of: self))].\(#function) Tapped", .notice)
-
-        if AppOptions.proxyOption {
-            if let proxyServerPort = AppOptions.proxyServerPort,
-               let proxyLoginPassword = AppOptions.proxyLoginPassword,
-               !proxyServerPort.isEmpty,
-               !proxyLoginPassword.isEmpty {
-
-                let serverPort = PerseusProxyServerPort(proxyServerPort)
-                let loginPassword = PerseusProxyLoginPassword(proxyLoginPassword)
-
-                labelProxyCredentials.stringValue = "\(serverPort.server):\(serverPort.port)"
-                presenter?.forceProxy(loginPassword) // Turn on proxy
-
-                return
-            }
-        }
-
-        checkBoxProxy.state = .off
-
-        AppOptions.proxyOption = false
-        labelProxyCredentials.stringValue = ""
-
-        presenter?.forceProxy() // Turn off proxy
+        refreshSessions(isProxyOn: AppOptions.proxyOption)
     }
 
     @IBAction func buttonSaveProxyCredentialsTapped(_ sender: NSButton) {
@@ -197,6 +149,9 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
         } else if split.count == 4 {
             AppOptions.proxyServerPort = "\(split[0]):\(split[1])"
             AppOptions.proxyLoginPassword = "\(split[2]):\(split[3])"
+        } else {
+            // TODO: Give an end-user message
+            return
         }
 
         buttonSaveProxyCredentials.isEnabled = false
@@ -210,23 +165,17 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     @IBAction func buttonUnlockProxyCredentialsTapped(_ sender: NSButton) {
         log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
-        if let serverPort = AppOptions.proxyServerPort,
-           let loginPassword = AppOptions.proxyLoginPassword {
-            unlockProxyTextField(stringValue: "\(serverPort):\(loginPassword)")
-        } else {
-            textFieldProxy.isEditable = false
+        var proxyTextFieldValue = ""
+
+        if let loginPassword = AppOptions.proxyLoginPassword, !loginPassword.isEmpty {
+            if let serverPort = AppOptions.proxyServerPort, !serverPort.isEmpty {
+                proxyTextFieldValue = "\(serverPort):\(loginPassword)"
+            }
+        } else if let serverPort = AppOptions.proxyServerPort, !serverPort.isEmpty {
+            proxyTextFieldValue = serverPort
         }
 
-        /*
-        if self.textFieldProxy.isEditable {
-            lockProxyTextField()
-        } else {
-            if let serverPort = AppOptions.proxyServerPort,
-               let loginPassword = AppOptions.proxyLoginPassword {
-                unlockProxyTextField(stringValue: "\(serverPort):\(loginPassword)")
-            }
-        }
-        */
+        unlockProxyTextField(stringValue: proxyTextFieldValue)
     }
 
     @IBAction func buttonUnlockOpenWeatherKeyTapped(_ sender: NSButton) {
@@ -246,8 +195,14 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
         ContentCoordinator.shared.screenOptions.close()
     }
 
-    @IBAction func resetAllSettingsTapped(_ sender: NSButton) {
+    @IBAction func buttonResetAllSettingsTapped(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
         presenter?.resetToDefaults()
+    }
+
+    @IBAction func buttonDeleteSecretsTapped(_ sender: NSButton) {
+        log.text("[\(type(of: self))].\(#function) Tapped", .notice)
+        presenter?.deleteSecrets()
     }
 
     @IBAction func controlDarkModeDidChanged(_ sender: NSSegmentedControl) {
@@ -367,6 +322,30 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     }
 
     // MARK: Proxy Credentials Hole
+
+    private func refreshSessions(isProxyOn: Bool) {
+        log.text("[\(type(of: self))].\(#function) proxy: \(isProxyOn)")
+
+        if isProxyOn {
+            if let serverPort = AppOptions.proxyServerPort, !serverPort.isEmpty {
+
+                let proxy = PerseusProxyServerPort(serverPort)
+                labelProxyCredentials.stringValue = "\(proxy.server):\(proxy.port)"
+
+                AppOptions.proxyOption = true
+                presenter?.forceSessions() // Turn on proxy
+
+                return
+            }
+        }
+
+        checkBoxProxy.state = .off
+
+        AppOptions.proxyOption = false
+        labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
+
+        presenter?.forceSessions() // Turn off proxy or just refresh current sessions
+    }
 
     private func textFieldProxyDidChange(_ tf: NSTextField) {
         log.text("[\(type(of: self))].\(#function)")
@@ -593,6 +572,7 @@ extension OptionsViewController: OptionsViewDelegate {
 
         buttonClose.title = "Button: Close".localizedValue
         buttonResetAllSettings.title = "Button: Reset to Defaults".localizedValue
+        buttonDeleteSecrets.title = "Button: Delete Secrets".localizedValue
 
         labelCurrentProvider.stringValue = "Option: Current Provider".localizedValue
         labelForMeteoData.stringValue = "Option: For Meteo Data".localizedValue + ":"

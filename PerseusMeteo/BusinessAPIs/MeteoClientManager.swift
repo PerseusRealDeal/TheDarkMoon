@@ -73,41 +73,43 @@ public class MeteoClientManager {
 
     // MARK: - Configure
 
-    private func configureSessions(_ proxyConfiguration: PerseusProxyLoginPassword? = nil) {
+    private func configureSessions() {
 
-        var serverPort: PerseusProxyServerPort?
+        var proxy: PerseusProxyServerPort?
         var loginPassword: PerseusProxyLoginPassword?
-        var useProxy = AppOptions.proxyOption
 
-        if useProxyDebug,
-           let debugServerPort = proxyServerPortDebug,
-            let debugLoginPassword = proxyLoginPasswordDebug {
-            serverPort = debugServerPort
-            loginPassword = debugLoginPassword
-            useProxy = true
-        } else if useProxy,
-                    let perseusServerPort = AppOptions.proxyServerPort,
-                    !perseusServerPort.isEmpty {
+        var useProxyOption = AppOptions.proxyOption
 
-            if let configuration = proxyConfiguration {
-                loginPassword = configuration
-            } else if let proxy = AppOptions.proxyLoginPassword {
-                loginPassword = PerseusProxyLoginPassword(proxy)
+        if useProxyDebug {
+            if let debugServerPort = proxyServerPortDebug,
+               let debugLoginPassword = proxyLoginPasswordDebug {
+
+                proxy = debugServerPort
+                loginPassword = debugLoginPassword
+
+                useProxyOption = true
             }
+        } else if useProxyOption {
+            if let serverPort = AppOptions.proxyServerPort, !serverPort.isEmpty {
 
-            serverPort = PerseusProxyServerPort(perseusServerPort)
+                if let details = AppOptions.proxyLoginPassword, !details.isEmpty {
+                    loginPassword = PerseusProxyLoginPassword(details)
+                }
+
+                proxy = PerseusProxyServerPort(serverPort)
+            }
         }
 
-        shouldUseProxy = useProxy == false ? useProxyDebug : true
+        shouldUseProxy = useProxyOption == false ? useProxyDebug : true
 
         var logText = "[\(type(of: self))].\(#function) " +
-        "proxyOption: \(useProxy), proxyDebug: \(useProxyDebug) "
+        "proxyOption: \(useProxyOption), proxyDebug: \(useProxyDebug) "
 
-        logText += serverPort != nil ? "\(serverPort!.server):\(serverPort!.port)" : ""
-        log.text(logText, .info)
+        logText += proxy != nil ? "\(proxy!.server):\(proxy!.port)" : ""
+        log.text(logText, .notice)
 
-        let session = serverPort == nil ?
-        URLSession.shared : createProxySession(serverPort!, loginPassword)
+        let session = proxy == nil ?
+        URLSession.shared : createProxySession(proxy!, loginPassword)
 
         serviceCurrentOpenMeteo = PerseusNetworkClient(session, "CurrentOpenMeteo")
         serviceForecastOpenMeteo = PerseusNetworkClient(session, "ForecastOpenMeteo")
@@ -127,19 +129,10 @@ public class MeteoClientManager {
     }
 
     @objc private func proxyCredentialsChanged(notification: Notification) {
-
-        var proxyCredentials: PerseusProxyLoginPassword?
-
-        if let userInfo = notification.userInfo,
-           let credentials = userInfo["credentials"] as? PerseusProxyLoginPassword {
-
-            proxyCredentials = credentials
-        }
-
-        configureSessions(proxyCredentials)
+        configureSessions()
     }
 
-    private func createProxySession(_ serverPort: PerseusProxyServerPort,
+    private func createProxySession(_ proxy: PerseusProxyServerPort,
                                     _ loginPassword: PerseusProxyLoginPassword?)
     -> URLSession {
 
@@ -148,23 +141,21 @@ public class MeteoClientManager {
 
             // HTTP Proxy configuration
             kCFNetworkProxiesHTTPEnable: 1,               // 1 = True, 0 = False
-            kCFNetworkProxiesHTTPProxy: serverPort.server,     // Proxy Server IP/Domain
-            kCFNetworkProxiesHTTPPort: serverPort.port,        // Proxy Server Port
+            kCFNetworkProxiesHTTPProxy: proxy.server,     // Proxy Server IP/Domain
+            kCFNetworkProxiesHTTPPort: proxy.port,        // Proxy Server Port
 
             // HTTPS Proxy configuration (optional but highly recommended)
             kCFNetworkProxiesHTTPSEnable: 1,
-            kCFNetworkProxiesHTTPSProxy: serverPort.server,
-            kCFNetworkProxiesHTTPSPort: serverPort.port
+            kCFNetworkProxiesHTTPSProxy: proxy.server,
+            kCFNetworkProxiesHTTPSPort: proxy.port
 
         ]
 
         // Credentials keys
-        if let credentials = loginPassword,
-           !credentials.login.isEmpty,
-           !credentials.password.isEmpty {
+        if let details = loginPassword, !details.login.isEmpty, !details.password.isEmpty {
 
-            proxySettings[kCFProxyUsernameKey as String] = credentials.login
-            proxySettings[kCFProxyPasswordKey as String] = credentials.password
+            proxySettings[kCFProxyUsernameKey as String] = details.login
+            proxySettings[kCFProxyPasswordKey as String] = details.password
         }
 
     /*

@@ -194,14 +194,14 @@ class OptionsViewPresenter: MVPPresenter {
         )
     }
 
-    func forceProxy(_ credentials: PerseusProxyLoginPassword? = nil) {
+    func forceSessions() {
         log.text("[\(type(of: self))].\(#function)", .notice)
 
         AppGlobals.notificationCenter.post(
             Notification.init(
                 name: .proxyCredentialsChangedNotification,
                 object: nil,
-                userInfo: credentials == nil ? nil : ["credentials": credentials!]
+                userInfo: nil
             )
         )
     }
@@ -356,5 +356,30 @@ class OptionsViewPresenter: MVPPresenter {
         nc.post(Notification.init(name: .proxyCredentialsChangedNotification))
 
         LanguageSwitcher.switchLanguageIfNeeded(AppOptions.languageOption)
+    }
+
+    func deleteSecrets() {
+        log.text("[\(type(of: self))].\(#function)", .notice)
+
+        let ud = AppGlobals.userDefaults
+        let nc = AppGlobals.notificationCenter
+
+        // Remove UserDefaults items
+
+        ud.removeObject(forKey: PROXY_OPTION_KEY)
+        ud.removeObject(forKey: PROXY_SERVER_PORT_KEY)
+
+        // Remove KeyChein items
+
+        AppOptions.proxyLoginPassword = nil
+        AppOptions.keyOpenWeatherAPIOption = nil
+
+        // Refresh
+
+        (view as? OptionsViewDelegate)?.onViewDidAppear()
+
+        // Proxy Credentials Changed
+
+        nc.post(Notification.init(name: .proxyCredentialsChangedNotification))
     }
 }

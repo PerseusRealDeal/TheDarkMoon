@@ -62,7 +62,7 @@ extension Notification.Name {
 
 // public let OPEN_WEATHER_API_KEY_OPTION_KEY = "OPEN_WEATHER_API_OPTION_KEY"
 let OPEN_WEATHER_API_KEY_TEXT_LIMIT = 32
-let PROXY_CREDENTIALS_TEXT_LIMIT = 32
+let PROXY_CREDENTIALS_TEXT_LIMIT = 64
 
 let PROXY_OPTION_KEY = "PROXY_OPTION_KEY"
 let PROXY_OPTION_DEFAULT = false
@@ -365,7 +365,7 @@ class AppOptions {
                     try defender.remove(credentials)
                     log.text("[\(type(of: self))].\(#function) Removed", .notice)
                 } catch {
-                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                    log.text("[\(type(of: self))].\(#function) Catched: \(error)", .error)
                 }
             } else {
                 // Save secret
@@ -373,7 +373,7 @@ class AppOptions {
                     try defender.save(credentials)
                     log.text("[\(type(of: self))].\(#function) Saved", .notice)
                 } catch {
-                    log.text("[\(type(of: self))].\(#function) \(error)", .error)
+                    log.text("[\(type(of: self))].\(#function) Catched: \(error)", .error)
                 }
             }
         }
