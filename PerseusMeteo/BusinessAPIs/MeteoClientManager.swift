@@ -171,8 +171,11 @@ public class MeteoClientManager {
     */
 
         configuration.connectionProxyDictionary = proxySettings
+        let session =  URLSession(configuration: configuration)
 
-        return URLSession(configuration: configuration)
+        log.text("[\(type(of: self))].\(#function) Created Proxy Session", .notice)
+
+        return session
     }
 
     // MARK: - Calls Cancellation
