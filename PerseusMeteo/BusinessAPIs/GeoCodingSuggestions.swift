@@ -38,8 +38,8 @@ public func suggestionsOpenMeteo(json: Data, usePrepared: Bool = false) -> [Loca
                 results = arrayObjects
 
             } else {
-                let message = "There are no suggestions received".localizedValue
-                log.message(message, .notice, .custom, .enduser)
+                let text = "There are no suggestions received".localizedValue
+                log.message(text, .notice, .custom, .enduser)
                 return nil
             }
         } else {

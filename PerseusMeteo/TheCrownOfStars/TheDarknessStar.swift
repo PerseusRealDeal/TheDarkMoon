@@ -4,7 +4,7 @@
 //
 //  Standalone PerseusDarkMode.
 //
-//  Project: https://github.com/perseusrealdeal/PerseusDarkMode
+//  PROJECT: https://github.com/perseusrealdeal/PerseusDarkMode
 //
 //  Stars to adopt for the specifics you need.
 //

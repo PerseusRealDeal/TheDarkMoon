@@ -22,6 +22,7 @@ Contents
 * [Weather Icons Mappings](#Weather-Icons-Mappings)
     * [OpenWeather and SF Symbols](#OpenWeather-and-SF-Symbols)
     * [Open-Meteo and SF Symbols](#Open-Meteo-and-SF-Symbols)
+* [End-User Messages](#End-User-Messages)
 
 Idea History
 ==
@@ -397,3 +398,10 @@ Open-Meteo and SF Symbols
 | 2        | Partly cloudy                     | cloud.sun         | cloud.moon          |
 | 1        | Mainly clear                      | sun.max           | moon                |
 | 0        | Clear sky                         | sun.max           | moon                |
+
+End-User Messages
+==
+
+|    | Message text                      | Conditions        |
+| -- | --------------------------------- | ----------------- |
+| 1  | Thunderstorm: heavy hail          | cloud.bolt.rain   |

@@ -302,9 +302,9 @@ public class MeteoClientManager {
         let key = keySaved.isEmpty ? AppOptions.keyOpenWeatherAPIOption ?? "" : keySaved
 
         guard key.isEmpty == false else {
-            let message = "API key is either rejected or empty".localizedValue
-            log.text("[\(type(of: self))].\(#function) \(message)", .error)
-            log.message(message, .notice, .custom, .enduser)
+            let text = "API key is either rejected or empty".localizedValue
+            log.text("[\(type(of: self))].\(#function) \(text)", .error)
+            log.message(text, .notice, .custom, .enduser)
             return
         }
 
@@ -419,9 +419,9 @@ public class MeteoClientManager {
         let key = keySaved.isEmpty ? AppOptions.keyOpenWeatherAPIOption ?? "" : keySaved
 
         guard key.isEmpty == false else {
-            let message = "API key is either rejected or empty".localizedValue
-            log.text("[\(type(of: self))].\(#function) \(message)", .error)
-            log.message(message, .notice, .custom, .enduser)
+            let text = "API key is either rejected or empty".localizedValue
+            log.text("[\(type(of: self))].\(#function) \(text)", .error)
+            log.message(text, .notice, .custom, .enduser)
             return
         }
 
@@ -561,9 +561,9 @@ public class MeteoClientManager {
 
         guard key.isEmpty == false
         else {
-            let message = "API key is either rejected or empty".localizedValue
-            log.text("[\(type(of: self))].\(#function) \(message)", .error)
-            log.message(message, .notice, .custom, .enduser)
+            let text = "API key is either rejected or empty".localizedValue
+            log.text("[\(type(of: self))].\(#function) \(text)", .error)
+            log.message(text, .notice, .custom, .enduser)
             return
         }
 
@@ -1045,8 +1045,8 @@ public class MeteoClientManager {
             }
 
             if suggestions.isEmpty {
-                let message = "There are no suggestions received".localizedValue
-                log.message(message, .notice, .custom, .enduser)
+                let text = "There are no suggestions received".localizedValue
+                log.message(text, .notice, .custom, .enduser)
             }
 
             viewLocation.viewSuggestions.suggestionsArray = suggestions
@@ -1084,8 +1084,8 @@ public class MeteoClientManager {
             }
 
             if suggestions.isEmpty {
-                let message = "There are no suggestions received".localizedValue
-                log.message(message, .notice, .custom, .enduser)
+                let text = "There are no suggestions received".localizedValue
+                log.message(text, .notice, .custom, .enduser)
             }
 
             viewLocation.viewSuggestions.suggestionsArray = suggestions
