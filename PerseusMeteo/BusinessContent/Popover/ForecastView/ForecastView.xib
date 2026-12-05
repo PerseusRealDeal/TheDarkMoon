@@ -81,12 +81,12 @@
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
                 </scrollView>
-                <customView translatesAutoresizingMaskIntoConstraints="NO" id="klC-xc-C8u">
-                    <rect key="frame" x="110" y="150" width="217" height="20"/>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="klC-xc-C8u" userLabel="Hourly Weather Description View">
+                    <rect key="frame" x="110" y="155" width="217" height="15"/>
                     <subviews>
                         <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="FBr-DI-wL7">
-                            <rect key="frame" x="-2" y="2" width="221" height="16"/>
-                            <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Weather Description" id="DX1-Jw-qih">
+                            <rect key="frame" x="-2" y="0.0" width="221" height="16"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Hourly Weather Description" id="DX1-Jw-qih">
                                 <font key="font" usesAppearanceFont="YES"/>
                                 <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -94,14 +94,20 @@
                         </textField>
                     </subviews>
                     <constraints>
-                        <constraint firstAttribute="height" constant="20" id="0ih-VB-XRS"/>
+                        <constraint firstAttribute="height" constant="15" id="0ih-VB-XRS"/>
                         <constraint firstItem="FBr-DI-wL7" firstAttribute="leading" secondItem="klC-xc-C8u" secondAttribute="leading" id="2MY-X2-7GW"/>
                         <constraint firstAttribute="trailing" secondItem="FBr-DI-wL7" secondAttribute="trailing" id="TFL-03-dlf"/>
                         <constraint firstItem="FBr-DI-wL7" firstAttribute="centerY" secondItem="klC-xc-C8u" secondAttribute="centerY" id="xjO-pd-wLU"/>
                     </constraints>
                 </customView>
-                <customView translatesAutoresizingMaskIntoConstraints="NO" id="hhL-fD-lWA" customClass="MeteoGroupView" customModule="Snowman" customModuleProvider="target">
-                    <rect key="frame" x="110" y="0.0" width="217" height="150"/>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="hhL-fD-lWA" userLabel="Hourly Meteo Group View" customClass="MeteoGroupView" customModule="Snowman" customModuleProvider="target">
+                    <rect key="frame" x="110" y="0.0" width="217" height="155"/>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="cr2-tx-0bP" userLabel="Daily Weather View">
+                    <rect key="frame" x="110" y="0.0" width="217" height="0.0"/>
+                    <constraints>
+                        <constraint firstAttribute="height" id="JTU-Pp-Gww"/>
+                    </constraints>
                 </customView>
             </subviews>
             <constraints>
@@ -111,12 +117,15 @@
                 <constraint firstAttribute="bottom" secondItem="cUv-Pj-QKs" secondAttribute="bottom" id="H1R-bB-G0A"/>
                 <constraint firstAttribute="trailing" secondItem="C3U-jg-8cN" secondAttribute="trailing" id="Q4o-jf-gIO"/>
                 <constraint firstItem="klC-xc-C8u" firstAttribute="top" secondItem="C3U-jg-8cN" secondAttribute="bottom" id="Qla-NA-nYg"/>
+                <constraint firstItem="cr2-tx-0bP" firstAttribute="leading" secondItem="cUv-Pj-QKs" secondAttribute="trailing" id="SlH-v8-hgs"/>
+                <constraint firstAttribute="bottom" secondItem="cr2-tx-0bP" secondAttribute="bottom" id="V4U-dD-Ilx"/>
                 <constraint firstItem="klC-xc-C8u" firstAttribute="leading" secondItem="cUv-Pj-QKs" secondAttribute="trailing" id="W5m-VU-2jf"/>
+                <constraint firstAttribute="trailing" secondItem="cr2-tx-0bP" secondAttribute="trailing" id="agl-gx-pUX"/>
                 <constraint firstItem="C3U-jg-8cN" firstAttribute="leading" secondItem="HMb-ib-xly" secondAttribute="trailing" id="cYl-Xd-bMH"/>
                 <constraint firstItem="QGQ-z2-uOh" firstAttribute="bottom" secondItem="c22-O7-iKe" secondAttribute="bottom" id="es0-K3-tpK"/>
                 <constraint firstItem="hhL-fD-lWA" firstAttribute="leading" secondItem="HMb-ib-xly" secondAttribute="trailing" id="nVQ-rT-1S8"/>
                 <constraint firstItem="hhL-fD-lWA" firstAttribute="top" secondItem="klC-xc-C8u" secondAttribute="bottom" id="q2v-a6-0DF"/>
-                <constraint firstAttribute="bottom" secondItem="hhL-fD-lWA" secondAttribute="bottom" id="swf-Sl-fgW"/>
+                <constraint firstItem="cr2-tx-0bP" firstAttribute="top" secondItem="hhL-fD-lWA" secondAttribute="bottom" id="swf-Sl-fgW"/>
                 <constraint firstItem="klC-xc-C8u" firstAttribute="width" secondItem="C3U-jg-8cN" secondAttribute="width" id="uiJ-sl-Cvc"/>
                 <constraint firstItem="QGQ-z2-uOh" firstAttribute="trailing" secondItem="c22-O7-iKe" secondAttribute="trailing" id="xU8-ZH-7XU"/>
                 <constraint firstItem="cUv-Pj-QKs" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="z56-nY-FOg"/>

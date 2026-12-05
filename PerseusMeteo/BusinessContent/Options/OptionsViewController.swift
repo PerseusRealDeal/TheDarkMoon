@@ -130,6 +130,8 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     @IBAction func buttonSaveProxyCredentialsTapped(_ sender: NSButton) {
         log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
+        // TODO: Add common string input validation rules
+
         var text = textFieldProxy.stringValue
         let limit = PROXY_CREDENTIALS_TEXT_LIMIT
 
@@ -150,7 +152,8 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
             AppOptions.proxyServerPort = "\(split[0]):\(split[1])"
             AppOptions.proxyLoginPassword = "\(split[2]):\(split[3])"
         } else {
-            // TODO: Give an end-user message
+            let text = "Incorrect Proxy Format".localizedValue
+            log.message(text, .error, .custom, .enduser)
             return
         }
 
@@ -578,20 +581,7 @@ extension OptionsViewController: OptionsViewDelegate {
         labelForMeteoData.stringValue = "Option: For Meteo Data".localizedValue + ":"
         labelForGeoData.stringValue = "Option: For Geo Data".localizedValue + ":"
 
-        if AppOptions.proxyOption {
-            if let labelProxyText = AppOptions.proxyServerPort, !labelProxyText.isEmpty {
-                let proxy = PerseusProxyServerPort(labelProxyText)
-                labelProxyCredentials.stringValue = !proxy.server.isEmpty ?
-                "\(proxy.server):\(proxy.port)" : "Label: ProxyCredentials".localizedValue
-            } else {
-                labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
-            }
-        } else {
-            labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
-        }
-
-        labelProxy.stringValue = "Label: Proxy".localizedValue
-        checkBoxProxy.title = ""
+        updateLabelProxy()
 
         udpateComboBoxForMeteoData()
         udpateComboBoxForGeoData()
@@ -611,9 +601,11 @@ extension OptionsViewController {
 
     private func updateControlDarkMode() {
 
-        log.text("[\(type(of: self))].\(#function) \(DarkModeAgent.DarkModeUserChoice)")
+        let option = DarkModeAgent.DarkModeUserChoice
 
-        switch DarkModeAgent.DarkModeUserChoice {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .auto:
             controlDarkMode.selectedSegment = 2
         case .on:
@@ -625,9 +617,11 @@ extension OptionsViewController {
 
     private func updateControlLanguage() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.languageOption)")
+        let option = AppOptions.languageOption
 
-        switch AppOptions.languageOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .system:
             controlLanguage.selectedSegment = 2
         case .ru:
@@ -639,9 +633,11 @@ extension OptionsViewController {
 
     private func updateControlTemperature() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.temperatureOption)")
+        let option = AppOptions.temperatureOption
 
-        switch AppOptions.temperatureOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .imperial:
             controlTemperature.selectedSegment = 2
         case .metric:
@@ -653,9 +649,11 @@ extension OptionsViewController {
 
     private func updateControlWindSpeed() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.windSpeedOption)")
+        let option = AppOptions.windSpeedOption
 
-        switch AppOptions.windSpeedOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .mph:
             controlWindSpeed.selectedSegment = 2
         case .kmh:
@@ -667,9 +665,11 @@ extension OptionsViewController {
 
     private func updateControlPressure() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.pressureOption)")
+        let option = AppOptions.pressureOption
 
-        switch AppOptions.pressureOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .mb:
             controlPressure.selectedSegment = 2
         case .mmHg:
@@ -681,9 +681,11 @@ extension OptionsViewController {
 
     private func updateControlTimeFormat() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.timeFormatOption)")
+        let option = AppOptions.timeFormatOption
 
-        switch AppOptions.timeFormatOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .system:
             controlTimeFormat.selectedSegment = 2
         case .hour12:
@@ -695,9 +697,11 @@ extension OptionsViewController {
 
     private func updateControlDistance() {
 
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.distanceOption)")
+        let option = AppOptions.distanceOption
 
-        switch AppOptions.distanceOption {
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        switch option {
         case .mile:
             controlDistance.selectedSegment = 1
         case .kilometre:
@@ -708,17 +712,48 @@ extension OptionsViewController {
     }
 
     private func udpateCheckBoxCurrentWeatherStatusMenus() {
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.statusMenusOption)")
-        checkBoxCurrentWeatherStatusMenus.state = AppOptions.statusMenusOption ? .on : .off
+
+        let option = AppOptions.statusMenusOption
+
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        checkBoxCurrentWeatherStatusMenus.state = option ? .on : .off
     }
 
     private func udpateCheckBoxProxy() {
-        log.text("[\(type(of: self))].\(#function) \(AppOptions.proxyOption)")
-        checkBoxProxy.state = AppOptions.proxyOption ? .on : .off
+
+        let option = AppOptions.proxyOption
+
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        checkBoxProxy.state = option ? .on : .off
+    }
+
+    private func updateLabelProxy() {
+
+        let option = AppOptions.proxyOption
+
+        log.text("[\(type(of: self))].\(#function) \(option)")
+
+        if option {
+            if let labelProxyText = AppOptions.proxyServerPort, !labelProxyText.isEmpty {
+                let proxy = PerseusProxyServerPort(labelProxyText)
+                labelProxyCredentials.stringValue = !proxy.server.isEmpty ?
+                "\(proxy.server):\(proxy.port)" : "Label: ProxyCredentials".localizedValue
+            } else {
+                labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
+            }
+        } else {
+            labelProxyCredentials.stringValue = "Label: ProxyCredentials".localizedValue
+        }
+
+        labelProxy.stringValue = "Label: Proxy".localizedValue
     }
 
     private func udpateComboBoxStatusMenusUpdatePeriod() {
+
         log.text("[\(type(of: self))].\(#function)")
+
         comboBoxStatusMenusUpdatePeriod.removeAllItems()
 
         for item in StatusMenusUpdatePeriodOption.allCases {
@@ -732,7 +767,9 @@ extension OptionsViewController {
     }
 
     private func udpateComboBoxForMeteoData() {
+
         log.text("[\(type(of: self))].\(#function)")
+
         comboBoxForMeteoProviders.removeAllItems()
 
         let selectedIndex = AppOptions.currentMeteoProviderOption.rawValue
@@ -745,7 +782,9 @@ extension OptionsViewController {
     }
 
     private func udpateComboBoxForGeoData() {
+
         log.text("[\(type(of: self))].\(#function)")
+
         comboBoxForGeoProviders.removeAllItems()
 
         let selectedIndex = AppOptions.currentGeoProviderOption.rawValue
@@ -758,7 +797,9 @@ extension OptionsViewController {
     }
 
     private func updateStatusMenusViewOptions() {
+
         log.text("[\(type(of: self))].\(#function)")
+
         let options = AppOptions.statusMenusViewOptions
 
         if isLegacy { // Legacy OS doesn't support multiline status menus items.
@@ -797,7 +838,9 @@ extension OptionsViewController {
         updateControlDistance()
 
         udpateCheckBoxCurrentWeatherStatusMenus()
+
         udpateCheckBoxProxy()
+        updateLabelProxy()
 
         udpateComboBoxStatusMenusUpdatePeriod()
         updateStatusMenusViewOptions()

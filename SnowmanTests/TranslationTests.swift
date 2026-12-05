@@ -89,49 +89,6 @@ class TranslationTests: XCTestCase {
                        "API key is either rejected or empty".localizedValue)
     }
 
-    // MARK: - End-User Messages
-
-    func test_translation_of_end_user_messages() {
-
-        // assert
-
-        XCTAssertEqual("Coordinates update is required".localizedExpectation,
-                       "Coordinates update is required".localizedValue)
-
-        XCTAssertEqual("Location card is switched".localizedExpectation,
-                       "Location card is switched".localizedValue)
-
-        XCTAssertEqual("Location card is cleared".localizedExpectation,
-                       "Location card is cleared".localizedValue)
-
-        XCTAssertEqual("Favorites are limited".localizedExpectation,
-                       "Favorites are limited".localizedValue)
-
-        XCTAssertEqual("Removed from favorites".localizedExpectation,
-                       "Removed from favorites".localizedValue)
-
-        XCTAssertEqual("Added to favorites".localizedExpectation,
-                       "Added to favorites".localizedValue)
-
-        XCTAssertEqual("Exists in favorites".localizedExpectation,
-                       "Exists in favorites".localizedValue)
-
-        XCTAssertEqual("Location Name should be typed".localizedExpectation,
-                       "Location Name should be typed".localizedValue)
-
-        XCTAssertEqual("Auto requesting suggestions is on!".localizedExpectation,
-                       "Auto requesting suggestions is on!".localizedValue)
-
-        XCTAssertEqual("Current Location should be selected".localizedExpectation,
-                       "Current Location should be selected".localizedValue)
-
-        XCTAssertEqual("Current neither to add nor to remove!".localizedExpectation,
-                       "Current neither to add nor to remove!".localizedValue)
-
-        XCTAssertEqual("There are no suggestions received".localizedExpectation,
-                       "There are no suggestions received".localizedValue)
-    }
-
     func test_translation_PerseusNetworkClientError() {
 
         // assert

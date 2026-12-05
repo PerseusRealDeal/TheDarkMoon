@@ -130,7 +130,7 @@ class LanguageSwitcher: NSObject {
             switchToLanguage = currentUserChoice.code
         }
 
-        let switching = "from \(currentUserChoice.code) to \(switchToLanguage)"
+        let switching = "chosen: \(currentUserChoice.code) required: \(switchToLanguage)"
         // log.text("[\(type(of: self))].\(#function) - \(switching)")
 
         // Update bundle for selected language

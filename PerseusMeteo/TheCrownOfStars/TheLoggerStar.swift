@@ -4,7 +4,7 @@
 //
 //  Standalone ConsolePerseusLogger.
 //
-//  Project: https://github.com/PerseusRealDeal/ConsolePerseusLogger
+//  PROJECT: https://github.com/PerseusRealDeal/ConsolePerseusLogger
 //
 //  Stars to adopt for the specifics you need.
 //
@@ -14,8 +14,8 @@
 //
 //  Created by Mikhail Zhigulin in 7531.
 //
-//  BASED_ON_LOGGER: https://gist.github.com/PerseusRealDeal/df456a9825fcface44eca738056eb6d5
-//  BASED_ON_REPORT: https://gist.github.com/PerseusRealDeal/9a4118301b59d43969d8edf5ebc3a571
+//  BASED ON LOGGER: https://gist.github.com/PerseusRealDeal/df456a9825fcface44eca738056eb6d5
+//  BASED ON REPORT: https://gist.github.com/PerseusRealDeal/9a4118301b59d43969d8edf5ebc3a571
 //
 //  Copyright © 7531 - 7535 Mikhail A. Zhigulin of Novosibirsk
 //  Copyright © 7531 - 7535 PerseusRealDeal

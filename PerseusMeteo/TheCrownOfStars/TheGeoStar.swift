@@ -4,7 +4,7 @@
 //
 //  Standalone PerseusGeoKit.
 //
-//  Project: https://github.com/PerseusRealDeal/PerseusGeoKit
+//  PROJECT: https://github.com/PerseusRealDeal/PerseusGeoKit
 //
 //  Stars to adopt for the specifics you need.
 //

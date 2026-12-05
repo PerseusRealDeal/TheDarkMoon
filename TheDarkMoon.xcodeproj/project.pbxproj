@@ -61,6 +61,7 @@
 		2EE8EAD13061910200905278 /* ForecastParserProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE8EAD03061910200905278 /* ForecastParserProtocol.swift */; };
 		2EE8EAD53061B97400905278 /* CurrentOpenMeteoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE8EAD43061B97400905278 /* CurrentOpenMeteoParser.swift */; };
 		2EE8EAD73061BAB500905278 /* CommonFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE8EAD63061BAB500905278 /* CommonFunctions.swift */; };
+		2EE9E45230C42C0A00996642 /* EndUserMessagesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE9E45130C42C0A00996642 /* EndUserMessagesTests.swift */; };
 		2EF147E62E966E6400BE657C /* CustomStatusButtonView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2EF147E52E966E6400BE657C /* CustomStatusButtonView.xib */; };
 		2EF147E92E966E8800BE657C /* CustomStatusButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EF147E82E966E8800BE657C /* CustomStatusButtonView.swift */; };
 		4B030E7D2B2DB42200ED9018 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 4B030E7C2B2DB42200ED9018 /* CHANGELOG.md */; };
@@ -205,6 +206,7 @@
 		2EE8EAD03061910200905278 /* ForecastParserProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastParserProtocol.swift; sourceTree = "<group>"; };
 		2EE8EAD43061B97400905278 /* CurrentOpenMeteoParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentOpenMeteoParser.swift; sourceTree = "<group>"; };
 		2EE8EAD63061BAB500905278 /* CommonFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonFunctions.swift; sourceTree = "<group>"; };
+		2EE9E45130C42C0A00996642 /* EndUserMessagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndUserMessagesTests.swift; sourceTree = "<group>"; };
 		2EF147E52E966E6400BE657C /* CustomStatusButtonView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CustomStatusButtonView.xib; sourceTree = "<group>"; };
 		2EF147E82E966E8800BE657C /* CustomStatusButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomStatusButtonView.swift; sourceTree = "<group>"; };
 		4B030E7C2B2DB42200ED9018 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
@@ -313,6 +315,7 @@
 			children = (
 				2E05D1FF30491BE800D347B2 /* Lang.swift */,
 				2E05D20130491FB100D347B2 /* DataFormat.swift */,
+				2E8A371B307E24ED005DD772 /* SFSymbolsNamesMapping.swift */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -335,7 +338,6 @@
 				4B5D62352C418E700064EFB8 /* OpenWeatherCode.swift */,
 				4B5D62332C418E2F0064EFB8 /* OpenWeatherIconCode.swift */,
 				4B84263B2B19CE2600C86E8A /* OpenWeatherModels.swift */,
-				2E8A371B307E24ED005DD772 /* SFSymbolsNamesMapping.swift */,
 			);
 			path = OpenWeatherClient;
 			sourceTree = "<group>";
@@ -513,6 +515,7 @@
 				4BBE90642912911D008F734D /* TestingAppDelegate.swift */,
 				4B1483F72912892F0013B76E /* BundleTests.swift */,
 				4B5921C02B5CCC4900D312B9 /* TranslationTests.swift */,
+				2EE9E45130C42C0A00996642 /* EndUserMessagesTests.swift */,
 				4B76913D2B50123E007F09D9 /* CompassDirectionTests.swift */,
 				4B26A2ED2B0B580F00FCEA9B /* OptionsScreenTests */,
 				4B5921AA2B5C20EE00D312B9 /* PopoverScreenTests */,
@@ -972,6 +975,7 @@
 				4B5921B32B5C339800D312B9 /* PopoverAppearanceTests.swift in Sources */,
 				4B5921C12B5CCC4900D312B9 /* TranslationTests.swift in Sources */,
 				4B5921A92B5C0E4800D312B9 /* LocalizedExpectation.swift in Sources */,
+				2EE9E45230C42C0A00996642 /* EndUserMessagesTests.swift in Sources */,
 				4B5921BC2B5C38F000D312B9 /* OptionsAppearanceTests.swift in Sources */,
 				4B5921AF2B5C22A700D312B9 /* PopoverLocalizationTests.swift in Sources */,
 				4B26A2EF2B0B584E00FCEA9B /* OptionsConnectionsTests.swift in Sources */,

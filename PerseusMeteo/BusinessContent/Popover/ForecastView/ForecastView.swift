@@ -19,6 +19,8 @@ import Cocoa
 
 // TODO: This view should be redesigned, depends on mouse capabilities (native or not)
 
+// TODO: Add daily weather parameters
+
 @IBDesignable
 class ForecastView: NSView {
 

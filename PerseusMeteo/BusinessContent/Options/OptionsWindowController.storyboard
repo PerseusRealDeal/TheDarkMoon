@@ -629,11 +629,8 @@
                                     <action selector="closeOptionsWindow:" target="NdM-46-oIE" id="w5E-9U-KbF"/>
                                 </connections>
                             </button>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0Np-Hh-uIh">
-                                <rect key="frame" x="3" y="3" width="164" height="32"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="150" id="Cr3-dM-KF8"/>
-                                </constraints>
+                            <button horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0Np-Hh-uIh">
+                                <rect key="frame" x="3" y="3" width="174" height="32"/>
                                 <buttonCell key="cell" type="push" title="Reset to Defaults" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="95y-LH-6Je">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -643,7 +640,7 @@
                                 </connections>
                             </button>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="VS2-xs-2u3">
-                                <rect key="frame" x="163" y="3" width="164" height="32"/>
+                                <rect key="frame" x="173" y="3" width="174" height="32"/>
                                 <buttonCell key="cell" type="push" title="Delete Secrets" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="iMB-kK-Svl">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -657,13 +654,14 @@
                             <constraint firstItem="w4v-hu-vUJ" firstAttribute="width" secondItem="Jvm-O9-bm1" secondAttribute="width" id="23Y-Oz-cGp"/>
                             <constraint firstItem="zxv-fG-ShU" firstAttribute="trailing" secondItem="Jvm-O9-bm1" secondAttribute="trailing" id="7ml-TV-Y0l"/>
                             <constraint firstAttribute="bottom" secondItem="Jvm-O9-bm1" secondAttribute="bottom" constant="10" id="8cA-Eg-MZG"/>
-                            <constraint firstItem="VS2-xs-2u3" firstAttribute="leading" secondItem="0Np-Hh-uIh" secondAttribute="trailing" constant="10" id="EKh-xM-8GP"/>
                             <constraint firstAttribute="trailing" secondItem="qzI-oB-87E" secondAttribute="trailing" id="IiS-nf-mNx"/>
+                            <constraint firstItem="VS2-xs-2u3" firstAttribute="leading" secondItem="F1A-GE-l8k" secondAttribute="leading" id="Rvk-ej-BaX"/>
                             <constraint firstAttribute="bottom" secondItem="qzI-oB-87E" secondAttribute="bottom" constant="35" id="Ur8-CE-404"/>
+                            <constraint firstItem="VS2-xs-2u3" firstAttribute="leading" secondItem="0Np-Hh-uIh" secondAttribute="trailing" constant="10" id="VlB-y2-kpZ"/>
                             <constraint firstItem="0Np-Hh-uIh" firstAttribute="centerY" secondItem="Jvm-O9-bm1" secondAttribute="centerY" id="dlD-Pf-0Z9"/>
+                            <constraint firstItem="VS2-xs-2u3" firstAttribute="width" secondItem="0Np-Hh-uIh" secondAttribute="width" id="h14-W3-LSJ"/>
                             <constraint firstItem="zxv-fG-ShU" firstAttribute="width" secondItem="Jvm-O9-bm1" secondAttribute="width" id="hnN-76-SUQ"/>
                             <constraint firstAttribute="trailing" secondItem="Jvm-O9-bm1" secondAttribute="trailing" constant="10" id="n2j-8p-DE5"/>
-                            <constraint firstItem="VS2-xs-2u3" firstAttribute="width" secondItem="0Np-Hh-uIh" secondAttribute="width" id="oCy-eJ-gsh"/>
                             <constraint firstItem="Jvm-O9-bm1" firstAttribute="width" secondItem="0SC-Zc-u6t" secondAttribute="width" id="rmF-im-7MX"/>
                             <constraint firstItem="0Np-Hh-uIh" firstAttribute="leading" secondItem="Zo1-hM-qgJ" secondAttribute="leading" constant="10" id="vHg-ps-qgE"/>
                             <constraint firstItem="qzI-oB-87E" firstAttribute="top" secondItem="Zo1-hM-qgJ" secondAttribute="top" constant="10" id="ylc-OL-Cz3"/>

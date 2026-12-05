@@ -80,6 +80,7 @@
 "Failed Response StatusCode" = "Failed Response StatusCode";
 
 "There are no suggestions received" = "There are no suggestions received";
+"Incorrect Proxy Format" = "Incorrect Proxy Format";
 
 /* Location View */
 

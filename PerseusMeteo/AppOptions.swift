@@ -42,8 +42,6 @@ PerseusProxyLoginPassword(proxyCredentialsLoginPasswordDebug)
 
 // MARK: - KeyChain Credentials
 
-// TODO: Add "Delete Secrets from KeyChein" as an end-user option e.g. button.
-
 let proxyKeyChain = (service: "Snowman Proxy Service",
                      account: "Snowman",
                      description: "Proxy Login and Password")

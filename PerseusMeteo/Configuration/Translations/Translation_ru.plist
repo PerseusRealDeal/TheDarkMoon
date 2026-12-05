@@ -98,6 +98,8 @@
 	<string>Не извлекается статус ответа</string>
 	<key>There are no suggestions received</key>
 	<string>Соответствующих названий не найдено</string>
+	<key>Incorrect Proxy Format</key>
+	<string>Некорректный формат прокси</string>
 	<key>/* Location View */</key>
 	<string>--</string>
 	<key>Label: Permission</key>

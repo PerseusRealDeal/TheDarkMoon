@@ -323,14 +323,14 @@ public class PopoverViewController: NSViewController {
             selectedIndex < AppOptions.favoriteLocationsOption.count
         else { return }
 
-        var userMessage = ""
+        var text = "" // End-user message.
 
         if selectedIndex != currentIndex { // Change flag isOnDisplay
             AppOptions.favoriteLocationsOption[currentIndex].isOnDisplay = false
             AppOptions.favoriteLocationsOption[selectedIndex].isOnDisplay = true
-            userMessage = "Location card is switched".localizedValue
+            text = "Location card is switched".localizedValue
         } else {
-            userMessage = "Location card is cleared".localizedValue
+            text = "Location card is cleared".localizedValue
         }
 
         ContentCoordinator.cancellWeatherCall()
@@ -358,7 +358,7 @@ public class PopoverViewController: NSViewController {
 
         ContentCoordinator.startUpdateTimerIfNeeded()
 
-        log.message(userMessage, .notice, .custom, .enduser)
+        log.message(text, .notice, .custom, .enduser)
     }
 
     @objc func bookmarkTapped() {

@@ -77,6 +77,7 @@
 "Failed Response StatusCode" = "Не извлекается статус ответа";
 
 "There are no suggestions received" = "Соответствующих названий не найдено";
+"Incorrect Proxy Format" = "Некорректный формат прокси";
 
 /* Location View */
 
