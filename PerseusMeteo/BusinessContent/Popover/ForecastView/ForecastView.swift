@@ -19,8 +19,6 @@ import Cocoa
 
 // TODO: This view should be redesigned, depends on mouse capabilities (native or not)
 
-// TODO: Add daily weather parameters
-
 @IBDesignable
 class ForecastView: NSView {
 
@@ -55,6 +53,8 @@ class ForecastView: NSView {
 
     @IBOutlet private(set) weak var labelWeatherDescription: NSTextField!
     @IBOutlet private(set) weak var viewMeteoGroup: MeteoGroupView!
+
+    // TODO: Daily Forecast Parameters Outlets
 
     // MARK: - Initialization
 /*
@@ -165,6 +165,23 @@ class ForecastView: NSView {
         reloadHoursCollection(selectionSaved: saveSelection)
 
         viewMeteoGroup.reload()
+        refreshDailyForecastParams()
+    }
+
+    public func refreshDailyForecastParams() {
+
+        let theForecastDays = forecastReader.forecastDays
+        var theSelectedDay: ForecastDay
+
+        if let daySelectedIndex = viewForecastDays.selectionIndexPaths.first {
+            theSelectedDay = theForecastDays[daySelectedIndex.item]
+        } else {
+            theSelectedDay = theForecastDays[0]
+        }
+
+        // TODO: Refresh forecast params
+
+        log.text("[\(type(of: self))].\(#function) The daily forecast params refreshed")
     }
 
     public func selectTheFirstForecastDay() {
@@ -174,11 +191,16 @@ class ForecastView: NSView {
 
         viewForecastDays.selectItems(at: indexes, scrollPosition: .top)
 
+        self.refreshDailyForecastParams()
+
         // let logText = "[\(type(of: self))].\(#function) The first day selected"
         // log.text(logText)
     }
 
     // TODO: - Select the nearest hour to current hour automatically on data loaded event.
+    public func selectTheNearestForrecastHour() {
+        log.text("[\(type(of: self))].\(#function) The nearest hour selected", .notice)
+    }
 
     public func selectTheFirstForecastHour() {
 
@@ -224,7 +246,7 @@ class ForecastView: NSView {
             viewForecastDays.selectItems(at: paths, scrollPosition: .nearestHorizontalEdge)
         }
 
-        log.text("[\(type(of: self))].\(#function) Days collection reloaded")
+        log.text("[\(type(of: self))].\(#function) The days collection reloaded")
     }
 
     private func reloadHoursCollection(selectionSaved: Bool) {
@@ -269,7 +291,7 @@ class ForecastView: NSView {
         }
 
         // viewMeteoGroup.reload()
-        log.text("[\(type(of: self))].\(#function) Hours collection reloaded")
+        log.text("[\(type(of: self))].\(#function) The hours collection reloaded")
     }
 }
 
@@ -388,13 +410,19 @@ extension ForecastView: NSCollectionViewDelegate {
         // log.text("[\(type(of: self))].\(#function)")
 
         if collectionView.identifier == daysID {
+
+            log.text("[\(type(of: self))].\(#function) \(daysID.rawValue)")
+
             viewMeteoGroup.data = MeteoGroupData()
             viewForecastHours.reloadData()
 
             self.selectTheFirstForecastHour()
+            self.refreshDailyForecastParams()
         }
 
         if collectionView.identifier == hoursID {
+
+            log.text("[\(type(of: self))].\(#function) \(hoursID.rawValue)")
 
             var hourDetails: ForecastHour?
 

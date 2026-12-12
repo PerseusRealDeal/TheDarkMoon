@@ -27,13 +27,24 @@ public struct ForecastDay {
     public let date: String // YYYY-MM-DD, it's uniq calculated value. Time zone added.
     public let hours: [ForecastHour]
 
-    // MARK: - Private Parameters
+    // MARK: - Daily Forecast Parameters
 
     public var iconName: String?
     public var temperaturesNightDay: (Double?, Double?)?
 
-    public var probability: Int?
+    public var precipitationProbabilityMax: Int?
     public var precipitation: String?
+
+    public var sunrise: String?
+    public var sunset: String?
+    public var moonrise: String?
+    public var moonset: String?
+    public var moonphase: String?
+
+    public var snowfallSum: String?
+    public var rainSum: String?
+
+    public var uvIndexMax: String?
 
     // MARK: - Calculated Parameters
 
@@ -48,12 +59,12 @@ public struct ForecastDay {
         }
 
         if precipitation == nil {
-            return probability == nil ?
-            "clear".localizedValue : "\(probability!)% \("clear".localizedValue)"
+            return precipitationProbabilityMax == nil ? "clear".localizedValue :
+            "\(precipitationProbabilityMax!)% \("clear".localizedValue)"
         }
 
-        if probability != nil {
-            return "\(probability!)% \(precipitation!)"
+        if precipitationProbabilityMax != nil {
+            return "\(precipitationProbabilityMax!)% \(precipitation!)"
         }
 
         return precipitation!
