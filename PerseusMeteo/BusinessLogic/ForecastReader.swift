@@ -98,8 +98,10 @@ public class ForecastReader: MeteoSourceReader {
 
             day.iconName = initIconName([[:]])
             day.temperaturesNightDay = initTemperatures([[:]])
-            day.probability = initProbability([[:]])
+            day.precipitationProbabilityMax = initProbability([[:]])
             day.precipitation = initPrecipitation([[:]])
+
+            // TODO: Add forecast params
 
             days.append(day)
         }

@@ -90,8 +90,16 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
 
             day.iconName = getIconName(dayIndex, daily)
             day.temperaturesNightDay = getTemperatures(dayIndex, daily)
-            day.probability = getProbability(dayIndex, daily)
+            day.precipitationProbabilityMax = getProbability(dayIndex, daily)
             day.precipitation = getPrecipitation(dayIndex, daily)
+
+            day.sunrise = getSunrise(dayIndex, daily)
+            day.sunset = getSunset(dayIndex, daily)
+            day.moonrise = getMoonrise(dayIndex, daily)
+            day.moonset = getMoonset(dayIndex, daily)
+            day.moonphase = getMoonphase(dayIndex, daily)
+            day.snowfallSum = getSnowfallSum(dayIndex, daily)
+            day.rainSum = getRainfallSum(dayIndex, daily)
 
             forecastDays.append(day)
         }
@@ -281,6 +289,42 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
 
         return precipitation.count == 1 ? "\(precipitation[0])" :
         "\(precipitation[0]) \(precipitation[1])"
+    }
+
+    private func getSunrise(_ timeIndex: Int,
+                            _ days: [String: Any]) -> String {
+        return MeteoFactsDefaults.timeFormat
+    }
+
+    private func getSunset(_ timeIndex: Int,
+                           _ days: [String: Any]) -> String {
+        return MeteoFactsDefaults.timeFormat
+    }
+
+    private func getMoonrise(_ timeIndex: Int,
+                             _ days: [String: Any]) -> String {
+        return MeteoFactsDefaults.timeFormat
+    }
+
+    private func getMoonset(_ timeIndex: Int,
+                            _ days: [String: Any]) -> String {
+        return MeteoFactsDefaults.timeFormat
+    }
+
+    private func getMoonphase(_ timeIndex: Int,
+                              _ days: [String: Any]) -> String {
+        return MeteoFactsDefaults.moonphase
+        // return value.cut(.two).description
+    }
+
+    private func getSnowfallSum(_ timeIndex: Int,
+                                _ days: [String: Any]) -> String {
+        return ""
+    }
+
+    private func getRainfallSum(_ timeIndex: Int,
+                                _ days: [String: Any]) -> String {
+        return ""
     }
 }
 

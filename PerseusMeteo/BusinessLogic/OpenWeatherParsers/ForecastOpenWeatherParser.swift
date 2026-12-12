@@ -140,8 +140,10 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
 
             day.iconName = initIconName(item.value)
             day.temperaturesNightDay = initTemperatures(item.value)
-            day.probability = initProbability(item.value)
+            day.precipitationProbabilityMax = initProbability(item.value)
             day.precipitation = initPrecipitation(item.value)
+
+            // TODO: Add forecast params
 
             forecastDays.append(day)
         }
