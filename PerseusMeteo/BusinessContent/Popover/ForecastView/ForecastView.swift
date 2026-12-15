@@ -19,6 +19,8 @@ import Cocoa
 
 // TODO: This view should be redesigned, depends on mouse capabilities (native or not)
 
+// TODO: Add current daily snowfall_sum, rain_sum (v0.7.0), Open-Meteo API.
+
 @IBDesignable
 class ForecastView: NSView {
 
@@ -54,7 +56,18 @@ class ForecastView: NSView {
     @IBOutlet private(set) weak var labelWeatherDescription: NSTextField!
     @IBOutlet private(set) weak var viewMeteoGroup: MeteoGroupView!
 
-    // TODO: Daily Forecast Parameters Outlets
+    @IBOutlet private(set) weak var viewSunriseIcon: NSImageView!
+    @IBOutlet private(set) weak var viewSunsetIcon: NSImageView!
+    @IBOutlet private(set) weak var viewMoonriseIcon: NSImageView!
+    @IBOutlet private(set) weak var viewMoonsetIcon: NSImageView!
+
+    @IBOutlet private(set) weak var labelSunriseTime: NSTextField!
+    @IBOutlet private(set) weak var labelSunsetTime: NSTextField!
+    @IBOutlet private(set) weak var labelMoonriseTime: NSTextField!
+    @IBOutlet private(set) weak var labelMoonsetTime: NSTextField!
+
+    @IBOutlet private(set) weak var labelUVIndexMax: NSTextField!
+    @IBOutlet private(set) weak var labelMoonPhase: NSTextField!
 
     // MARK: - Initialization
 /*
@@ -166,6 +179,8 @@ class ForecastView: NSView {
 
         viewMeteoGroup.reload()
         refreshDailyForecastParams()
+
+        showSpecialUIElementsIfRequired()
     }
 
     public func refreshDailyForecastParams() {
@@ -179,7 +194,35 @@ class ForecastView: NSView {
             theSelectedDay = theForecastDays[0]
         }
 
-        // TODO: Refresh forecast params
+        let timeFormat = MeteoFactsDefaults.timeFormat
+
+        // Sunrise and sunset
+
+        viewSunriseIcon.toolTip = "Label: Sunrise".localizedValue
+        viewSunsetIcon.toolTip = "Label: Sunset".localizedValue
+
+        labelSunriseTime.stringValue = theSelectedDay.sunrise ?? timeFormat
+        labelSunsetTime.stringValue = theSelectedDay.sunset ?? timeFormat
+
+        // Moonrise and moonset
+
+        viewMoonriseIcon.toolTip = "Label: Moonrise".localizedValue
+        viewMoonsetIcon.toolTip = "Label: Moonset".localizedValue
+
+        labelMoonriseTime.stringValue = theSelectedDay.moonrise ?? timeFormat
+        labelMoonsetTime.stringValue = theSelectedDay.moonset ?? timeFormat
+
+        // UV Index Max
+
+        let uvindexmax = "Label: UV Index Max".localizedValue +
+        " \(theSelectedDay.uvIndexMax ?? MeteoFactsDefaults.uvindex)"
+        labelUVIndexMax.stringValue = uvindexmax
+
+        // Moon Phase
+
+        let moonphase = "Label: Moon Phase".localizedValue +
+        " \(theSelectedDay.moonphase ?? MeteoFactsDefaults.moonphase)"
+        labelMoonPhase.stringValue = moonphase
 
         log.text("[\(type(of: self))].\(#function) The daily forecast params refreshed")
     }
@@ -407,7 +450,7 @@ extension ForecastView: NSCollectionViewDelegate {
     func collectionView(_ collectionView: NSCollectionView,
                         didSelectItemsAt indexPaths: Set<IndexPath>) {
 
-        // log.text("[\(type(of: self))].\(#function)")
+        // log.text("[\(type(of: self))].\(#function)", .debug, .standard)
 
         if collectionView.identifier == daysID {
 
@@ -453,9 +496,72 @@ extension ForecastView: NSCollectionViewDelegate {
 
 extension ForecastView {
 
+    private func showSpecialUIElementsIfRequired() {
+
+        // log.text("[\(type(of: self))].\(#function)", .debug, .standard)
+
+        let whiteOrBlack: Color = DarkModeAgent.shared.style == .dark ? .white : .black
+
+        if AppGlobals.forecast == nil {
+            if AppOptions.currentMeteoProviderOption == .serviceOpenMeteo {
+
+                self.labelSunriseTime.textColor = whiteOrBlack
+                self.labelSunsetTime.textColor = whiteOrBlack
+                self.labelMoonriseTime.textColor = whiteOrBlack
+                self.labelMoonsetTime.textColor = whiteOrBlack
+
+                self.labelUVIndexMax.textColor = whiteOrBlack
+                self.labelMoonPhase.textColor = whiteOrBlack
+
+            } else {
+
+                self.labelSunriseTime.textColor = .perseusGray
+                self.labelSunsetTime.textColor = .perseusGray
+                self.labelMoonriseTime.textColor = .perseusGray
+                self.labelMoonsetTime.textColor = .perseusGray
+
+                self.labelUVIndexMax.textColor = .perseusGray
+                self.labelMoonPhase.textColor = .perseusGray
+
+            }
+        } else if AppGlobals.forecast?.source == .serviceOpenMeteo {
+
+            self.labelSunriseTime.textColor = whiteOrBlack
+            self.labelSunsetTime.textColor = whiteOrBlack
+            self.labelMoonriseTime.textColor = whiteOrBlack
+            self.labelMoonsetTime.textColor = whiteOrBlack
+
+            self.labelUVIndexMax.textColor = whiteOrBlack
+            self.labelMoonPhase.textColor = whiteOrBlack
+
+        } else {
+
+            self.labelSunriseTime.textColor = .perseusGray
+            self.labelSunsetTime.textColor = .perseusGray
+            self.labelMoonriseTime.textColor = .perseusGray
+            self.labelMoonsetTime.textColor = .perseusGray
+
+            self.labelUVIndexMax.textColor = .perseusGray
+            self.labelMoonPhase.textColor = .perseusGray
+
+        }
+    }
+
     public func makeup() {
 
         log.text("[\(type(of: self))].\(#function) DarkMode: \(DarkMode.style)")
+
+        let isDarkModeInLight = DarkModeAgent.shared.style == .light
+
+        let sunriseIconName = isDarkModeInLight ? "sunrise.fill" : "sunrise.dark"
+        let sunsetIconName = isDarkModeInLight ? "sunset.fill" : "sunset.dark"
+        let moonriseIconName = isDarkModeInLight ? "moonrise.fill" : "moonrise.dark"
+        let moonsetIconName = isDarkModeInLight ? "moonset.fill" : "moonset.dark"
+
+        viewSunriseIcon.image = NSImage(named: sunriseIconName)
+        viewSunsetIcon.image = NSImage(named: sunsetIconName)
+        viewMoonriseIcon.image = NSImage(named: moonriseIconName)
+        viewMoonsetIcon.image = NSImage(named: moonsetIconName)
 
         if isHighSierra {
             self.appearance = LIGHT_APPEARANCE_DEFAULT_IN_USE
@@ -482,6 +588,8 @@ extension ForecastView {
             self.viewMeteoGroup.title9.textColor = whiteOrBlack
             self.viewMeteoGroup.value9.textColor = whiteOrBlack
         }
+
+        showSpecialUIElementsIfRequired()
     }
 }
 

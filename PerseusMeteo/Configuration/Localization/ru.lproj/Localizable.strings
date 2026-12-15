@@ -143,6 +143,7 @@
 "Label: Moonset" = "Заход луны";
 
 "Label: UV Index" = "УФ-индекс";
+"Label: UV Index Max" = "Макс. УФ-индекс";
 "Label: Moon Phase" = "Фаза луны";
 "Label: Probability" = "Осадки";
 "Label: Rain" = "Дождь";

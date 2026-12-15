@@ -98,7 +98,7 @@ struct AppGlobals {
             }
 
             let logmsg = "json:\n\(weather?.data.prettyPrinted ?? "")"
-            log.text("[\(type(of: self))].\(#function) \(logmsg)", .notice)
+            log.text("[\(type(of: self))].\(#function) \(logmsg)", .notice, .standard)
 
             currentReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             currentReader.refreshData()
@@ -114,9 +114,11 @@ struct AppGlobals {
                 return
             }
 
-            // let logmsg = "json:\n\(forecast?.data.prettyPrinted ?? "")"
-            let logmsg = "Refreshed"
-            log.text("[\(type(of: self))].\(#function) \(logmsg)", .notice)
+            // let logmsg = "Refreshed"
+            // log.text("[\(type(of: self))].\(#function) \(logmsg)", .notice)
+
+            let logmsg = "json:\n\(forecast?.data.prettyPrinted ?? "")"
+            log.text("[\(type(of: self))].\(#function) \(logmsg)", .notice, .standard)
 
             forecastReader.responseClientReceivedTime = Int(Date().timeIntervalSince1970)
             forecastReader.refreshData()

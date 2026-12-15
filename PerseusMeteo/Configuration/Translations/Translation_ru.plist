@@ -188,6 +188,8 @@
 	<string>Заход луны</string>
 	<key>Label: UV Index</key>
 	<string>УФ-индекс</string>
+	<key>Label: UV Index Max</key>
+	<string>Макс. УФ-индекс</string>
 	<key>Label: Moon Phase</key>
 	<string>Фаза луны</string>
 	<key>/* Time */</key>

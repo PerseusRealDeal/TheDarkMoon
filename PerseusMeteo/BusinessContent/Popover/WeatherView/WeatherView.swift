@@ -385,6 +385,7 @@ extension WeatherView {
             self.viewMeteoGroup.title9.textColor = whiteOrBlack
             self.viewMeteoGroup.value9.textColor = whiteOrBlack
         }
+
         showSpecialUIElementsIfRequired()
     }
 }

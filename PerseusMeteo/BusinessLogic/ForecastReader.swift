@@ -101,8 +101,6 @@ public class ForecastReader: MeteoSourceReader {
             day.precipitationProbabilityMax = initProbability([[:]])
             day.precipitation = initPrecipitation([[:]])
 
-            // TODO: Add forecast params?
-
             days.append(day)
         }
 

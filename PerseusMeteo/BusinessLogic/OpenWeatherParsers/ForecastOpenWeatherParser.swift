@@ -143,8 +143,6 @@ public class ForecastOpenWeatherParser: ForecastParserProtocol {
             day.precipitationProbabilityMax = initProbability(item.value)
             day.precipitation = initPrecipitation(item.value)
 
-            // TODO: Add forecast params?
-
             forecastDays.append(day)
         }
 

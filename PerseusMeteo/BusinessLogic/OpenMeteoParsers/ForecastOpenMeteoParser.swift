@@ -93,10 +93,10 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
             day.precipitationProbabilityMax = getProbability(dayIndex, daily)
             day.precipitation = getPrecipitation(dayIndex, daily)
 
-            day.sunrise = getSunrise(dayIndex, daily)
-            day.sunset = getSunset(dayIndex, daily)
-            day.moonrise = getMoonrise(dayIndex, daily)
-            day.moonset = getMoonset(dayIndex, daily)
+            day.sunrise = getSunrise(dayIndex, daily, timezone)
+            day.sunset = getSunset(dayIndex, daily, timezone)
+            day.moonrise = getMoonrise(dayIndex, daily, timezone)
+            day.moonset = getMoonset(dayIndex, daily, timezone)
             day.moonphase = getMoonphase(dayIndex, daily)
 
             day.snowfallSum = getSnowfallSum(dayIndex, daily)
@@ -295,45 +295,108 @@ public class ForecastOpenMeteoParser: ForecastParserProtocol {
     }
 
     private func getSunrise(_ timeIndex: Int,
-                            _ days: [String: Any]) -> String {
-        return MeteoFactsDefaults.timeFormat
+                            _ days: [String: Any],
+                            _ timeoffset: Int) -> String {
+        guard
+            timeIndex < days.count, timeIndex >= 0, !days.isEmpty,
+            let times = days["sunrise"] as? [Int?], let time = times[timeIndex]
+        else {
+            return MeteoFactsDefaults.timeFormat
+        }
+
+        return representMeteoTime(time, timeoffset, toBe: AppOptions.timeFormatOption)
+        ?? MeteoFactsDefaults.timeFormat
     }
 
     private func getSunset(_ timeIndex: Int,
-                           _ days: [String: Any]) -> String {
-        return MeteoFactsDefaults.timeFormat
+                           _ days: [String: Any],
+                           _ timeoffset: Int) -> String {
+        guard
+            timeIndex < days.count, timeIndex >= 0, !days.isEmpty,
+            let times = days["sunset"] as? [Int?], let time = times[timeIndex]
+        else {
+            return MeteoFactsDefaults.timeFormat
+        }
+
+        return representMeteoTime(time, timeoffset, toBe: AppOptions.timeFormatOption)
+        ?? MeteoFactsDefaults.timeFormat
     }
 
     private func getMoonrise(_ timeIndex: Int,
-                             _ days: [String: Any]) -> String {
-        return MeteoFactsDefaults.timeFormat
+                             _ days: [String: Any],
+                             _ timeoffset: Int) -> String {
+        guard
+            timeIndex < days.count, timeIndex >= 0, !days.isEmpty,
+            let times = days["moonrise"] as? [Int?], let time = times[timeIndex]
+        else {
+            return MeteoFactsDefaults.timeFormat
+        }
+
+        return representMeteoTime(time, timeoffset, toBe: AppOptions.timeFormatOption)
+        ?? MeteoFactsDefaults.timeFormat
     }
 
     private func getMoonset(_ timeIndex: Int,
-                            _ days: [String: Any]) -> String {
-        return MeteoFactsDefaults.timeFormat
+                            _ days: [String: Any],
+                            _ timeoffset: Int) -> String {
+        guard
+            timeIndex < days.count, timeIndex >= 0, !days.isEmpty,
+            let times = days["moonset"] as? [Int?], let time = times[timeIndex]
+        else {
+            return MeteoFactsDefaults.timeFormat
+        }
+
+        return representMeteoTime(time, timeoffset, toBe: AppOptions.timeFormatOption)
+        ?? MeteoFactsDefaults.timeFormat
     }
 
     private func getMoonphase(_ timeIndex: Int,
                               _ days: [String: Any]) -> String {
+
+        if let moonphase = days["moon_phase"] as? [Double?] {
+            if let value = moonphase[timeIndex] {
+                return value.cut(.two).description
+            }
+        }
+
         return MeteoFactsDefaults.moonphase
-        // return value.cut(.two).description
+    }
+
+    private func getUVIndexMax(_ timeIndex: Int,
+                               _ days: [String: Any]) -> String {
+
+        if let uv_index_max = days["uv_index_max"] as? [Double?] {
+            if let value = uv_index_max[timeIndex] {
+                return value.cut(.two).description
+            }
+        }
+
+        return MeteoFactsDefaults.uvindex
     }
 
     private func getSnowfallSum(_ timeIndex: Int,
                                 _ days: [String: Any]) -> String {
+
+        if let snowfall_sum = days["snowfall_sum"] as? [Double?] {
+            if let value = snowfall_sum[timeIndex] {
+                return value.cut(.two).description
+            }
+        }
+
         return ""
     }
 
     private func getRainfallSum(_ timeIndex: Int,
                                 _ days: [String: Any]) -> String {
+
+        if let rain_sum = days["rain_sum"] as? [Double?] {
+            if let value = rain_sum[timeIndex] {
+                return value.cut(.two).description
+            }
+        }
+
         return ""
     }
-
-    private func getUVIndexMax(_ timeIndex: Int,
-                               _ days: [String: Any]) -> String {
-        return MeteoFactsDefaults.uvindex
-   }
 }
 
 private var count = 0 // For debug purpose

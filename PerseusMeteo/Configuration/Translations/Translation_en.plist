@@ -59,7 +59,7 @@
 	<key>/* End-User Messages */</key>
 	<string>--</string>
 	<key>Coordinates update is required</key>
-	<string>Coordinates update is required</string>
+	<string>Latitude and longitude are required</string>
 	<key>Location card is switched</key>
 	<string>Location card is switched</string>
 	<key>Location card is cleared</key>
@@ -188,6 +188,8 @@
 	<string>Moonset</string>
 	<key>Label: UV Index</key>
 	<string>UV Index</string>
+	<key>Label: UV Index Max</key>
+	<string>UV Index Max</string>
 	<key>Label: Moon Phase</key>
 	<string>Moon Phase</string>
 	<key>/* Time */</key>

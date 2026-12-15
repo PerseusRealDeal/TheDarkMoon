@@ -130,7 +130,7 @@ class OptionsViewController: NSViewController, NSTextFieldDelegate {
     @IBAction func buttonSaveProxyCredentialsTapped(_ sender: NSButton) {
         log.text("[\(type(of: self))].\(#function) Tapped", .notice)
 
-        // TODO: Add common string input validation rules
+        // TODO: Add common string input validation rules (v.0.7.0)
 
         var text = textFieldProxy.stringValue
         let limit = PROXY_CREDENTIALS_TEXT_LIMIT

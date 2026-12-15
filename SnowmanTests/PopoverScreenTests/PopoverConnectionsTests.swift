@@ -77,16 +77,31 @@ class PopoverConnectionsTests: XCTestCase {
         // assert
 
         XCTAssertNotNil(sut.viewWeather.viewContent)
+
+        XCTAssertNotNil(sut.viewWeather.viewMeteoGroup)
+
         XCTAssertNotNil(sut.viewWeather.indicator)
 
         XCTAssertNotNil(sut.viewWeather.viewWeatherConditionsIcon)
+        XCTAssertNotNil(sut.viewWeather.viewSunriseIcon)
+        XCTAssertNotNil(sut.viewWeather.viewSunsetIcon)
+        XCTAssertNotNil(sut.viewWeather.viewMoonriseIcon)
+        XCTAssertNotNil(sut.viewWeather.viewMoonsetIcon)
+
         XCTAssertNotNil(sut.viewWeather.labelTemperatureValue)
         XCTAssertNotNil(sut.viewWeather.labelWeatherConditionsDescriptionValue)
 
-        XCTAssertNotNil(sut.viewWeather.labelMoonriseValue)
         XCTAssertNotNil(sut.viewWeather.labelSunriseValue)
-        XCTAssertNotNil(sut.viewWeather.labelMoonsetValue)
         XCTAssertNotNil(sut.viewWeather.labelSunsetValue)
+        XCTAssertNotNil(sut.viewWeather.labelMoonriseValue)
+        XCTAssertNotNil(sut.viewWeather.labelMoonsetValue)
+
+        XCTAssertNotNil(sut.viewWeather.labelUVIndex)
+        XCTAssertNotNil(sut.viewWeather.labelMoonphase)
+
+        XCTAssertNotNil(sut.viewWeather.labelPrecipitationProbability)
+        XCTAssertNotNil(sut.viewWeather.labelRainPrecipitation)
+        XCTAssertNotNil(sut.viewWeather.labelSnowPrecipitation)
     }
 
     func test_ConnectionsNotNil_ForecastView() {
@@ -97,7 +112,28 @@ class PopoverConnectionsTests: XCTestCase {
 
         // assert
 
+        XCTAssertNotNil(sut.viewForecast.contentView)
+
         XCTAssertNotNil(sut.viewForecast.indicator)
+
+        XCTAssertNotNil(sut.viewForecast.viewForecastDays)
+        XCTAssertNotNil(sut.viewForecast.viewForecastHours)
+
+        XCTAssertNotNil(sut.viewForecast.labelWeatherDescription)
+        XCTAssertNotNil(sut.viewForecast.viewMeteoGroup)
+
+        XCTAssertNotNil(sut.viewForecast.viewSunriseIcon)
+        XCTAssertNotNil(sut.viewForecast.viewSunsetIcon)
+        XCTAssertNotNil(sut.viewForecast.viewMoonriseIcon)
+        XCTAssertNotNil(sut.viewForecast.viewMoonsetIcon)
+
+        XCTAssertNotNil(sut.viewForecast.labelSunriseTime)
+        XCTAssertNotNil(sut.viewForecast.labelSunsetTime)
+        XCTAssertNotNil(sut.viewForecast.labelMoonriseTime)
+        XCTAssertNotNil(sut.viewForecast.labelMoonsetTime)
+
+        XCTAssertNotNil(sut.viewForecast.labelUVIndexMax)
+        XCTAssertNotNil(sut.viewForecast.labelMoonPhase)
     }
 
     func test_ConnectionsNotNil_MeteoGroupView() {

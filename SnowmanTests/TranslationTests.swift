@@ -249,6 +249,9 @@ class TranslationTests: XCTestCase {
         XCTAssertEqual("Label: UV Index".localizedExpectation,
                        "Label: UV Index".localizedValue)
 
+        XCTAssertEqual("Label: UV Index Max".localizedExpectation,
+                       "Label: UV Index Max".localizedValue)
+
         XCTAssertEqual("Label: Moon Phase".localizedExpectation,
                        "Label: Moon Phase".localizedValue)
 

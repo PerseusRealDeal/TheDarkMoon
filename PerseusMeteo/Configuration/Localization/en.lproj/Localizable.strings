@@ -55,7 +55,7 @@
 
 /* End-User Messages */
 
-"Coordinates update is required" = "Coordinates update is required";
+"Coordinates update is required" = "Latitude and longitude are required";
 
 "Location card is switched" = "Location card is switched";
 "Location card is cleared" = "Location card is cleared";
@@ -146,6 +146,7 @@
 "Label: Moonset" = "Moonset";
 
 "Label: UV Index" = "UV Index";
+"Label: UV Index Max" = "UV Index Max";
 "Label: Moon Phase" = "Moon Phase";
 "Label: Probability" = "Probability";
 "Label: Rain" = "Rain";
