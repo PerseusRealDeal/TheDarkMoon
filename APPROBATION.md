@@ -18,11 +18,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -31,11 +31,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | no  | StatusMenusButton Icon: not visible |
+| Mojave      | 10.14.6  | no  | StatusMenusButton Icon: not visible |
+| Catalina    | 10.15.7  | no  | StatusMenusButton Icon: not visible |
+| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not alway in accord with others wight or black |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -44,11 +44,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | no  | StatusMenusButton Icon: not visible |
+| Mojave      | 10.14.6  | no  | StatusMenusButton Icon: not visible |
+| Catalina    | 10.15.7  | no  | StatusMenusButton Icon: not visible |
+| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not alway in accord with others wight or black |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -57,11 +57,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -70,11 +70,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -83,11 +83,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Mojave      | 10.14.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Catalina    | 10.15.7  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Big Sur     | 11.7.10  | no  | Manual request should work even if auto is turned on |
+| Monterey    | 12.7.6   | no  | Manual request should work even if auto is turned on |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -96,11 +96,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Mojave      | 10.14.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Catalina    | 10.15.7  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
+| Big Sur     | 11.7.10  | no  | Manual request should work even if auto is turned on |
+| Monterey    | 12.7.6   | no  | Manual request should work even if auto is turned on |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -109,11 +109,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -122,11 +122,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | No  | Long UI response if forecast is not empty |
+| Mojave      | 10.14.6  | No  | Long UI response if forecast is not empty |
+| Catalina    | 10.15.7  | No  | Long UI response if forecast is not empty |
+| Big Sur     | 11.7.10  | No  | Long UI response if forecast is not empty |
+| Monterey    | 12.7.6   | No  | Long UI response if forecast is not empty |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
@@ -135,11 +135,11 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | ??  | -       |
-| Mojave      | 10.14.6  | ??  | -       |
-| Catalina    | 10.15.7  | ??  | -       |
-| Big Sur     | 11.7.10  | ??  | -       |
-| Monterey    | 12.7.6   | ??  | -       |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
