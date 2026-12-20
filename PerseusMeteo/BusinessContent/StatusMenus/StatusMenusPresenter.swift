@@ -52,7 +52,7 @@ public class StatusMenusPresenter {
 
         log.text("[\(type(of: self))].\(#function)", .info)
 
-        // Observe localization events
+        // Language Observer
         AppGlobals.notificationCenter.addObserver(
             self,
             selector: #selector(localize),
@@ -60,13 +60,16 @@ public class StatusMenusPresenter {
             object: nil
         )
 
-        // Observe options change events
+        // Options Observer
         AppGlobals.notificationCenter.addObserver(
             self,
             selector: #selector(refresh),
             name: NSNotification.Name.meteoDataOptionsNotification,
             object: nil
         )
+
+        // Dark Mode Observer
+        DarkModeAgent.register(stakeholder: self, selector: #selector(makeUp))
 
         // StatusMenus popover
         popover = NSPopover()
@@ -84,9 +87,6 @@ public class StatusMenusPresenter {
         button.action = #selector(buttonStatusItemTapped)
 
         refresh()
-
-        // Dark Mode
-        DarkModeAgent.register(stakeholder: self, selector: #selector(makeUp))
     }
 
     // MARK: - Contract
@@ -198,9 +198,26 @@ public class StatusMenusPresenter {
         }
     }
 
+    private func legacySystemDarkMode() -> AppearanceStyle {
+
+        if isHighSierra {
+            return .light
+        }
+
+        if let systemStyle = UserDefaults.standard.string(forKey: "AppleInterfaceStyle") {
+            if systemStyle.contains("Dark") {
+                return .dark
+            }
+        }
+
+        return .light
+    }
+
     private func updateWeatherConditionsImage() {
 
         log.text("[\(type(of: self))].\(#function)")
+
+        // Default Icon if statusMenusOption turned off
 
         if AppOptions.statusMenusOption == false {
             if isLegacy || AppOptions.statusMenusViewOptions.twoLines == false {
@@ -214,10 +231,16 @@ public class StatusMenusPresenter {
             return
         }
 
-        let iconName = dataSource.weatherIconName.symbolName(isLight: false)
+        // Otherwise find Icon Name out for Current Weather
+
+        let isForLight = isLegacy ? (legacySystemDarkMode() == .light ? true : false) : false
+
+        let iconName = dataSource.weatherIconName.symbolName(isLight: isForLight)
         let icon = NSImage(named: iconName)
 
         log.text("[\(type(of: self))].\(#function) iconName: \(iconName)")
+
+        // Set Current Weather Icon Name up
 
         if let button = statusItem?.button, let resized = icon {
             resized.resizeProportionally(to: button.frame.height, padding: 4.0)

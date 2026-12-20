@@ -163,36 +163,34 @@
                     </subviews>
                     <constraints>
                         <constraint firstAttribute="trailing" secondItem="qBw-SP-YLr" secondAttribute="trailing" id="0Nr-Zy-G01"/>
-                        <constraint firstItem="Ru6-Ex-aAs" firstAttribute="leading" secondItem="qBw-SP-YLr" secondAttribute="leading" id="0mh-dC-pSb"/>
                         <constraint firstItem="QQn-0Y-EXY" firstAttribute="centerY" secondItem="wjv-dL-awJ" secondAttribute="centerY" id="0pj-RU-riI"/>
                         <constraint firstItem="gFH-4s-NNf" firstAttribute="leading" secondItem="Yqi-f4-PqW" secondAttribute="trailing" constant="5" id="3Sn-hP-byb"/>
                         <constraint firstItem="7ou-eL-RIc" firstAttribute="centerY" secondItem="7cu-vs-6m3" secondAttribute="centerY" id="5Jr-eg-XNK"/>
                         <constraint firstItem="wjv-dL-awJ" firstAttribute="centerX" secondItem="0Yg-f3-Evc" secondAttribute="centerX" id="95q-lJ-L0F"/>
                         <constraint firstItem="Ru6-Ex-aAs" firstAttribute="top" secondItem="qBw-SP-YLr" secondAttribute="bottom" constant="8" id="BcK-CX-SMu"/>
                         <constraint firstItem="1ak-U7-0E6" firstAttribute="centerY" secondItem="YRc-At-G1c" secondAttribute="centerY" id="Cxp-6s-Djl"/>
+                        <constraint firstItem="YRc-At-G1c" firstAttribute="trailing" secondItem="qBw-SP-YLr" secondAttribute="trailing" id="EIS-TT-bL7"/>
                         <constraint firstItem="wjv-dL-awJ" firstAttribute="centerY" secondItem="Ru6-Ex-aAs" secondAttribute="centerY" id="Edg-f9-wKE"/>
-                        <constraint firstAttribute="trailing" secondItem="YRc-At-G1c" secondAttribute="trailing" id="HrJ-Ac-mZG"/>
-                        <constraint firstAttribute="trailing" secondItem="Ru6-Ex-aAs" secondAttribute="trailing" id="Jrb-Qb-h7b"/>
                         <constraint firstItem="QQn-0Y-EXY" firstAttribute="leading" secondItem="7ou-eL-RIc" secondAttribute="trailing" constant="10" id="KMy-xa-lF7"/>
                         <constraint firstItem="7ou-eL-RIc" firstAttribute="leading" secondItem="7cu-vs-6m3" secondAttribute="leading" constant="10" id="Kdp-iW-WRu"/>
                         <constraint firstItem="Yqi-f4-PqW" firstAttribute="centerY" secondItem="mWf-71-BfG" secondAttribute="centerY" id="L2k-tI-SvQ"/>
                         <constraint firstAttribute="bottom" secondItem="mWf-71-BfG" secondAttribute="bottom" id="Oer-WM-o7b"/>
+                        <constraint firstItem="Ru6-Ex-aAs" firstAttribute="trailing" secondItem="qBw-SP-YLr" secondAttribute="trailing" id="Qll-Zp-jrF"/>
                         <constraint firstItem="X8O-8r-Cql" firstAttribute="centerY" secondItem="qBw-SP-YLr" secondAttribute="centerY" id="TOV-Nc-Ekh"/>
-                        <constraint firstItem="PEx-OS-GuU" firstAttribute="centerY" secondItem="Ru6-Ex-aAs" secondAttribute="centerY" id="X7m-9c-bSj"/>
                         <constraint firstItem="0Yg-f3-Evc" firstAttribute="leading" secondItem="i79-94-c2X" secondAttribute="trailing" constant="10" id="bdi-8O-Snt"/>
-                        <constraint firstItem="YRc-At-G1c" firstAttribute="top" secondItem="Ru6-Ex-aAs" secondAttribute="bottom" constant="5" id="d0L-y7-RPM"/>
                         <constraint firstItem="N6g-3Z-tsB" firstAttribute="centerY" secondItem="Ru6-Ex-aAs" secondAttribute="centerY" id="dfl-eR-ygM"/>
                         <constraint firstItem="i79-94-c2X" firstAttribute="centerY" secondItem="qBw-SP-YLr" secondAttribute="centerY" id="j1l-fd-jlT"/>
-                        <constraint firstItem="N6g-3Z-tsB" firstAttribute="leading" secondItem="PEx-OS-GuU" secondAttribute="trailing" constant="10" id="kWq-Ra-2xH"/>
                         <constraint firstItem="1ak-U7-0E6" firstAttribute="leading" secondItem="QQn-0Y-EXY" secondAttribute="leading" id="nDT-Bb-P1G"/>
                         <constraint firstItem="qBw-SP-YLr" firstAttribute="leading" secondItem="X8O-8r-Cql" secondAttribute="trailing" constant="5" id="pL0-Yi-XNF"/>
                         <constraint firstItem="mWf-71-BfG" firstAttribute="leading" secondItem="QQn-0Y-EXY" secondAttribute="leading" id="qI6-lP-OZb"/>
                         <constraint firstItem="Yqi-f4-PqW" firstAttribute="leading" secondItem="mWf-71-BfG" secondAttribute="trailing" constant="5" id="rD7-Ju-TCU"/>
+                        <constraint firstItem="PEx-OS-GuU" firstAttribute="centerY" secondItem="wjv-dL-awJ" secondAttribute="centerY" id="sah-YN-rZb"/>
                         <constraint firstItem="7ou-eL-RIc" firstAttribute="height" secondItem="7cu-vs-6m3" secondAttribute="height" multiplier="0.9" id="smQ-9P-Dvb"/>
                         <constraint firstItem="N6g-3Z-tsB" firstAttribute="centerX" secondItem="X8O-8r-Cql" secondAttribute="centerX" id="syh-cq-ZuL"/>
                         <constraint firstItem="0Yg-f3-Evc" firstAttribute="centerY" secondItem="qBw-SP-YLr" secondAttribute="centerY" id="uVZ-QJ-GWB"/>
                         <constraint firstItem="gFH-4s-NNf" firstAttribute="centerY" secondItem="Yqi-f4-PqW" secondAttribute="centerY" id="xpE-zZ-fFt"/>
                         <constraint firstItem="qBw-SP-YLr" firstAttribute="top" secondItem="7cu-vs-6m3" secondAttribute="top" constant="5" id="yBK-Bt-gqU"/>
+                        <constraint firstItem="1ak-U7-0E6" firstAttribute="top" secondItem="QQn-0Y-EXY" secondAttribute="bottom" id="zIV-ES-6Vs"/>
                     </constraints>
                 </customView>
                 <customView translatesAutoresizingMaskIntoConstraints="NO" id="GQy-nj-ciG" customClass="MeteoGroupView" customModule="Snowman" customModuleProvider="target">
@@ -224,6 +222,7 @@
                 <constraint firstItem="lEf-fh-mLw" firstAttribute="bottom" secondItem="c22-O7-iKe" secondAttribute="bottom" id="VKW-wQ-Fb8"/>
                 <constraint firstAttribute="bottom" secondItem="GQy-nj-ciG" secondAttribute="bottom" id="aPv-g9-kUU"/>
                 <constraint firstItem="7cu-vs-6m3" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="cOl-7I-Yq8"/>
+                <constraint firstItem="PEx-OS-GuU" firstAttribute="leading" secondItem="vWh-dP-4Gl" secondAttribute="leading" id="ny0-Yw-Ojz"/>
             </constraints>
             <point key="canvasLocation" x="125" y="211.5"/>
         </customView>

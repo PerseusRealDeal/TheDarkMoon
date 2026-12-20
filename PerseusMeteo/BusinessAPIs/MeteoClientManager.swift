@@ -1047,6 +1047,9 @@ public class MeteoClientManager {
             if suggestions.isEmpty {
                 let text = "There are no suggestions received".localizedValue
                 log.message(text, .notice, .custom, .enduser)
+                viewLocation.showControlsIfLegacy()
+            } else {
+                viewLocation.hideControlsIfLegacy()
             }
 
             viewLocation.viewSuggestions.suggestionsArray = suggestions
@@ -1055,7 +1058,6 @@ public class MeteoClientManager {
             viewLocation.viewSuggestions.heightCalculated
 
             viewLocation.collectionSuggestions?.reloadData()
-            viewLocation.hideControlsIfLegacy()
 
             NSAnimationContext.runAnimationGroup({ context in
                 context.duration = 0.5
@@ -1086,6 +1088,9 @@ public class MeteoClientManager {
             if suggestions.isEmpty {
                 let text = "There are no suggestions received".localizedValue
                 log.message(text, .notice, .custom, .enduser)
+                viewLocation.showControlsIfLegacy()
+            } else {
+                viewLocation.hideControlsIfLegacy()
             }
 
             viewLocation.viewSuggestions.suggestionsArray = suggestions
@@ -1094,7 +1099,6 @@ public class MeteoClientManager {
             viewLocation.viewSuggestions.heightCalculated
 
             viewLocation.collectionSuggestions?.reloadData()
-            viewLocation.hideControlsIfLegacy()
 
             NSAnimationContext.runAnimationGroup({ context in
                 context.duration = 0.5

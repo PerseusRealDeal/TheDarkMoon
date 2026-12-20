@@ -31,10 +31,10 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | no  | StatusMenusButton Icon: not visible |
-| Mojave      | 10.14.6  | no  | StatusMenusButton Icon: not visible |
-| Catalina    | 10.15.7  | no  | StatusMenusButton Icon: not visible |
-| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not alway in accord with others wight or black |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not always in accord with others white or black |
 | Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
@@ -44,10 +44,10 @@
 
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | no  | StatusMenusButton Icon: not visible |
-| Mojave      | 10.14.6  | no  | StatusMenusButton Icon: not visible |
-| Catalina    | 10.15.7  | no  | StatusMenusButton Icon: not visible |
-| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not alway in accord with others wight or black |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not always in accord with others white or black |
 | Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
@@ -81,26 +81,30 @@
 
 > Approbated capability: Fetching list of locations by name using direct geocoding via Open-Meteo API<br/>
 
+Recommended: Manual request should work even if auto is turned on.
+
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Mojave      | 10.14.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Catalina    | 10.15.7  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Big Sur     | 11.7.10  | no  | Manual request should work even if auto is turned on |
-| Monterey    | 12.7.6   | no  | Manual request should work even if auto is turned on |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
 
 > Approbated capability: Fetching list of locations by name using direct geocoding via OpenWeatherMap API<br/>
 
+Recommended: Manual request should work even if auto is turned on.
+
 | macOS       | Version  | Ok? | Details |
 | ----------- | -------- | --- | ------- |
-| High Sierra | 10.13.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Mojave      | 10.14.6  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Catalina    | 10.15.7  | no  | If suggestions is empty, UI elements shouldn't be hidden. Manual request should work even if auto is turned on |
-| Big Sur     | 11.7.10  | no  | Manual request should work even if auto is turned on |
-| Monterey    | 12.7.6   | no  | Manual request should work even if auto is turned on |
+| High Sierra | 10.13.6  | ok  | -       |
+| Mojave      | 10.14.6  | ok  | -       |
+| Catalina    | 10.15.7  | ok  | -       |
+| Big Sur     | 11.7.10  | ok  | -       |
+| Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
 | Sequoia     | 15.3.1   | ??  | -       |
