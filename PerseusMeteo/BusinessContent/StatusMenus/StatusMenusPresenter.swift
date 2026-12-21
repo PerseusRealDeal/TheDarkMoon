@@ -236,7 +236,14 @@ public class StatusMenusPresenter {
         let isForLight = isLegacy ? (legacySystemDarkMode() == .light ? true : false) : false
 
         let iconName = dataSource.weatherIconName.symbolName(isLight: isForLight)
-        let icon = NSImage(named: iconName)
+        let isIconAppLogo = iconName == AppGlobals.theAppLogoImageName
+
+        var icon = NSImage(named: iconName)
+
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 11, !isIconAppLogo {
+            // Runs strictly on macOS Big Sur (macOS 11.x.x)
+            icon?.isTemplate = true
+        }
 
         log.text("[\(type(of: self))].\(#function) iconName: \(iconName)")
 
@@ -254,11 +261,7 @@ public class StatusMenusPresenter {
             customStatusMenusItemContent?.image = icon
         }
 
-        if customStatusMenusItemContent?.image?.name() == AppGlobals.theAppLogoImageName {
-            customStatusMenusItemContent?.image?.isTemplate = false
-        } else {
-            customStatusMenusItemContent?.image?.isTemplate = true
-        }
+        customStatusMenusItemContent?.image?.isTemplate = isIconAppLogo ? false : true
     }
 
     private func meteoParameter(_ parameter: MeteoParameter) -> String {
