@@ -238,7 +238,7 @@ public class StatusMenusPresenter {
         let iconName = dataSource.weatherIconName.symbolName(isLight: isForLight)
         let isIconAppLogo = iconName == AppGlobals.theAppLogoImageName
 
-        var icon = NSImage(named: iconName)
+        let icon = NSImage(named: iconName)
 
         if ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 11, !isIconAppLogo {
             // Runs strictly on macOS Big Sur (macOS 11.x.x)

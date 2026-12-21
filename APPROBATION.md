@@ -34,7 +34,7 @@
 | High Sierra | 10.13.6  | ok  | -       |
 | Mojave      | 10.14.6  | ok  | -       |
 | Catalina    | 10.15.7  | ok  | -       |
-| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not always in accord with others white or black |
+| Big Sur     | 11.7.10  | ok  | -       |
 | Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
@@ -47,7 +47,7 @@
 | High Sierra | 10.13.6  | ok  | -       |
 | Mojave      | 10.14.6  | ok  | -       |
 | Catalina    | 10.15.7  | ok  | -       |
-| Big Sur     | 11.7.10  | ok  | StatusMenusButton Icon: visible, but not always in accord with others white or black |
+| Big Sur     | 11.7.10  | ok  | -       |
 | Monterey    | 12.7.6   | ok  | -       |
 | Ventura     | 13.7.4   | ??  | -       |
 | Sonoma      | 14.7.4   | ??  | -       |
